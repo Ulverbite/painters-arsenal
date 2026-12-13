@@ -165,6 +165,7 @@
       justify-content: center;
     }
 
+    .brand-emblem{display:block;width:32px;height:32px;flex:0 0 32px;color:var(--ink-primary)}
     .brand-text{display:flex;flex-direction:column;justify-content:center;align-self:center;gap:0;white-space:nowrap}
     .brand-name {
       font-size: 17px;
@@ -996,6 +997,7 @@
       .header-actions{gap:4px}
       .header-actions .btn{padding:0 9px;font-size:12px}
       .brand-pill{min-height:42px;gap:6px}
+      .brand-emblem{width:28px;height:28px;flex-basis:28px}
       .brand-subtitle{font-size:10px}
       .nav-tab{font-size:11.5px;padding:0 7px;gap:4px;white-space:nowrap}
       .app-main{padding:18px 12px 40px}
@@ -1196,6 +1198,15 @@
     <div class="app-header-inner">
       <a href="#catalogue" class="brand" aria-label="Painters Arsenal collection tracker">
         <span class="brand-pill">
+          <svg class="brand-emblem" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <g fill="currentColor" transform="matrix(.1 0 0 .1 2.6 -4.5)">
+              <path d="M 131,534 L 49,236 C 37,194 60,171 94,160 L 327,92 C 354,83 380,96 389,128 L 408,202 L 291,328 C 258,365 231,427 209,466 C 176,475 149,503 131,534 Z"/>
+              <path d="M 452,338 L 503,500 C 514,533 494,560 466,568 L 255,626 C 282,597 299,563 301,529 C 352,480 411,414 452,338 Z"/>
+              <path d="M 282,393 C 360,305 437,204 504,137 C 520,121 533,125 539,135 C 546,148 533,165 523,180 L 344,440 Z"/>
+              <path d="M 269,416 L 327,458 L 287,503 L 240,470 Z"/>
+              <path d="M 104,635 C 135,608 149,583 161,544 C 172,511 199,492 229,492 C 253,492 275,511 273,539 C 270,591 210,642 147,641 C 131,641 116,639 104,635 Z"/>
+            </g>
+          </svg>
           <span class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Collection tracker</span></span>
         </span>
       </a>
