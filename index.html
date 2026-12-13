@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painters Arsenal — Collection tracker</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4f1;--paper:#fff;--ink:#202523;--muted:#606963;--line:#dce1dc;--green:#235b45;--greenlight:#e8f2eb;--orange:#8a491a;--orangebg:#fff0df;--radius:14px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #469a78;outline-offset:3px}button{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:9px 13px;font-weight:650}button:hover:not(:disabled){background:var(--greenlight);border-color:#9bb9a8}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#194532}a{color:var(--green)}.shell{max-width:1120px;margin:auto;padding:28px 24px 60px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--green);margin:0 0 7px}h1{font-size:clamp(28px,5vw,43px);letter-spacing:-.045em;line-height:1.12;margin:0}h2,h3,p{margin:0}header p:not(.eyebrow){color:var(--muted);margin-top:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.save{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px}.stat small{color:var(--muted);font-weight:600;display:block}.stat strong{font-size:30px;font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stat strong span{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}.progress{height:7px;background:#dfe5df;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--green);width:0;transition:width .15s}.progresslabel{font-size:12px;color:var(--muted);margin:6px 0 20px}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;white-space:nowrap;color:var(--muted);padding:12px 15px}.tabs button[aria-selected=true]{border-bottom-color:var(--green);color:var(--green)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}.note{font-size:13px;color:var(--muted);margin:0 0 16px}.note summary{cursor:pointer;color:var(--ink);font-weight:650}.note p{margin:8px 0}.filters{display:grid;grid-template-columns:2fr 1.25fr 1fr;gap:10px;margin-bottom:10px}.field{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:12px;color:var(--muted)}input[type=search],select,textarea{width:100%;border:1px solid #c9d1c9;border-radius:8px;padding:10px 12px;color:var(--ink);background:var(--paper);min-width:0}.result{font-size:12px;color:var(--muted);margin-bottom:14px}.set{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}.set summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;gap:12px;min-height:60px}.set summary::-webkit-details-marker{display:none}.set summary::before{content:'›';font-size:24px;line-height:1;color:var(--muted);transition:transform .15s}.set[open] summary::before{transform:rotate(90deg)}.set-title{flex:1;min-width:0}.set-title h2{font-size:16px;line-height:1.3}.set-title small{font-size:12px;color:var(--muted)}.set-count{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--green);font-weight:700}.set .progress{height:4px;border-radius:0}.card-row{display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 18px;border-top:1px solid #edf0ed}.card-row:hover{background:#fafbf9}.card-row input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green);cursor:pointer;margin:0}.card-info{flex:1;min-width:0}.card-name{font-weight:650;overflow-wrap:anywhere;cursor:pointer}.meta{display:block;color:var(--muted);font-size:12px;line-height:1.35}.flag{color:var(--orange);font-weight:650}.status{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}.status.owned{color:var(--green);font-weight:650}.status.duplicate{color:var(--orange);font-weight:650}.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0}.stepper button{border:0;border-radius:0;font-size:20px;width:36px;height:36px;padding:0;line-height:1}.stepper output{min-width:32px;text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.empty{padding:24px;color:var(--muted);text-align:center}.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.trade-grid h3{font-size:16px;margin-bottom:8px}.list{list-style:none;padding:0;margin:0;max-height:430px;overflow:auto}.list li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #edf0ed}.list li:last-child{border-bottom:0}.list li b{font-size:13px;white-space:nowrap;color:var(--green)}.list li span{min-width:0}.list .meta{font-weight:400}.panel h2{font-size:20px;margin-bottom:6px}.panel>p{color:var(--muted);font-size:14px;margin-bottom:14px}textarea{resize:vertical;min-height:220px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin-bottom:10px}.notice{font-size:13px;margin:12px 0;color:var(--green);font-weight:650;min-height:20px}.notice.error{color:#a12727}.compare-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.compare-head button{flex-shrink:0}.footer{font-size:12px;color:var(--muted);margin-top:24px}.hidden,[hidden]{display:none!important}@media(max-width:700px){.shell{padding:20px 12px 40px}header{flex-direction:column;gap:12px}.save{text-align:left}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px 14px}.stat strong{font-size:26px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}.trade-grid{grid-template-columns:1fr}.card-row{padding:9px 10px;gap:9px;flex-wrap:wrap}.card-info{flex:1 1 36%}.status{white-space:normal;max-width:90px;font-size:11px}.stepper button{width:32px}.stepper output{min-width:25px}.set summary{padding:12px}.panel{padding:14px}.tabs{gap:0}.tabs button{padding:10px 6px;font-size:12px;flex:1;white-space:normal}.compare-head{flex-wrap:wrap}}@media(max-width:370px){.status{order:4;flex:1 0 100%;text-align:left;padding-left:29px;max-width:none}.card-info{flex-basis:40%}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div><p class="eyebrow">Redgrass · Collection tracker</p><h1>Painters Arsenal</h1><p>Keep track of your painting recipe cards and find your next trade.</p></div><div><div class="actions"><button id="backup">Export backup</button><button id="restore">Import backup</button><input id="backup-file" type="file" accept=".json,application/json" hidden></div><div class="save" id="save-state" role="status">Stored on this device</div></div></header>
+<section aria-label="Collection summary"><div class="stats"><div class="stat"><small>Collected</small><strong id="owned-stat">0</strong></div><div class="stat"><small>Missing</small><strong id="missing-stat">0</strong></div><div class="stat"><small>Spare copies</small><strong id="spare-stat">0</strong></div><div class="stat"><small>Total physical cards</small><strong id="total-stat">0</strong></div></div><div class="progress" id="overall-progress" role="progressbar" aria-label="Collection completion" aria-valuemin="0" aria-valuemax="100"><div></div></div><p class="progresslabel" id="progress-label"></p></section>
+<nav class="tabs" role="tablist" aria-label="Tracker views"><button id="tab-catalogue" role="tab" aria-controls="catalogue" aria-selected="true" data-tab="catalogue">Catalogue</button><button id="tab-share" role="tab" aria-controls="share" aria-selected="false" data-tab="share">Wanted &amp; duplicates</button><button id="tab-compare" role="tab" aria-controls="compare" aria-selected="false" data-tab="compare">Compare trades</button></nav>
+<div id="notice" class="notice" role="status" hidden></div>
+<section id="catalogue" role="tabpanel" aria-labelledby="tab-catalogue">
+<details class="note"><summary>Catalogue source &amp; verification notes</summary><p>Base checklist supplied by the collector; artist credits from the <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">official Painters Arsenal page</a> (checked 13 Dec 2026). Artist sections are views of the same inventory, not confirmed separate releases. Editing a card in one section updates it everywhere.</p><p>The official page credits Purple Skin to two artists. The collector confirmed that Angel Giraldez’s card is titled Quick Purple Skin; Durgin Paint Forge’s remains Purple Skin. Pale Skin is listed officially; Quick Pale Skin remains an unverified title pending confirmation. Overall progress counts all tracked identities once, including provisional entries. Older collection backups are supported; where both old Quick Purple Skin entries contain counts, the larger count is retained to avoid double-counting. Older trade lists should be regenerated.</p></details>
+<div class="filters"><label class="field">Search cards<input type="search" id="search" placeholder="e.g. cloak, NMM, skin" autocomplete="off"></label><label class="field">Set / artist<select id="set-filter"><option value="all">All sets</option></select></label><label class="field">Status<select id="status-filter"><option value="all">All statuses</option><option value="owned">Owned</option><option value="missing">Missing</option><option value="duplicate">Duplicates</option></select></label></div>
+<div class="result" id="result"></div><div id="sets"></div>
+</section>
+<section id="share" role="tabpanel" aria-labelledby="tab-share" hidden>
+<div class="trade-grid"><div class="panel"><h3 id="wanted-heading">Wanted</h3><ul class="list" id="wanted-list"></ul></div><div class="panel"><h3 id="spares-heading">Duplicates</h3><ul class="list" id="spares-list"></ul></div></div>
+<div class="panel"><h2>Share your trade list</h2><p>Copy a message for a chat or forum, or send the trade JSON file so another collector can compare it against their collection.</p><label class="field" for="share-text">Plain-text message</label><textarea id="share-text" readonly spellcheck="false"></textarea><div class="actions"><button class="primary" id="copy-share">Copy message</button><button id="export-trade">Export trade list (.json)</button></div></div></section>
+<section id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden><div class="panel"><div class="compare-head"><div><h2>Compare with another collector</h2><p class="note">Import their trade JSON. Your own collection will not be changed.</p></div><button id="clear-trade" hidden>Clear comparison</button></div><div class="actions"><button class="primary" id="import-trade">Import trade list (.json)</button><input id="trade-file" type="file" accept=".json,application/json" hidden></div><p id="trade-info" class="note" style="margin-top:12px;margin-bottom:0">No trade list loaded.</p></div><div class="trade-grid" id="compare-results" hidden><div class="panel"><h3 id="receive-heading">They have, I need</h3><ul class="list" id="receive-list"></ul></div><div class="panel"><h3 id="give-heading">I have, they need</h3><ul class="list" id="give-list"></ul></div></div></section>
+<footer class="footer">Unofficial collector tool · No account or server · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></footer>
+</main>
+<script>
+'use strict';
+// Titles are deliberately preserved verbatim from the collector's notes.
+const BASE = `Alien Blue Armour
+Asphalt
+Basic Eyes
+Basic Fire
+Blonde Hair
+Blue Cloak
+Blue Crystal
+Blue Jeans
+Blue Spandex
+Bronzed Skin
+Camouflage
+Colourful Leather
+Dark Cloak
+Dark Skin
+Detailed Skull
+Dirty Cloak
+Fireball
+Green Cloth
+Green Lenses
+Makeup Eyes
+Manga Face
+Metal Armour
+Metal Blade
+Monster Eyes
+Mossy Stone
+NMM Blade
+NMM Bronze
+NMM Gold
+NMM Golden Armour
+NMM Sword
+Orc Skin
+Purple Cloak
+Purple Cloth
+Purple Skin
+Quick Pale Skin
+Quick Purple Skin
+Quick Pale Gold
+Quick Zombie Skin
+Red Cloak
+Red Fabric
+Red Spandex
+Reptilian Eyes
+Stone Floor (3D Rocks)
+TMM Gold
+TMM Silver
+Tan Leather
+Textured Cloth
+Water Base
+Watery Eyes
+White Cloth
+White Wolf Hair
+Wood
+Wooden Shield
+Worn Armour
+Worn Leather
+Yellow Armour
+Yellow Cloth
+Yellow Skin`.split('\n');
+// Artist-to-title factual index, official page, 2026-12-13.
+const ARTISTS = [
+ ['Angel Giraldez','Basic Eyes|Monster Eyes|Dark Skin|Green Lenses|Orc Skin|Pale Skin|Quick Purple Skin|Reptilian Eyes|White Cloth|Wood|Green Cloth|Purple Cloth'],
+ ['Mb_shizune','Blue Crystal|Stone Floor (3D Rocks)|Detailed Skull'],
+ ['Redgrassgames','Dirty Cloak|Mossy Stone|Quick Pale Gold'],
+ ['Wavecolors.tabletopart','Wooden Shield'],
+ ['CHK Minis','Yellow Cloth|Basic Fire'],
+ ['Don Suratos','Watery Eyes|Worn Armour|Colourful Leather'],
+ ['Droidena','Water Base'],
+ ['Durgin Paint Forge','Metal Armour|Purple Skin|Textured Cloth|Yellow Skin'],
+ ['Elminiaturista','Yellow Armour|NMM Blade'],
+ ['Hendarion','Camouflage|Purple Cloak|Makeup Eyes|NMM Sword'],
+ ['javilozano_miniatures','Alien Blue Armour'],
+ ['Mejers.nerdcave','Blue Jeans|Tan Leather|Fireball'],
+ ['Mamikonpaints','Red Cloak|TMM Silver'],
+ ['Flameonminiatures','NMM Golden Armour'],
+ ['Lillegend_studio','NMM Gold|Quick Zombie Skin'],
+ ['The Painting Coach','Red Fabric|TMM Gold'],
+ ['Matt.Paint13','Red Spandex|Blue Spandex'],
+ ['Mihausz','NMM Bronze'],
+ ['Nrmpaint','Dark Cloak|Blue Cloak'],
+ ['Oscar Lars','Blonde Hair|Worn Leather|Metal Blade'],
+ ['Pintandominiatures','Bronzed Skin'],
+ ['Pintureando.miniatures','Manga Face'],
+ ['Trained to Paint','Asphalt|White Wolf Hair']
+];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const records=new Map(), byTitle=new Map();
+const artistGroups=ARTISTS.map(([artist,titles])=>({id:'artist-'+slug(artist),name:artist,slots:titles.split('|').map(name=>{
+ // Keep the previous stable ID for the corrected Angel Giraldez card.
+ const id=(artist==='Angel Giraldez'&&name==='Quick Purple Skin')?'purple-skin--angel-giraldez':slug(name)+'--'+slug(artist), card={id,name,artist,verified:true};
+ records.set(id,card); if(!byTitle.has(name))byTitle.set(name,[]); byTitle.get(name).push(id); return [id];
+})}));
+const baseGroup={id:'base',name:'Base set',slots:BASE.map(name=>{
+ if(byTitle.has(name))return byTitle.get(name).slice();
+ const id=slug(name)+'--unverified';records.set(id,{id,name,artist:null,verified:false});return [id];
+})};
+const groups=[baseGroup,...artistGroups];
+const cards=[...records.values()].sort((a,b)=>a.name.localeCompare(b.name,'en')||(a.artist||'').localeCompare(b.artist||'','en'));
+const STORAGE='painters-arsenal.collection.v1';
+const MAX=999999; // Practical bound for validation; no real collection should hit this.
+const $=id=>document.getElementById(id);
+let counts=Object.create(null), peer=null, openGroups=new Set(['base']), activeTab='catalogue';
+const count=id=>counts[id]||0;
+const spare=id=>Math.max(0,count(id)-1);
+const plural=(n,s)=>n===1?s:s+'s';
+const label=card=>card.name+(card.artist?' — '+card.artist:' — unverified');
+const validObject=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+function parseBackup(data){
+ if(!validObject(data)||data.type!=='painters-arsenal-collection'||data.version!==1||!validObject(data.counts))throw Error('Not a supported collection backup (version 1).');
+ const clean=Object.create(null);
+ for(const [oldId,n] of Object.entries(data.counts)){
+  const id=oldId==='quick-purple-skin--unverified'?'purple-skin--angel-giraldez':oldId;
+  if(!records.has(id))throw Error('Unknown card ID: '+id+'. Use the same catalogue version.');
+  if(!Number.isSafeInteger(n)||n<0||n>MAX)throw Error('Invalid copy count for '+id+'.');
+  if(n)clean[id]=Math.max(clean[id]||0,n);
+ }return clean;
+}
+function snapshot(){return {type:'painters-arsenal-collection',version:1,counts:{...counts}};}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(snapshot()));$('save-state').textContent='Saved on this device';return true;}catch(e){$('save-state').textContent='Not saved — export a backup';return false;}}
+function load(){try{const raw=localStorage.getItem(STORAGE);if(raw)counts=parseBackup(JSON.parse(raw));$('save-state').textContent='Stored on this device';}catch(e){$('save-state').textContent='Storage unavailable or unreadable — export backups';}}
+function notify(message,error=false){const el=$('notice');el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);}
+function setCount(id,n){if(!records.has(id))return; n=Math.max(0,Math.min(MAX,n));if(n)counts[id]=n;else delete counts[id];save();render();}
+function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
+function renderStats(){const s=stats(), pct=Math.round(s.owned/cards.length*100);$('owned-stat').replaceChildren(document.createTextNode(s.owned+' '),node('span','/ '+cards.length));$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('total-stat').textContent=s.total;$('overall-progress').firstElementChild.style.width=pct+'%';$('overall-progress').setAttribute('aria-valuenow',pct);$('progress-label').textContent=pct+'% complete · '+cards.length+' tracked card identities, including provisional titles';}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function statusMatch(id,status){const n=count(id);return status==='all'||(status==='owned'&&n>0)||(status==='missing'&&n===0)||(status==='duplicate'&&n>1);}
+function renderCard(card,group){const n=count(card.id),row=node('div',undefined,'card-row'),check=node('input');check.type='checkbox';check.checked=n>0;check.id=group.id+'--'+card.id;check.dataset.card=card.id;check.dataset.action='check';check.setAttribute('aria-label','Own '+label(card));
+ const info=node('div',undefined,'card-info'), name=node('label',card.name,'card-name');name.htmlFor=check.id;info.append(name);
+ if(!card.verified)info.append(node('span','Unverified — supplied checklist','meta flag'));else if(group.id==='base')info.append(node('span',card.artist,'meta'));
+ const status=node('span',n===0?'Missing':n===1?'Owned ×1':'Owned ×'+n+' · '+spare(card.id)+' '+plural(spare(card.id),'duplicate'),'status '+(n>1?'duplicate':n?'owned':''));
+ const step=node('div',undefined,'stepper');for(const [action,text,disabled] of [['minus','−',n===0],['count',String(n),false],['plus','+',n===MAX]]){if(action==='count'){step.append(node('output',text));continue;}const b=node('button',text);b.type='button';b.disabled=disabled;b.dataset.action=action;b.dataset.card=card.id;b.setAttribute('aria-label',(action==='plus'?'Add copy of ':'Remove copy of ')+label(card));step.append(b);}row.append(check,info,status,step);return row;}
+function renderCatalogue(){const container=$('sets'), query=$('search').value.trim().toLowerCase(),selected=$('set-filter').value,status=$('status-filter').value,filtering=!!query||selected!=='all'||status!=='all';
+ const focus=document.activeElement, focusKey=focus?.dataset?.card?{id:focus.dataset.card,action:focus.dataset.action,group:focus.closest('details')?.dataset.group}:null;
+ const fragment=document.createDocumentFragment(), displayed=new Set();let groupCount=0;
+ for(const g of groups){if(selected!=='all'&&g.id!==selected)continue;
+ const ids=g.slots.flat(),matching=ids.filter(id=>{const c=records.get(id);return (!query||[c.name,c.artist||'',g.name].some(v=>v.toLowerCase().includes(query)))&&statusMatch(id,status);});
+ if(!matching.length)continue;matching.forEach(id=>displayed.add(id));groupCount++;
+ const owned=g.slots.filter(slot=>slot.some(id=>count(id)>0)).length,details=node('details',undefined,'set');details.dataset.group=g.id;details.open=filtering||openGroups.has(g.id);
+ const summary=node('summary'),title=node('div',undefined,'set-title');title.append(node('h2',g.name));if(g.id==='base')title.append(node('small',BASE.length+' original titles'));else title.append(node('small',g.slots.length+' '+plural(g.slots.length,'tutorial')+' · artist view'));
+ summary.append(title,node('span',owned+' / '+g.slots.length+' collected','set-count'));details.append(summary);
+ const progress=node('div',undefined,'progress'),bar=node('div');bar.style.width=(100*owned/g.slots.length)+'%';progress.append(bar);details.append(progress);
+ const rows=node('div');for(const id of matching)rows.append(renderCard(records.get(id),g));details.append(rows);fragment.append(details);
+ details.addEventListener('toggle',()=>{if(!filtering&&details.isConnected){if(details.open)openGroups.add(g.id);else openGroups.delete(g.id);}});
+ }
+ if(!groupCount)fragment.append(node('div','No cards match these filters.','panel empty'));container.replaceChildren(fragment);
+ $('result').textContent=displayed.size+' distinct '+plural(displayed.size,'card')+' in '+groupCount+' '+plural(groupCount,'section')+' · artist views share counts with the base checklist';
+ if(focusKey){const next=[...container.querySelectorAll('[data-card]')].find(e=>e.dataset.card===focusKey.id&&e.dataset.action===focusKey.action&&e.closest('details')?.dataset.group===focusKey.group);if(next&&!next.disabled)next.focus({preventScroll:true});}
+}
+function tradeData(){return {type:'painters-arsenal-trade',version:2,wanted:cards.filter(c=>count(c.id)===0).map(c=>c.id),duplicates:Object.fromEntries(cards.filter(c=>spare(c.id)>0).map(c=>[c.id,spare(c.id)]))};}
+function fillList(id,items,empty){const list=$(id);list.replaceChildren();if(!items.length){list.append(node('li',empty,'meta'));return;}for(const {card,amount} of items){const li=node('li'),wrap=node('span',card.name);wrap.append(node('span',card.artist||'Unverified — supplied checklist','meta'));li.append(wrap);if(amount)li.append(node('b',amount));list.append(li);}}
+function renderTrade(){const data=tradeData(),wanted=data.wanted.map(id=>({card:records.get(id)})),dupes=cards.filter(c=>data.duplicates[c.id]).map(c=>({card:c,amount:'×'+data.duplicates[c.id]}));$('wanted-heading').textContent='Wanted · '+wanted.length;$('spares-heading').textContent='Duplicates · '+stats().spares+' spares';fillList('wanted-list',wanted,'No missing cards.');fillList('spares-list',dupes,'No spare copies yet.');
+ $('share-text').value=['Painters Arsenal — looking to trade!','','DUPLICATES ('+stats().spares+' spare copies)',...(dupes.length?dupes.map(({card,amount})=>'- '+label(card)+' '+amount):['- None']),'','WANTED ('+wanted.length+' cards)',...(wanted.length?wanted.map(({card})=>'- '+label(card)):['- None']),'','Let me know if you have a match.'].join('\n');}
+function parseTrade(data){if(!validObject(data)||data.type!=='painters-arsenal-trade'||data.version!==2||!Array.isArray(data.wanted)||!validObject(data.duplicates))throw Error('Not a supported trade list (version 2). Ask the collector to export a new trade list using the updated app.');const wanted=new Set(),duplicates=new Map();for(const id of data.wanted){if(typeof id!=='string'||!records.has(id)||wanted.has(id))throw Error('Unknown or repeated wanted card ID.');wanted.add(id);}for(const [id,n] of Object.entries(data.duplicates)){if(!records.has(id)||wanted.has(id)||!Number.isSafeInteger(n)||n<1||n>=MAX)throw Error('Invalid duplicate entry: '+id);duplicates.set(id,n);}return {wanted,duplicates};}
+function renderCompare(){const visible=!!peer;$('compare-results').hidden=!visible;$('clear-trade').hidden=!visible;if(!peer){$('trade-info').textContent='No trade list loaded.';return;}const receive=cards.filter(c=>count(c.id)===0&&peer.duplicates.has(c.id)).map(c=>({card:c,amount:peer.duplicates.get(c.id)+' available'}));const give=cards.filter(c=>spare(c.id)>0&&peer.wanted.has(c.id)).map(c=>({card:c,amount:spare(c.id)+' available'}));$('trade-info').textContent='Trade list loaded · '+peer.wanted.size+' wanted · '+peer.duplicates.size+' duplicate titles. Matches update as you edit your collection.';$('receive-heading').textContent='They have, I need · '+receive.length;$('give-heading').textContent='I have, they need · '+give.length;fillList('receive-list',receive,'No matching cards.');fillList('give-list',give,'No matching cards.');}
+function render(){renderStats();renderCatalogue();renderTrade();renderCompare();}
+function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function dateStamp(){return new Date().toISOString().slice(0,10);}
+async function readFile(input,handler){const file=input.files[0];input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (maximum 1 MB).');const data=JSON.parse(await file.text());handler(data);}catch(e){notify('Import failed: '+e.message,true);}}
+function switchTab(tab){activeTab=tab;for(const b of document.querySelectorAll('[data-tab]')){const active=b.dataset.tab===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.dataset.tab).hidden=!active;}notify('');}
+for(const g of groups){const opt=node('option',g.name);opt.value=g.id;$('set-filter').append(opt);}
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const {card,action}=b.dataset;setCount(card,count(card)+(action==='plus'?1:-1));});
+$('sets').addEventListener('change',e=>{const b=e.target;if(b.dataset.action==='check'){const n=count(b.dataset.card);if(!b.checked&&n>1&&!confirm('Remove all '+n+' copies of this card?')){b.checked=true;return;}setCount(b.dataset.card,b.checked?Math.max(n,1):0);}});
+$('search').addEventListener('input',renderCatalogue);$('set-filter').addEventListener('change',renderCatalogue);$('status-filter').addEventListener('change',renderCatalogue);
+for(const b of document.querySelectorAll('[data-tab]')){b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});}
+$('backup').onclick=()=>download(snapshot(),'painters-arsenal-collection-'+dateStamp()+'.json');$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>{const next=parseBackup(data);if(Object.keys(counts).length&&!confirm('Replace your current collection with this backup?'))return;counts=next;const ok=save();render();notify(ok?'Collection restored.':'Collection restored in memory only. Export a backup.',!ok);});
+$('export-trade').onclick=()=>download(tradeData(),'painters-arsenal-trade-'+dateStamp()+'.json');$('copy-share').onclick=async()=>{const t=$('share-text');try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t.value);notify('Trade message copied.');}catch(e){t.focus();t.select();try{if(document.execCommand('copy')){notify('Trade message copied.');return;}}catch(e){}notify('Message selected. Press Ctrl+C or Cmd+C to copy.');}};
+$('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{peer=parseTrade(data);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{peer=null;renderCompare();notify('Comparison cleared.');};
+load();switchTab('catalogue');render();
+</script>
+</body>
+</html>
