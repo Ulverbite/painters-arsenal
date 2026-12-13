@@ -1047,9 +1047,13 @@
     .trade-textarea:focus{border-color:var(--ctrl-border)}
     .trade-textarea::placeholder{color:var(--ink-placeholder)}
     .collector-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .collector-field label{font-size:13px;font-weight:500;color:var(--ink-primary)}
+    .collector-field label,.collector-field-label{font-size:13px;font-weight:500;color:var(--ink-primary)}
     .collector-field input{width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid var(--line-subtle);border-radius:10px;background:var(--bg-page);color:var(--ink-primary);font:inherit;font-size:14px}
     .collector-field input::placeholder{color:var(--ink-placeholder)}
+    .peer-identity{display:flex;align-items:center;gap:8px;min-height:42px;padding:10px 12px;border:1px solid var(--line-subtle);border-radius:10px;background:var(--bg-page);color:var(--ink-primary);font-size:14px;line-height:20px;overflow-wrap:anywhere;min-width:0}
+    .peer-identity svg{width:17px;height:17px;flex-shrink:0;color:var(--ink-secondary)}
+    .peer-identity span{min-width:0;font-weight:500}
+    .peer-identity.is-empty span{color:var(--ink-placeholder);font-weight:400}
     .collector-field input:focus{border-color:var(--ctrl-border)}
     .collector-help{font-size:12px;line-height:1.45;color:var(--ink-secondary)}
     .trade-info{overflow-wrap:anywhere}
@@ -1342,6 +1346,14 @@
 
         <div class="trade-box">
           <h2 class="trade-box-title">Compare with another collector</h2>
+          <div class="collector-field" aria-live="polite">
+            <span class="collector-field-label">Trader nickname</span>
+            <div class="peer-identity is-empty" id="peer-identity">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+              <span id="peer-name">No trader loaded</span>
+            </div>
+            <p class="collector-help" id="peer-export-date">Import or paste a trade JSON to identify the trader.</p>
+          </div>
           <textarea id="other-trade-input" class="trade-textarea" placeholder="Paste another collector's trade JSON here..." aria-label="Paste collector trade JSON"></textarea>
           <div class="trade-actions">
             <button class="btn btn-white" id="btn-run-compare" type="button">Compare</button>
@@ -1533,7 +1545,7 @@ function fillList(id,items,empty){const list=$(id);list.replaceChildren();const 
 function renderTrade(){const data=tradeData(),wanted=data.wanted.map(id=>({card:records.get(id)})),dupes=cards.filter(c=>data.duplicates[c.id]).map(c=>({card:c,amount:'×'+data.duplicates[c.id]}));$('wanted-heading').textContent=wanted.length;$('spares-heading').textContent=dupes.length;fillList('wanted-list',wanted,'No missing cards.');fillList('spares-list',dupes,'No spare copies yet.');
  $('share-text').value=['Painters Arsenal - looking to trade!'+(collectorName?' ('+collectorName+')':''),'','DUPLICATES ('+stats().spares+' spare copies)',...(dupes.length?dupes.map(({card,amount})=>'- '+tradeLabel(card)+' '+amount):['- None']),'','WANTED ('+wanted.length+' cards)',...(wanted.length?wanted.map(({card})=>'- '+tradeLabel(card)):['- None']),'','Let me know if you have a match.'].join('\n');}
 function parseTrade(data){if(!validObject(data)||data.type!=='painters-arsenal-trade'||data.version!==3||!Array.isArray(data.wanted)||!validObject(data.duplicates))throw Error('Not a supported trade list (version 3). Ask the collector to export a new trade list using the updated app.');const wanted=new Set(),duplicates=new Map();for(const id of data.wanted){if(typeof id!=='string'||!records.has(id)||wanted.has(id))throw Error('Unknown or repeated wanted card ID.');wanted.add(id);}for(const [id,n] of Object.entries(data.duplicates)){if(!records.has(id)||wanted.has(id)||!Number.isSafeInteger(n)||n<1||n>=MAX)throw Error('Invalid duplicate entry: '+id);duplicates.set(id,n);}return {wanted,duplicates,...readExportMetadata(data)};}
-function renderCompare(){const visible=!!peer;$('clear-trade').hidden=!visible;if(!peer){$('trade-info').textContent='No trade list loaded.';$('match-they-count').textContent='0';$('match-i-count').textContent='0';fillList('receive-list',[],'No matching cards yet.');fillList('give-list',[],'No matching cards yet.');return;}const receive=cards.filter(c=>count(c.id)===0&&peer.duplicates.has(c.id)).map(c=>({card:c,amount:peer.duplicates.get(c.id)+' available'}));const give=cards.filter(c=>spare(c.id)>0&&peer.wanted.has(c.id)).map(c=>({card:c,amount:spare(c.id)+' available'}));$('trade-info').textContent=(peer.collectorName?'Trading with '+peer.collectorName:'Trade list loaded — unnamed collector')+(peer.exportedAt?' · Exported '+new Date(peer.exportedAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'')+' · '+peer.wanted.size+' wanted · '+peer.duplicates.size+' duplicate titles. Matches update as you edit your collection.';$('match-they-count').textContent=receive.length;$('match-i-count').textContent=give.length;fillList('receive-list',receive,'No matching cards.');fillList('give-list',give,'No matching cards.');}
+function renderCompare(){const visible=!!peer;$('clear-trade').hidden=!visible;$('peer-identity').classList.toggle('is-empty',!peer||!peer.collectorName);$('peer-name').textContent=peer?(peer.collectorName||'Unnamed collector'):'No trader loaded';$('peer-export-date').textContent=peer?(peer.exportedAt?'Exported '+new Date(peer.exportedAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Export date unavailable.'):'Import or paste a trade JSON to identify the trader.';if(!peer){$('trade-info').textContent='No trade list loaded.';$('match-they-count').textContent='0';$('match-i-count').textContent='0';fillList('receive-list',[],'No matching cards yet.');fillList('give-list',[],'No matching cards yet.');return;}const receive=cards.filter(c=>count(c.id)===0&&peer.duplicates.has(c.id)).map(c=>({card:c,amount:peer.duplicates.get(c.id)+' available'}));const give=cards.filter(c=>spare(c.id)>0&&peer.wanted.has(c.id)).map(c=>({card:c,amount:spare(c.id)+' available'}));$('trade-info').textContent='Trade list loaded · '+peer.wanted.size+' wanted · '+peer.duplicates.size+' duplicate titles. Matches update as you edit your collection.';$('match-they-count').textContent=receive.length;$('match-i-count').textContent=give.length;fillList('receive-list',receive,'No matching cards.');fillList('give-list',give,'No matching cards.');}
 function render(){renderStats();renderCatalogue();renderTrade();renderCompare();}
 function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportFile(data,kind){const exportedAt=new Date().toISOString();const unique=crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');const payload={...data,exportedAt};if(collectorName)payload.collectorName=collectorName;download(payload,exportFilename(kind,collectorName,exportedAt,unique));}
@@ -1549,6 +1561,7 @@ $('export-trade').onclick=()=>exportFile(tradeData(),'trade');$('copy-share').on
 $('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{peer=parseTrade(data);$('other-trade-input').value=JSON.stringify(data,null,2);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{peer=null;$('other-trade-input').value='';renderCompare();notify('Comparison cleared.');};
 for(const chip of document.querySelectorAll('.chip[data-status]')){chip.setAttribute('aria-pressed',String(chip.dataset.status==='all'));chip.addEventListener('click',()=>{$('status-filter').value=chip.dataset.status;for(const c of document.querySelectorAll('.chip[data-status]')){const active=c===chip;c.classList.toggle('is-active',active);c.setAttribute('aria-pressed',String(active));}renderCatalogue();});}
 $('btn-copy-quick-trade').onclick=()=>$('copy-share').click();
+$('other-trade-input').addEventListener('input',()=>{if(peer){peer=null;renderCompare();}});
 $('btn-run-compare').onclick=()=>{try{peer=parseTrade(JSON.parse($('other-trade-input').value));renderCompare();notify('Trade list imported. Your collection is unchanged.');}catch(e){notify('Import failed: '+e.message,true);}};
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('catalogue');window.scrollTo({top:0});});
 const themeButton=$('theme-toggle');
