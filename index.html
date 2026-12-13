@@ -1214,7 +1214,7 @@
 
           <div class="select-wrap">
             <select id="set-filter" class="filter-select" aria-label="Filter by artist">
-              <option value="all">All artists · Base set</option>
+              <option value="all">All artists</option>
             </select>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
@@ -1501,6 +1501,13 @@ themeButton.addEventListener('click',()=>{
  try{localStorage.setItem('painters-arsenal.theme.v1',next);}catch(e){notify('Theme preference could not be saved on this device.',true);}
 });
 syncThemeButton();
+const compactSearch=window.matchMedia('(max-width: 820px)');
+function syncSearchPlaceholder(){
+ $('search').placeholder=compactSearch.matches?'Search cards':'Search cards or artists...';
+}
+if(compactSearch.addEventListener)compactSearch.addEventListener('change',syncSearchPlaceholder);
+else if(compactSearch.addListener)compactSearch.addListener(syncSearchPlaceholder);
+syncSearchPlaceholder();
 load();switchTab('catalogue');render();
 </script>
 </body>
