@@ -985,11 +985,9 @@
       <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
         <button class="nav-tab" role="tab" aria-selected="true" data-tab="catalogue" id="tab-catalogue" aria-controls="catalogue">
           Catalogue
-          <span class="tab-badge" id="badge-catalogue">58</span>
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="share" id="tab-share" aria-controls="share">
           Wanted &amp; Spares
-          <span class="tab-badge" id="badge-spares">0</span>
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="compare" id="tab-compare" aria-controls="compare">
           Compare trades
@@ -1307,7 +1305,7 @@ function load(){try{const raw=localStorage.getItem(STORAGE);if(raw)counts=parseB
 let noticeTimer;function notify(message,error=false){const el=$('notice');clearTimeout(noticeTimer);el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);if(message&&!error)noticeTimer=setTimeout(()=>{el.hidden=true;},3500);}
 function setCount(id,n){if(!records.has(id))return; n=Math.max(0,Math.min(MAX,n));if(n)counts[id]=n;else delete counts[id];save();render();}
 function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
-function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('badge-catalogue').textContent=cards.length;$('badge-spares').textContent=s.spares;$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
+function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function statusMatch(id,status){const n=count(id);return status==='all'||(status==='owned'&&n>0)||(status==='missing'&&n===0)||(status==='duplicate'&&n>1);}
 const indexById=new Map(BASE.map((name,i)=>[byTitle.get(name)[0],i+1]));
