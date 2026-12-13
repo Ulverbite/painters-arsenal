@@ -1091,21 +1091,64 @@
     .creator-content{min-width:0}
     @media(max-width:540px){.creator-section{gap:14px;flex-direction:column}.creator-emblem{flex:0 0 64px;width:64px;height:64px}}
 
-    /* Mobile catalogue controls: search and artist selection above status filters. */
+    /* Shared responsive grid for the overview, toolbar and catalogue. */
+    :root{
+      --workspace-gutter:32px;
+      --grid-gap:16px;
+      --card-padding:20px;
+      --workspace-columns:4;
+      --section-gap:24px;
+      --control-height:40px;
+      --control-padding:14px;
+    }
+    .app-header-inner{padding-inline:var(--workspace-gutter)}
+    .app-main{padding-inline:var(--workspace-gutter)}
+    .overview-grid,.card-grid,.toolbar{
+      display:grid;
+      grid-template-columns:repeat(var(--workspace-columns),minmax(0,1fr));
+      gap:var(--grid-gap);
+    }
+    .overview-grid{margin-bottom:var(--section-gap)}
+    .stat-card,.recipe-card{padding:var(--card-padding);min-width:0}
+    .stat-meta{min-width:0}
+    .toolbar{align-items:center;margin-bottom:16px}
+    .toolbar-left{
+      grid-column:span 2;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:var(--grid-gap);
+      width:100%;
+      min-width:0;
+    }
+    .search-field,.select-wrap{min-width:0;width:100%;max-width:none}
+    .search-input,.filter-select{
+      width:100%;max-width:100%;
+      height:var(--control-height);
+      font-size:13.5px;
+    }
+    .search-input{padding:0 var(--control-padding) 0 calc(var(--control-padding) + 24px)}
+    .search-field .icon{left:var(--control-padding)}
+    .filter-select{padding:0 calc(var(--control-padding) + 20px) 0 var(--control-padding);text-overflow:ellipsis}
+    .select-wrap .icon{right:var(--control-padding)}
+    .filter-chips{grid-column:span 2;justify-content:flex-end;min-width:0;gap:8px}
+    .filter-chips .chip{height:var(--control-height);padding-inline:var(--control-padding);justify-content:center}
+    @media(max-width:1100px){
+      :root{--workspace-columns:2;--workspace-gutter:24px;--card-padding:18px}
+      .filter-chips{grid-column:1/-1;justify-content:flex-start}
+    }
     @media(max-width:820px){
-      .toolbar{flex-direction:column;align-items:stretch;gap:12px}
-      .toolbar-left{display:flex;flex:0 0 auto;width:100%;min-width:0;gap:10px;flex-wrap:nowrap}
-      .search-field{flex:1 1 0;min-width:0;max-width:none;width:auto}
-      .select-wrap{flex:1 1 0;min-width:0;max-width:none}
-      .filter-select{width:100%;max-width:100%;text-overflow:ellipsis}
-      .filter-chips{width:100%;justify-content:flex-start;gap:6px}
+      :root{--workspace-gutter:20px;--grid-gap:12px;--card-padding:16px;--section-gap:20px}
     }
     @media(max-width:540px){
-      .toolbar-left{flex-direction:row;align-items:center}
-      .search-field,.select-wrap{flex:1 1 0;min-width:0;width:auto}
-      .filter-chips{flex-wrap:wrap}
-      .filter-chips .chip{flex:1 0 auto;justify-content:center;padding:0 10px}
+      :root{--workspace-gutter:12px;--control-padding:12px}
+      .card-grid{grid-template-columns:minmax(0,1fr)}
+      .toolbar{row-gap:12px;margin-bottom:12px}
+      .filter-chips{gap:6px;flex-wrap:wrap}
+      .filter-chips .chip{flex:1 0 auto;padding-inline:10px}
+      .stat-card{gap:4px}
+      .stat-value{font-size:24px}
     }
+    @media(max-width:360px){:root{--card-padding:12px;--control-padding:10px}}
 </style>
 </head>
 <body>
