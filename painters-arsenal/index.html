@@ -143,7 +143,7 @@
     }
 
     .brand-pill {
-      height: 38px;
+      height: 44px;
       padding: 0 14px 0 8px;
       background: var(--ctrl-bg);
       border-radius: var(--radius-pill);
@@ -166,11 +166,14 @@
       justify-content: center;
     }
 
+    .brand-text{display:flex;flex-direction:column;justify-content:center;gap:2px;white-space:nowrap}
     .brand-name {
       font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.025em;
+      line-height:1.15;
     }
+    .brand-subtitle{font-size:10.5px;font-weight:500;line-height:1.15;color:var(--ink-secondary)}
 
     /* Segmented Navigation */
     .nav-tabs {
@@ -986,7 +989,8 @@
       .app-header-inner{padding:0 12px;gap:10px}
       .header-actions{gap:4px}
       .header-actions .btn{padding:0 9px;font-size:12px}
-      .brand-pill{padding-right:10px;gap:6px}
+      .brand-pill{height:42px;padding-right:10px;gap:6px}
+      .brand-subtitle{font-size:10px}
       .brand-name{font-size:13px}
       .nav-tab{font-size:11.5px;padding:0 7px;gap:4px;white-space:nowrap}
       .app-main{padding:18px 12px 40px}
@@ -1185,10 +1189,10 @@
 <body>
   <header class="app-header">
     <div class="app-header-inner">
-      <a href="#catalogue" class="brand" aria-label="Painters Arsenal">
+      <a href="#catalogue" class="brand" aria-label="Painters Arsenal collection tracker">
         <span class="brand-pill">
           <span class="brand-monogram">PA</span>
-          <span class="brand-name">Painters Arsenal</span>
+          <span class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Collection tracker</span></span>
         </span>
       </a>
 
