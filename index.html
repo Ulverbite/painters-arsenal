@@ -15,7 +15,7 @@
 <nav class="tabs" role="tablist" aria-label="Tracker views"><button id="tab-catalogue" role="tab" aria-controls="catalogue" aria-selected="true" data-tab="catalogue">Catalogue</button><button id="tab-share" role="tab" aria-controls="share" aria-selected="false" data-tab="share">Wanted &amp; duplicates</button><button id="tab-compare" role="tab" aria-controls="compare" aria-selected="false" data-tab="compare">Compare trades</button></nav>
 <div id="notice" class="notice" role="status" hidden></div>
 <section id="catalogue" role="tabpanel" aria-labelledby="tab-catalogue">
-<details class="note"><summary>Catalogue source &amp; verification notes</summary><p>Base checklist supplied by the collector; artist credits from the <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">official Painters Arsenal page</a> (checked 13 Dec 2026). Artist sections are views of the same inventory, not confirmed separate releases. Editing a card in one section updates it everywhere.</p><p>The official page credits Purple Skin to two artists. The collector confirmed that Angel Giraldez’s card is titled Quick Purple Skin; Durgin Paint Forge’s remains Purple Skin. Pale Skin is listed officially; Quick Pale Skin remains an unverified title pending confirmation. Overall progress counts all tracked identities once, including provisional entries. Older collection backups are supported; where both old Quick Purple Skin entries contain counts, the larger count is retained to avoid double-counting. Older trade lists should be regenerated.</p></details>
+<details class="note"><summary>Catalogue source &amp; verification notes</summary><p>Base checklist supplied by the collector; artist credits from the <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">official Painters Arsenal page</a> (checked 13 Dec 2026). Artist sections are views of the same inventory, not confirmed separate releases. Editing a card in one section updates it everywhere.</p><p>The official page credits Purple Skin to two artists. The collector confirmed that Angel Giraldez’s card is titled Quick Purple Skin; Durgin Paint Forge’s remains Purple Skin. The collector identified Quick Pale Skin as the same Angel Giraldez tutorial listed officially as Pale Skin. Both corrected titles are tracked once, giving 58 distinct cards. Older collection backups are supported; where previous aliases contain counts for the same card, the larger count is retained to avoid double-counting. Older trade lists should be regenerated.</p></details>
 <div class="filters"><label class="field">Search cards<input type="search" id="search" placeholder="e.g. cloak, NMM, skin" autocomplete="off"></label><label class="field">Set / artist<select id="set-filter"><option value="all">All sets</option></select></label><label class="field">Status<select id="status-filter"><option value="all">All statuses</option><option value="owned">Owned</option><option value="missing">Missing</option><option value="duplicate">Duplicates</option></select></label></div>
 <div class="result" id="result"></div><div id="sets"></div>
 </section>
@@ -88,7 +88,7 @@ Yellow Cloth
 Yellow Skin`.split('\n');
 // Artist-to-title factual index, official page, 2026-12-13.
 const ARTISTS = [
- ['Angel Giraldez','Basic Eyes|Monster Eyes|Dark Skin|Green Lenses|Orc Skin|Pale Skin|Quick Purple Skin|Reptilian Eyes|White Cloth|Wood|Green Cloth|Purple Cloth'],
+ ['Angel Giraldez','Basic Eyes|Monster Eyes|Dark Skin|Green Lenses|Orc Skin|Quick Pale Skin|Quick Purple Skin|Reptilian Eyes|White Cloth|Wood|Green Cloth|Purple Cloth'],
  ['Mb_shizune','Blue Crystal|Stone Floor (3D Rocks)|Detailed Skull'],
  ['Redgrassgames','Dirty Cloak|Mossy Stone|Quick Pale Gold'],
  ['Wavecolors.tabletopart','Wooden Shield'],
@@ -116,7 +116,7 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const records=new Map(), byTitle=new Map();
 const artistGroups=ARTISTS.map(([artist,titles])=>({id:'artist-'+slug(artist),name:artist,slots:titles.split('|').map(name=>{
  // Keep the previous stable ID for the corrected Angel Giraldez card.
- const id=(artist==='Angel Giraldez'&&name==='Quick Purple Skin')?'purple-skin--angel-giraldez':slug(name)+'--'+slug(artist), card={id,name,artist,verified:true};
+ const id=(artist==='Angel Giraldez'&&name==='Quick Purple Skin')?'purple-skin--angel-giraldez':(artist==='Angel Giraldez'&&name==='Quick Pale Skin')?'pale-skin--angel-giraldez':slug(name)+'--'+slug(artist), card={id,name,artist,verified:true};
  records.set(id,card); if(!byTitle.has(name))byTitle.set(name,[]); byTitle.get(name).push(id); return [id];
 })}));
 const baseGroup={id:'base',name:'Base set',slots:BASE.map(name=>{
@@ -132,13 +132,13 @@ let counts=Object.create(null), peer=null, openGroups=new Set(['base']), activeT
 const count=id=>counts[id]||0;
 const spare=id=>Math.max(0,count(id)-1);
 const plural=(n,s)=>n===1?s:s+'s';
-const label=card=>card.name+(card.artist?' — '+card.artist:' — unverified');
+const label=card=>card.name+(card.artist?' — '+card.artist:' — Artist not listed');
 const validObject=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 function parseBackup(data){
  if(!validObject(data)||data.type!=='painters-arsenal-collection'||data.version!==1||!validObject(data.counts))throw Error('Not a supported collection backup (version 1).');
  const clean=Object.create(null);
  for(const [oldId,n] of Object.entries(data.counts)){
-  const id=oldId==='quick-purple-skin--unverified'?'purple-skin--angel-giraldez':oldId;
+  const id=oldId==='quick-purple-skin--unverified'?'purple-skin--angel-giraldez':oldId==='quick-pale-skin--unverified'?'pale-skin--angel-giraldez':oldId;
   if(!records.has(id))throw Error('Unknown card ID: '+id+'. Use the same catalogue version.');
   if(!Number.isSafeInteger(n)||n<0||n>MAX)throw Error('Invalid copy count for '+id+'.');
   if(n)clean[id]=Math.max(clean[id]||0,n);
@@ -150,12 +150,12 @@ function load(){try{const raw=localStorage.getItem(STORAGE);if(raw)counts=parseB
 function notify(message,error=false){const el=$('notice');el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);}
 function setCount(id,n){if(!records.has(id))return; n=Math.max(0,Math.min(MAX,n));if(n)counts[id]=n;else delete counts[id];save();render();}
 function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
-function renderStats(){const s=stats(), pct=Math.round(s.owned/cards.length*100);$('owned-stat').replaceChildren(document.createTextNode(s.owned+' '),node('span','/ '+cards.length));$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('total-stat').textContent=s.total;$('overall-progress').firstElementChild.style.width=pct+'%';$('overall-progress').setAttribute('aria-valuenow',pct);$('progress-label').textContent=pct+'% complete · '+cards.length+' tracked card identities, including provisional titles';}
+function renderStats(){const s=stats(), pct=Math.round(s.owned/cards.length*100);$('owned-stat').replaceChildren(document.createTextNode(s.owned+' '),node('span','/ '+cards.length));$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('total-stat').textContent=s.total;$('overall-progress').firstElementChild.style.width=pct+'%';$('overall-progress').setAttribute('aria-valuenow',pct);$('progress-label').textContent=pct+'% complete · '+cards.length+' unique cards';}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function statusMatch(id,status){const n=count(id);return status==='all'||(status==='owned'&&n>0)||(status==='missing'&&n===0)||(status==='duplicate'&&n>1);}
 function renderCard(card,group){const n=count(card.id),row=node('div',undefined,'card-row'),check=node('input');check.type='checkbox';check.checked=n>0;check.id=group.id+'--'+card.id;check.dataset.card=card.id;check.dataset.action='check';check.setAttribute('aria-label','Own '+label(card));
  const info=node('div',undefined,'card-info'), name=node('label',card.name,'card-name');name.htmlFor=check.id;info.append(name);
- if(!card.verified)info.append(node('span','Unverified — supplied checklist','meta flag'));else if(group.id==='base')info.append(node('span',card.artist,'meta'));
+ if(group.id==='base')info.append(node('span',card.artist||'Artist not listed','meta'));
  const status=node('span',n===0?'Missing':n===1?'Owned ×1':'Owned ×'+n+' · '+spare(card.id)+' '+plural(spare(card.id),'duplicate'),'status '+(n>1?'duplicate':n?'owned':''));
  const step=node('div',undefined,'stepper');for(const [action,text,disabled] of [['minus','−',n===0],['count',String(n),false],['plus','+',n===MAX]]){if(action==='count'){step.append(node('output',text));continue;}const b=node('button',text);b.type='button';b.disabled=disabled;b.dataset.action=action;b.dataset.card=card.id;b.setAttribute('aria-label',(action==='plus'?'Add copy of ':'Remove copy of ')+label(card));step.append(b);}row.append(check,info,status,step);return row;}
 function renderCatalogue(){const container=$('sets'), query=$('search').value.trim().toLowerCase(),selected=$('set-filter').value,status=$('status-filter').value,filtering=!!query||selected!=='all'||status!=='all';
@@ -175,11 +175,11 @@ function renderCatalogue(){const container=$('sets'), query=$('search').value.tr
  $('result').textContent=displayed.size+' distinct '+plural(displayed.size,'card')+' in '+groupCount+' '+plural(groupCount,'section')+' · artist views share counts with the base checklist';
  if(focusKey){const next=[...container.querySelectorAll('[data-card]')].find(e=>e.dataset.card===focusKey.id&&e.dataset.action===focusKey.action&&e.closest('details')?.dataset.group===focusKey.group);if(next&&!next.disabled)next.focus({preventScroll:true});}
 }
-function tradeData(){return {type:'painters-arsenal-trade',version:2,wanted:cards.filter(c=>count(c.id)===0).map(c=>c.id),duplicates:Object.fromEntries(cards.filter(c=>spare(c.id)>0).map(c=>[c.id,spare(c.id)]))};}
-function fillList(id,items,empty){const list=$(id);list.replaceChildren();if(!items.length){list.append(node('li',empty,'meta'));return;}for(const {card,amount} of items){const li=node('li'),wrap=node('span',card.name);wrap.append(node('span',card.artist||'Unverified — supplied checklist','meta'));li.append(wrap);if(amount)li.append(node('b',amount));list.append(li);}}
+function tradeData(){return {type:'painters-arsenal-trade',version:3,wanted:cards.filter(c=>count(c.id)===0).map(c=>c.id),duplicates:Object.fromEntries(cards.filter(c=>spare(c.id)>0).map(c=>[c.id,spare(c.id)]))};}
+function fillList(id,items,empty){const list=$(id);list.replaceChildren();if(!items.length){list.append(node('li',empty,'meta'));return;}for(const {card,amount} of items){const li=node('li'),wrap=node('span',card.name);wrap.append(node('span',card.artist||'Artist not listed','meta'));li.append(wrap);if(amount)li.append(node('b',amount));list.append(li);}}
 function renderTrade(){const data=tradeData(),wanted=data.wanted.map(id=>({card:records.get(id)})),dupes=cards.filter(c=>data.duplicates[c.id]).map(c=>({card:c,amount:'×'+data.duplicates[c.id]}));$('wanted-heading').textContent='Wanted · '+wanted.length;$('spares-heading').textContent='Duplicates · '+stats().spares+' spares';fillList('wanted-list',wanted,'No missing cards.');fillList('spares-list',dupes,'No spare copies yet.');
  $('share-text').value=['Painters Arsenal — looking to trade!','','DUPLICATES ('+stats().spares+' spare copies)',...(dupes.length?dupes.map(({card,amount})=>'- '+label(card)+' '+amount):['- None']),'','WANTED ('+wanted.length+' cards)',...(wanted.length?wanted.map(({card})=>'- '+label(card)):['- None']),'','Let me know if you have a match.'].join('\n');}
-function parseTrade(data){if(!validObject(data)||data.type!=='painters-arsenal-trade'||data.version!==2||!Array.isArray(data.wanted)||!validObject(data.duplicates))throw Error('Not a supported trade list (version 2). Ask the collector to export a new trade list using the updated app.');const wanted=new Set(),duplicates=new Map();for(const id of data.wanted){if(typeof id!=='string'||!records.has(id)||wanted.has(id))throw Error('Unknown or repeated wanted card ID.');wanted.add(id);}for(const [id,n] of Object.entries(data.duplicates)){if(!records.has(id)||wanted.has(id)||!Number.isSafeInteger(n)||n<1||n>=MAX)throw Error('Invalid duplicate entry: '+id);duplicates.set(id,n);}return {wanted,duplicates};}
+function parseTrade(data){if(!validObject(data)||data.type!=='painters-arsenal-trade'||data.version!==3||!Array.isArray(data.wanted)||!validObject(data.duplicates))throw Error('Not a supported trade list (version 3). Ask the collector to export a new trade list using the updated app.');const wanted=new Set(),duplicates=new Map();for(const id of data.wanted){if(typeof id!=='string'||!records.has(id)||wanted.has(id))throw Error('Unknown or repeated wanted card ID.');wanted.add(id);}for(const [id,n] of Object.entries(data.duplicates)){if(!records.has(id)||wanted.has(id)||!Number.isSafeInteger(n)||n<1||n>=MAX)throw Error('Invalid duplicate entry: '+id);duplicates.set(id,n);}return {wanted,duplicates};}
 function renderCompare(){const visible=!!peer;$('compare-results').hidden=!visible;$('clear-trade').hidden=!visible;if(!peer){$('trade-info').textContent='No trade list loaded.';return;}const receive=cards.filter(c=>count(c.id)===0&&peer.duplicates.has(c.id)).map(c=>({card:c,amount:peer.duplicates.get(c.id)+' available'}));const give=cards.filter(c=>spare(c.id)>0&&peer.wanted.has(c.id)).map(c=>({card:c,amount:spare(c.id)+' available'}));$('trade-info').textContent='Trade list loaded · '+peer.wanted.size+' wanted · '+peer.duplicates.size+' duplicate titles. Matches update as you edit your collection.';$('receive-heading').textContent='They have, I need · '+receive.length;$('give-heading').textContent='I have, they need · '+give.length;fillList('receive-list',receive,'No matching cards.');fillList('give-list',give,'No matching cards.');}
 function render(){renderStats();renderCatalogue();renderTrade();renderCompare();}
 function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
