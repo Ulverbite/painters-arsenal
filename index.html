@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved appearance before painting, independently of collection data.
+    try {
+      if (localStorage.getItem('painters-arsenal.theme.v1') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root {
       --bg-page: #f8f8f5;
@@ -970,6 +978,95 @@
       .toast{left:12px;right:12px;bottom:12px}
     }
     @media(max-width:360px){.brand-name{font-size:12px}.header-actions .icon{display:none}.stat-card{padding:10px}.nav-tab{font-size:10.5px}}
+
+    /* Global appearance: the same semantic surfaces in every workspace. */
+    :root {
+      --inverse-ink: #ffffff;
+      --action-bg: #1d1d1b;
+      --action-hover: #353533;
+      --action-ink: #ffffff;
+      --disabled-ink: #a4a4a0;
+      --focus-ring: #7356d8;
+      --toast-bg: #1d1d1b;
+      --toast-ink: #ffffff;
+      --toast-error: #a12626;
+      --owned-border: rgba(31,122,77,.28);
+      --progress-text: #6944dc;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #171716;
+      --bg-surface: #222220;
+      --ink-primary: #f3f3ef;
+      --ink-secondary: #b7b7b1;
+      --ink-muted: #a8a8a2;
+      --ink-placeholder: #a6a6a0;
+      --ctrl-bg: #2e2e2b;
+      --ctrl-border: #484844;
+      --ctrl-active: #42423e;
+      --ctrl-hover: #393936;
+      --line-card: #383835;
+      --line-subtle: #373734;
+      --state-owned: #75d6a1;
+      --state-owned-bg: rgba(117,214,161,.12);
+      --state-spare: #f5bb78;
+      --state-spare-dot: #f5bb78;
+      --state-spare-bg: rgba(245,187,120,.12);
+      --state-missing: #ff9393;
+      --state-missing-bg: rgba(255,147,147,.12);
+      --progress-text: #bfa7ff;
+      --inverse-ink: #171716;
+      --action-bg: #f0f0eb;
+      --action-hover: #d7d7d1;
+      --action-ink: #1d1d1b;
+      --disabled-ink: #73736e;
+      --focus-ring: #b49bff;
+      --toast-bg: #eeeeea;
+      --toast-ink: #1d1d1b;
+      --toast-error: #a12626;
+      --owned-border: rgba(117,214,161,.34);
+    }
+    .brand-monogram,.chip.is-active{color:var(--inverse-ink)}
+    .chip.is-active.chip-owned{color:var(--state-owned)}
+    .chip.is-active.chip-spare{color:var(--state-spare)}
+    .chip.is-active.chip-missing{color:var(--state-missing)}
+    .chip:hover{background:var(--ctrl-hover)}
+    .chip.is-active:hover{background:var(--ink-primary)}
+    .chip.is-active.chip-owned:hover{background:var(--state-owned-bg)}
+    .chip.is-active.chip-spare:hover{background:var(--state-spare-bg)}
+    .chip.is-active.chip-missing:hover{background:var(--state-missing-bg)}
+    .recipe-card.is-owned{border-color:var(--owned-border)}
+    .stepper-btn:disabled{color:var(--disabled-ink)}
+    .btn-dark,.btn-white{background:var(--action-bg);color:var(--action-ink);border-color:var(--action-bg)}
+    .btn-dark:hover,.btn-white:hover{background:var(--action-hover);border-color:var(--action-hover)}
+    .trade-workspace{background:var(--bg-page);color:var(--ink-primary);padding:0;gap:20px}
+    .trade-box,.match-card{background:var(--bg-surface);border:1px solid var(--line-card);color:var(--ink-primary)}
+    .trade-box-title{color:var(--ink-primary)}
+    .trade-textarea{background:var(--bg-page);color:var(--ink-primary);border-color:var(--line-subtle);font-family:inherit}
+    .trade-textarea:focus{border-color:var(--ctrl-border)}
+    .trade-textarea::placeholder{color:var(--ink-placeholder)}
+    .btn-dark-subtle{background:var(--bg-surface);color:var(--ink-primary);border:1px solid var(--ctrl-border)}
+    .btn-dark-subtle:hover{background:var(--ctrl-hover);border-color:var(--ink-primary)}
+    .trade-info,.match-empty{color:var(--ink-secondary)}
+    .match-label{color:var(--state-owned)}
+    .match-chip{background:var(--ctrl-bg);color:var(--ink-primary)}
+    .match-grid{padding-top:0}
+    .toast{background:var(--toast-bg);color:var(--toast-ink)}
+    .toast.error{background:var(--toast-error);color:#fff}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--focus-ring)}
+    .theme-toggle{width:38px;min-width:38px;padding:0;flex-shrink:0}
+    .theme-toggle .theme-sun{display:none}
+    :root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+    :root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+    @media(max-width:540px){
+      .trade-workspace{padding:0;gap:14px}
+      .header-actions .theme-toggle{width:38px;min-width:38px;padding:0}
+      .header-actions .theme-toggle .theme-moon{display:block}
+      :root[data-theme="dark"] .header-actions .theme-toggle .theme-moon{display:none}
+      :root[data-theme="dark"] .header-actions .theme-toggle .theme-sun{display:block}
+    }
+    @media(max-width:420px){.header-actions .btn:not(.theme-toggle) .icon{display:none}}
+    @media(max-width:350px){.app-header-inner{justify-content:center}.header-actions{justify-content:center}}
 </style>
 </head>
 <body>
@@ -1010,6 +1107,10 @@
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
           Import
+        </button>
+        <button class="btn btn-outline theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+          <svg class="icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
         <input type="file" id="backup-file" accept=".json,application/json" hidden />
       </div>
@@ -1335,6 +1436,19 @@ for(const chip of document.querySelectorAll('.chip[data-status]')){chip.setAttri
 $('btn-copy-quick-trade').onclick=()=>$('copy-share').click();
 $('btn-run-compare').onclick=()=>{try{peer=parseTrade(JSON.parse($('other-trade-input').value));renderCompare();notify('Trade list imported. Your collection is unchanged.');}catch(e){notify('Import failed: '+e.message,true);}};
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchTab('catalogue');window.scrollTo({top:0});});
+const themeButton=$('theme-toggle');
+function syncThemeButton(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ themeButton.setAttribute('aria-pressed',String(dark));
+ themeButton.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+themeButton.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;
+ syncThemeButton();
+ try{localStorage.setItem('painters-arsenal.theme.v1',next);}catch(e){notify('Theme preference could not be saved on this device.',true);}
+});
+syncThemeButton();
 load();switchTab('catalogue');render();
 </script>
 </body>
