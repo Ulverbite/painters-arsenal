@@ -1067,6 +1067,21 @@
     }
     @media(max-width:420px){.header-actions .btn:not(.theme-toggle) .icon{display:none}}
     @media(max-width:350px){.app-header-inner{justify-content:center}.header-actions{justify-content:center}}
+
+    /* Creator attribution stays in the footer, separate from the product identity. */
+    .app-footer{margin-top:48px}
+    .creator-section{border:1px solid var(--line-card);border-radius:var(--radius-card);background:var(--bg-surface);padding:24px 28px;color:var(--ink-primary)}
+    .creator-content{max-width:760px}
+    .creator-section .creator-wordmark{font-size:11px;font-weight:700;letter-spacing:.095em;text-transform:uppercase;color:var(--ink-secondary);margin:0 0 8px}
+    .creator-section h2{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}
+    .creator-section p:not(.creator-wordmark){font-size:13px;line-height:1.7;color:var(--ink-secondary);margin:0}
+    .creator-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+    .creator-links a{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--ink-primary);text-decoration:none;text-underline-offset:3px}
+    .creator-links a:hover{text-decoration:underline}
+    .creator-links a span{color:var(--ink-muted)}
+    .footer-meta{margin-top:18px}
+    .creator-disclaimer{margin-top:5px}
+    @media(max-width:540px){.app-footer{margin-top:32px}.creator-section{padding:18px}.creator-section h2{font-size:17px}.creator-links{gap:10px 16px}}
 </style>
 </head>
 <body>
@@ -1278,7 +1293,19 @@
         </div>
       </div>
     </section>
-  <footer class="app-footer"><details class="note"><summary>Catalogue source &amp; verification notes</summary><p>Base checklist supplied by the collector; artist credits from the <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">official Painters Arsenal page</a> (checked 13 Dec 2026). Artist sections are views of the same inventory, not confirmed separate releases. Editing a card in one section updates it everywhere.</p><p>The official page credits Purple Skin to two artists. The collector confirmed that Angel Giraldez’s card is titled Quick Purple Skin; Durgin Paint Forge’s remains Purple Skin. The collector identified Quick Pale Skin as the same Angel Giraldez tutorial listed officially as Pale Skin. Both corrected titles are tracked once, giving 58 distinct cards. Older collection backups are supported; where previous aliases contain counts for the same card, the larger count is retained to avoid double-counting. Older trade lists should be regenerated.</p></details><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p></footer></main>
+  <footer class="app-footer"><section class="creator-section" aria-labelledby="creator-heading">
+  <div class="creator-content">
+    <p class="creator-wordmark">Ulverbite Miniatures</p>
+    <h2 id="creator-heading">Created by a painter, for painters.</h2>
+    <p>Hi, I’m Andrej, the miniature painter behind Ulverbite Miniatures. I created this free collection tracker to help fellow painters organise their Painters Arsenal cards, find missing tutorials and exchange spare cards with the community.</p>
+    <nav class="creator-links" aria-label="Ulverbite Miniatures links">
+      <a href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Painting portfolio <span aria-hidden="true">↗</span></a>
+      <a href="https://ulverbiteminiatures.com/blog" target="_blank" rel="noopener noreferrer">Painting tutorials <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/ulverbiteminiatures/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</section>
+<div class="footer-meta"><details class="note"><summary>Catalogue source &amp; verification notes</summary><p>Base checklist supplied by the collector; artist credits from the <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">official Painters Arsenal page</a> (checked 13 Dec 2026). Artist sections are views of the same inventory, not confirmed separate releases. Editing a card in one section updates it everywhere.</p><p>The official page credits Purple Skin to two artists. The collector confirmed that Angel Giraldez’s card is titled Quick Purple Skin; Durgin Paint Forge’s remains Purple Skin. The collector identified Quick Pale Skin as the same Angel Giraldez tutorial listed officially as Pale Skin. Both corrected titles are tracked once, giving 58 distinct cards. Older collection backups are supported; where previous aliases contain counts for the same card, the larger count is retained to avoid double-counting. Older trade lists should be regenerated.</p></details><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent community project, not affiliated with or endorsed by Redgrass Creative.</p></div></footer></main>
 
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
 <script>
