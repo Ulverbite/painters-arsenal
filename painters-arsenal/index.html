@@ -723,6 +723,13 @@
       background: var(--bg-page);
     }
 
+    /* Keep the two collection lists on the same vertical rhythm. */
+    .split-grid .panel-head{min-height:53px}
+    .split-grid .compact-row{min-height:60px}
+    .split-grid .compact-row .stepper{min-height:38px;flex-shrink:0}
+    .split-grid .compact-row .btn{flex-shrink:0}
+    @media(max-width:540px){.split-grid .compact-row .btn{height:40px}}
+
     .compact-row-info {
       min-width: 0;
     }
