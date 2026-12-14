@@ -40,7 +40,7 @@ Collection quantities, the optional nickname and the selected theme are stored i
 - Unreadable saved collection data is protected against ordinary edits. The recovery controls allow downloading the original data or explicitly replacing it; the original is preserved locally before a confirmed replacement where storage permits.
 - Collection changes are synchronised between tabs using the same browser storage. Browser locks are used where supported, with stale-write checks as a fallback; concurrent edits without locking support cannot be guaranteed to be race-free.
 
-The site is hosted by GitHub Pages, which records visitor IP addresses for security. Fonts are self-hosted under their original SIL Open Font Licences. Cloudflare Web Analytics was used during development; the automatic beacon is paused pending consent review. See the [privacy notice](https://tools.ulverbiteminiatures.com/painters-arsenal/privacy.html) for details.
+The site is hosted by GitHub Pages, which records visitor IP addresses for security. Fonts are self-hosted under their original SIL Open Font Licences. Cloudflare Web Analytics is optional and is loaded only after explicit consent. Users can decline or change their preference through Privacy settings without losing access to any tracker feature. See the [privacy notice](https://tools.ulverbiteminiatures.com/painters-arsenal/privacy.html) for details.
 
 ## Catalogue and credits
 
@@ -56,6 +56,7 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | --- | --- |
 | `painters-arsenal/index.html` | Self-contained application: HTML, CSS, JavaScript and catalogue data |
 | `painters-arsenal/privacy.html` | Privacy information |
+| `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
 | `painters-arsenal/social-preview.png` | Original promotional artwork for shared links |
 | `index.html` | Root redirect to the tracker |

@@ -20,7 +20,7 @@ Initial public release preparation. This entry describes the current implementat
 - Responsive layouts, keyboard navigation, improved focus handling, clipboard fallback and semantic heading.
 - Creator attribution, independent-project disclaimer and basic privacy notice.
 - Custom domain, canonical URL, search metadata, Open Graph and Twitter/X metadata, and original 1200 × 630 social sharing image.
-- Cookieless Cloudflare Web Analytics integration tested during development; automatic collection paused pending consent review.
+- Optional cookieless Cloudflare Web Analytics with explicit opt-in, equal consent choices, locally remembered preference and withdrawal through Privacy settings.
 - Self-hosted Space Grotesk and Plus Jakarta Sans with original SIL Open Font Licences, and a dedicated privacy notice.
 - Project README and rights-reserved notice.
 

@@ -1288,6 +1288,21 @@
     @supports not (scrollbar-gutter: stable) {
       html { overflow-y: scroll; }
     }
+
+    /* Optional analytics: non-modal panel with equally prominent choices. */
+    .privacy-settings-link{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}
+    .privacy-settings-link:hover{color:var(--ink-primary)}
+    .analytics-panel{position:fixed;right:20px;bottom:20px;z-index:60;width:min(390px,calc(100% - 40px));max-height:calc(100vh - 40px);overflow:auto;padding:16px;background:var(--bg-surface);border:1px solid var(--ctrl-border);border-radius:8px;box-shadow:0 6px 28px rgba(0,0,0,.24);color:var(--ink-primary)}
+    .analytics-panel[hidden]{display:none}
+    .analytics-panel h2{font-family:var(--font-display);font-size:17px;line-height:1.3;font-weight:600;margin:0 0 8px}
+    .analytics-panel p{font-size:13px;line-height:1.6;color:var(--ink-secondary);margin:0 0 10px}
+    .analytics-panel a{color:var(--ink-primary);text-decoration:underline;text-underline-offset:2px}
+    .analytics-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .analytics-actions .btn{width:100%;height:auto;min-height:44px;padding:8px;white-space:normal;font-size:13px;text-align:center}
+    .analytics-panel :focus-visible,.privacy-settings-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .analytics-panel .analytics-status{color:var(--ink-primary)}
+    @media(max-width:540px){.analytics-panel{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 24px);max-height:calc(100dvh - 24px)}}
+
   </style>
 </head>
 <body>
@@ -1511,7 +1526,7 @@
     </nav>
   </div>
 </section>
-<div class="footer-meta"><div id="storage-recovery" class="storage-recovery" hidden><p>Saved data could not be read. Download the original data before starting fresh, or use Restore with a valid backup.</p><div class="trade-actions"><button class="btn btn-outline" id="download-recovery" type="button">Download original data</button><button class="btn btn-outline" id="reset-recovery" type="button">Start fresh</button></div></div><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent community project, not affiliated with or endorsed by <a href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a href="./privacy.html">Privacy notice</a>.</p><p class="creator-copyright">© 2026 <a href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
+<div class="footer-meta"><div id="storage-recovery" class="storage-recovery" hidden><p>Saved data could not be read. Download the original data before starting fresh, or use Restore with a valid backup.</p><div class="trade-actions"><button class="btn btn-outline" id="download-recovery" type="button">Download original data</button><button class="btn btn-outline" id="reset-recovery" type="button">Start fresh</button></div></div><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent community project, not affiliated with or endorsed by <a href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a href="./privacy.html">Privacy notice</a> · <button class="privacy-settings-link" id="privacy-settings" type="button" aria-controls="analytics-panel" aria-expanded="false">Privacy settings</button>.</p><p class="creator-copyright">© 2026 <a href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
 
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
 <script>
@@ -1840,6 +1855,16 @@ else if(compactSearch.addListener)compactSearch.addListener(syncSearchPlaceholde
 syncSearchPlaceholder();
 load();window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){refreshStored();render();}});loadCollectorName();$('collector-name').addEventListener('input',saveCollectorName);$('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});switchTab('catalogue');render();
 </script>
-<!-- Cloudflare Web Analytics is paused pending consent review. -->
+<aside id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title" tabindex="-1">Optional usage analytics</h2>
+  <p>Allow Cloudflare Web Analytics to measure visits and page performance without analytics cookies. It receives page, referrer, browser and device information. Your collection and nickname are not included.</p>
+  <p>Both choices give you full access. Change your choice anytime in Privacy settings. <a href="./privacy.html">Privacy notice</a>.</p>
+  <p id="analytics-status" class="analytics-status" role="status" hidden></p>
+  <div class="analytics-actions">
+    <button class="btn btn-outline" id="analytics-decline" type="button">Decline</button>
+    <button class="btn btn-outline" id="analytics-allow" type="button">Allow analytics</button>
+  </div>
+</aside>
+<script src="./analytics.js"></script>
 </body>
 </html>
