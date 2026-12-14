@@ -86,6 +86,7 @@
     }
 
     html {
+      scrollbar-gutter: stable;
       font-family: var(--font-sans);
       background-color: var(--bg-page);
       color: var(--ink-primary);
@@ -1285,6 +1286,10 @@
     .card-index input{border-color:var(--checkbox-border)}
     .card-index input:checked{border-color:var(--state-owned)}
 
+    /* Keep the workspace width constant when switching between long and short tabs. */
+    @supports not (scrollbar-gutter: stable) {
+      html { overflow-y: scroll; }
+    }
   </style>
 </head>
 <body>
