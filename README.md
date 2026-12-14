@@ -1,2 +1,82 @@
-# painters-arsenal
-An unofficial, browser-based collection tracker for Redgrass Painters Arsenal tutorial cards. Track your collection, manage duplicates, create wanted lists and find potential trades with fellow miniature painters. Free, lightweight and privacy-friendly.
+# Painters Arsenal — Collection Tracker
+
+[**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
+
+![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview.png)
+
+A free, unofficial browser-based tool by [Ulverbite Miniatures](https://ulverbiteminiatures.com/) for collectors of Redgrass Creative's Painters Arsenal miniature painting tutorial cards.
+
+Track your collection, organise spare copies, find missing cards and compare trade lists with fellow painters. No account is required.
+
+## Features
+
+- Catalogue of 58 distinct cards from 23 artists, with search, artist and ownership filters.
+- Collection dashboard with owned and missing totals, spare copies and completion progress.
+- Per-card ownership and quantity controls; changes are reflected throughout the tracker.
+- Wanted & Spares workspace and copyable trade messages.
+- Compare Trades workspace for matching another collector's wanted cards and spares using JSON files or pasted trade messages.
+- Optional collector nickname for shared trade lists.
+- Backup and Restore for downloadable collection files.
+- Dark theme by default, with a matching light theme and saved appearance preference.
+- Responsive layout, keyboard navigation and accessible control labels.
+
+## Getting started
+
+1. Open the [live tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/).
+2. In **Catalogue**, mark cards you own and adjust their quantities. Extra copies are counted as spares.
+3. In **Wanted & Spares**, review missing cards and duplicates, or use **Copy list** to share your trade message.
+4. In **Compare trades**, paste a complete trade message or import a trade JSON file from another collector. The tracker highlights cards they have that you need and cards you can offer them.
+5. Use **Backup** to download a copy of your collection. Use **Restore** to recover a collection from a supported backup file.
+
+Trade comparisons are informational; there is no marketplace, payment processing, messaging service or automatic exchange of cards.
+
+## Storage, privacy and recovery
+
+Collection quantities, the optional nickname and the selected theme are stored in the browser's local storage. There is no account database or automatic cloud synchronisation. Collection information and nicknames are included in shared or downloaded files only through the user's actions; the nickname is also included in copied trade messages when supplied.
+
+- Use Backup regularly, especially before clearing site data, changing devices or changing browsers.
+- Restore replaces collection quantities after confirmation when required. It does not import the other collector's inventory or restore appearance preferences or the locally saved nickname.
+- Collection backups use the version 1 JSON format; trade lists use version 3 JSON. These are separate formats and serve different purposes.
+- Unreadable saved collection data is protected against ordinary edits. The recovery controls allow downloading the original data or explicitly replacing it; the original is preserved locally before a confirmed replacement where storage permits.
+- Collection changes are synchronised between tabs using the same browser storage. Browser locks are used where supported, with stale-write checks as a fallback; concurrent edits without locking support cannot be guaranteed to be race-free.
+
+The site uses [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) for cookieless traffic and performance measurement and loads fonts from Google Fonts. The analytics integration is not designed to transmit collection contents or nicknames. See the site's footer and the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/) for further information. Hosting is provided by GitHub Pages.
+
+## Catalogue and credits
+
+The initial checklist was assembled from collector records, with artist credits cross-referenced against the [official Painters Arsenal catalogue](https://www.redgrasscreative.com/painters-arsenal/) on 13 December 2026. Artist filters are views of one shared collection, not separate confirmed product releases.
+
+The catalogue distinguishes **Quick Purple Skin** by Angel Giraldez from **Purple Skin** by Durgin Paint Forge. **Quick Pale Skin** corresponds to the Angel Giraldez tutorial listed as Pale Skin in the official reference. Corrected titles retain stable card identifiers, and supported legacy collection aliases are merged without double-counting.
+
+The catalogue reflects the current tracked set and may need updates as new cards become available. For corrections, include the card title, artist and a reliable reference.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `painters-arsenal/index.html` | Self-contained application: HTML, CSS, JavaScript and catalogue data |
+| `painters-arsenal/social-preview.png` | Original promotional artwork for shared links |
+| `index.html` | Root redirect to the tracker |
+| `CNAME` | Custom GitHub Pages hostname |
+| `CHANGELOG.md` | Version history and release notes |
+| `LICENSE` | Rights-reserved notice and permitted use |
+
+The application uses native HTML, CSS and JavaScript. No build step, backend or package installation is required to deploy the current implementation.
+
+## Feedback and collaboration
+
+Created by Andrej, the miniature painter behind Ulverbite Miniatures.
+
+For feedback, catalogue corrections or collaboration and licensing enquiries, visit [Ulverbite Miniatures](https://ulverbiteminiatures.com/) or [Instagram](https://www.instagram.com/ulverbiteminiatures/). Please do not share private collection files publicly unless you intend to do so.
+
+## Rights and independence
+
+Painters Arsenal Collection Tracker is an independent community project, not affiliated with or endorsed by Redgrass Creative. The Painters Arsenal product name, original tutorial cards, artist names, artwork and other third-party materials remain subject to their respective rights.
+
+The tracker is free to use at its official hosted URL. The public repository is **not an open-source project**. Rights in the original implementation, visual design and Ulverbite Miniatures artwork are reserved to the extent held by the creator. See [LICENSE](LICENSE) for details. Third-party components and materials retain their own applicable terms.
+
+## Release status
+
+Preparing the initial v1.0.0 release. See [CHANGELOG.md](CHANGELOG.md) for the current pre-release scope. A version is considered released when its corresponding release is published.
+
+© 2026 Ulverbite Miniatures.
