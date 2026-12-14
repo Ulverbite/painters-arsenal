@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,8 +31,8 @@
   <script>
     // Apply the saved appearance before painting, independently of collection data.
     try {
-      if (localStorage.getItem('painters-arsenal.theme.v1') === 'dark') {
-        document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('painters-arsenal.theme.v1') === 'light') {
+        document.documentElement.dataset.theme = 'light';
       }
     } catch (e) {}
   </script>
@@ -1323,7 +1323,7 @@
           <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 10V2M4.5 5.5 8 2l3.5 3.5M2 10.5V13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2.5"/></svg>
           Restore
         </button>
-        <button class="btn btn-outline theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <button class="btn btn-outline theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch to light mode">
           <svg class="icon theme-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 9.5A6.2 6.2 0 0 1 6.5 2 6.2 6.2 0 1 0 14 9.5Z"/></svg>
           <svg class="icon theme-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l.8.8m8.4 8.4.8.8M3 13l.8-.8m8.4-8.4.8-.8"/></svg>
         </button>
