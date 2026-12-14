@@ -6,7 +6,9 @@
   <title>Privacy notice | Painters Arsenal Collection Tracker</title>
   <meta name="description" content="How the independent Painters Arsenal Collection Tracker handles browser storage, hosting, and privacy.">
   <link rel="canonical" href="https://tools.ulverbiteminiatures.com/painters-arsenal/privacy.html">
-  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="preload" href="./fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./fonts/fonts.css?v=2">
   <script>try{const theme=localStorage.getItem('painters-arsenal.theme.v1');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;}catch(e){}</script>
   <style>
     :root{color-scheme:light;--bg:#f1f5f8;--surface:#fff;--line:#d1dce5;--ink:#182431;--muted:#52637a;--accent:#007a52}
@@ -30,7 +32,33 @@
     .meta,footer{color:var(--muted);font-size:13px}
     ul{padding-left:22px;margin-top:8px}
     @media(max-width:540px){.top,main,footer{padding-inline:16px}main{padding-top:20px}}
+    html.initial-render body{visibility:hidden}
+    html.initial-render *,html.initial-render *::before,html.initial-render *::after{transition:none!important;animation:none!important}
+    html.initial-font-fallback,html.initial-font-fallback .brand,html.initial-font-fallback .brand small,html.initial-font-fallback h1,html.initial-font-fallback h2{font-family:system-ui,sans-serif}
   </style>
+  <script>
+(function(){
+ const root=document.documentElement;
+ if(!document.fonts||typeof document.fonts.load!=='function')return;
+ root.classList.add('initial-render');
+ let finished=false,timer;
+ function finish(ready){
+  if(finished)return;
+  finished=true;clearTimeout(timer);
+  if(!ready)root.classList.add('initial-font-fallback');
+  function reveal(){root.classList.remove('initial-render');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});
+  else reveal();
+ }
+ timer=setTimeout(()=>finish(false),1800);
+ try{
+  Promise.all([
+   document.fonts.load('400 16px "Plus Jakarta Sans"'),
+   document.fonts.load('600 16px "Space Grotesk"')
+  ]).then(faces=>finish(faces.every(list=>list.length>0&&list.every(face=>face.status==='loaded'))),()=>finish(false));
+ }catch(e){finish(false);}
+})();
+  </script>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="./">Painters Arsenal<small>Collection tracker</small></a><a href="./">← Back to tracker</a></div></header>
