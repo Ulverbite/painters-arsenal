@@ -1224,21 +1224,21 @@
       </nav>
 
       <div class="header-actions">
-        <button class="btn btn-outline" id="backup" type="button">
+        <button class="btn btn-outline" id="backup" type="button" title="Download a backup of your collection">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Export
+          Backup
         </button>
-        <button class="btn btn-outline" id="restore" type="button">
+        <button class="btn btn-outline" id="restore" type="button" title="Restore your collection from a backup file">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
-          Import
+          Restore
         </button>
         <button class="btn btn-outline theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
           <svg class="icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
@@ -1436,7 +1436,7 @@
     </nav>
   </div>
 </section>
-<div class="footer-meta"><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent community project, not affiliated with or endorsed by <a href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences are stored locally in your browser and are not sent to us. We use <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a> to measure visits and site performance without analytics cookies. Clearing browser site data may erase your collection; use Backup to keep a copy. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare’s privacy policy</a> for more information.</p><p class="creator-copyright">© 2026 <a href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
+<div class="footer-meta"><p>Unofficial collector tool · <span id="save-state" role="status">Stored on this device</span> · <a href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent community project, not affiliated with or endorsed by <a href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences are stored locally in your browser and are not sent to us. We use <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a> to measure visits and site performance without analytics cookies. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare’s privacy policy</a> for more information.</p><p class="creator-copyright">© 2026 <a href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
 
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
 <script>
@@ -1567,8 +1567,8 @@ function parseBackup(data){
  }return clean;
 }
 function snapshot(){return {type:'painters-arsenal-collection',version:1,counts:{...counts}};}
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(snapshot()));$('save-state').textContent='Saved on this device';return true;}catch(e){$('save-state').textContent='Not saved — export a backup';return false;}}
-function load(){try{const raw=localStorage.getItem(STORAGE);if(raw)counts=parseBackup(JSON.parse(raw));$('save-state').textContent='Stored on this device';}catch(e){$('save-state').textContent='Storage unavailable or unreadable — export backups';}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(snapshot()));$('save-state').textContent='Saved on this device';return true;}catch(e){$('save-state').textContent='Not saved — use Backup';return false;}}
+function load(){try{const raw=localStorage.getItem(STORAGE);if(raw)counts=parseBackup(JSON.parse(raw));$('save-state').textContent='Stored on this device';}catch(e){$('save-state').textContent='Storage unavailable or unreadable — use Backup';}}
 let noticeTimer;function notify(message,error=false){const el=$('notice');clearTimeout(noticeTimer);el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);if(message&&!error)noticeTimer=setTimeout(()=>{el.hidden=true;},3500);}
 function setCount(id,n){if(!records.has(id))return; n=Math.max(0,Math.min(MAX,n));if(n)counts[id]=n;else delete counts[id];save();render();}
 function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
@@ -1652,14 +1652,14 @@ function renderCompare(){const visible=!!peer;$('clear-trade').hidden=!visible;$
 function render(){renderStats();renderCatalogue();renderTrade();renderCompare();}
 function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportFile(data,kind){const exportedAt=new Date().toISOString();const unique=crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');const payload={...data,exportedAt};if(collectorName)payload.collectorName=collectorName;download(payload,exportFilename(kind,collectorName,exportedAt,unique));}
-async function readFile(input,handler){const file=input.files[0];input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (maximum 1 MB).');const data=JSON.parse(await file.text());handler(data);}catch(e){notify('Import failed: '+e.message,true);}}
+async function readFile(input,handler,errorPrefix='Import failed: '){const file=input.files[0];input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (maximum 1 MB).');const data=JSON.parse(await file.text());handler(data);}catch(e){notify(errorPrefix+e.message,true);}}
 function switchTab(tab){activeTab=tab;for(const b of document.querySelectorAll('[data-tab]')){const active=b.dataset.tab===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.dataset.tab).hidden=!active;}notify('');}
 for(const g of groups.filter(g=>g.id!=='base').sort((a,b)=>a.name.localeCompare(b.name,'en'))){const opt=node('option',g.name);opt.value=g.id;$('set-filter').append(opt);}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-action][data-card]');if(!b)return;const {card,action}=b.dataset;setCount(card,count(card)+(action==='plus'?1:-1));});
 $('sets').addEventListener('change',e=>{const b=e.target;if(b.dataset.action==='check'){const n=count(b.dataset.card);if(!b.checked&&n>1&&!confirm('Remove all '+n+' copies of this card?')){b.checked=true;return;}setCount(b.dataset.card,b.checked?Math.max(n,1):0);}});
 $('search').addEventListener('input',renderCatalogue);$('set-filter').addEventListener('change',renderCatalogue);$('status-filter').addEventListener('change',renderCatalogue);
 for(const b of document.querySelectorAll('[data-tab]')){b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});}
-$('backup').onclick=()=>exportFile(snapshot(),'collection');$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>{const next=parseBackup(data);if(Object.keys(counts).length&&!confirm('Replace your current collection with this backup?'))return;counts=next;const ok=save();render();notify(ok?'Collection restored.':'Collection restored in memory only. Export a backup.',!ok);});
+$('backup').onclick=()=>exportFile(snapshot(),'collection');$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>{const next=parseBackup(data);if(Object.keys(counts).length&&!confirm('Replace your current collection with this backup?'))return;counts=next;const ok=save();render();notify(ok?'Collection restored.':'Collection restored in memory only. Use Backup to download a copy.',!ok);},'Restore failed: ');
 $('export-trade').onclick=()=>exportFile(tradeData(),'trade');$('copy-share').onclick=async()=>{const t=$('share-text');try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(t.value);notify('Trade message copied.');}catch(e){t.focus();t.select();try{if(document.execCommand('copy')){notify('Trade message copied.');return;}}catch(e){}notify('Message selected. Press Ctrl+C or Cmd+C to copy.');}};
 $('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{peer=parseTrade(data);$('other-trade-input').value=JSON.stringify(data,null,2);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{peer=null;$('other-trade-input').value='';renderCompare();notify('Comparison cleared.');};
 for(const chip of document.querySelectorAll('.chip[data-status]')){chip.setAttribute('aria-pressed',String(chip.dataset.status==='all'));chip.addEventListener('click',()=>{$('status-filter').value=chip.dataset.status;for(const c of document.querySelectorAll('.chip[data-status]')){const active=c===chip;c.classList.toggle('is-active',active);c.setAttribute('aria-pressed',String(active));}renderCatalogue();});}
