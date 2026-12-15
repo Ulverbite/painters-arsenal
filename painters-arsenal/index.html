@@ -1309,6 +1309,20 @@
     html.initial-render body{visibility:hidden}
     html.initial-render *,html.initial-render *::before,html.initial-render *::after{transition:none!important;animation:none!important}
     :root.initial-font-fallback{--font-sans:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--font-display:var(--font-sans)}
+    /* Keep mobile header actions grouped beside the wordmark. */
+    @media(max-width:820px){
+      .app-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+      .nav-tabs{grid-column:1/-1}
+      .header-actions{flex-wrap:nowrap;justify-content:flex-end;min-width:0}
+      .header-actions .btn{flex-shrink:0}
+      .brand-pill,.brand-text{min-width:0}
+      .brand-name,.brand-subtitle{white-space:normal}
+    }
+    @media(max-width:360px){
+      .app-header-inner{column-gap:6px}
+      .header-actions .btn:not(.theme-toggle){padding-inline:6px}
+      .brand-name{font-size:15px}
+    }
   </style>
   <script>
 (function(){
@@ -1348,7 +1362,7 @@
               <path d="M 104,635 C 135,608 149,583 161,544 C 172,511 199,492 229,492 C 253,492 275,511 273,539 C 270,591 210,642 147,641 C 131,641 116,639 104,635 Z"/>
             </g>
           </svg>
-          <span class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Unofficial collection tracker</span></span>
+          <span class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Community tracker</span></span>
         </span>
       </a></h1>
 
