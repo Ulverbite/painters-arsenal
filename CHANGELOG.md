@@ -18,11 +18,12 @@ Initial public release preparation. This entry describes the current implementat
 - Wet Palette Studio dark theme (default), coordinated light theme and persistent appearance settings.
 - Original card-and-brush emblem, transparent SVG favicon and consistent functional SVG icons.
 - Responsive layouts, keyboard navigation, improved focus handling, clipboard fallback and semantic heading.
-- Creator attribution, independent-project disclaimer and privacy notice; prominent unofficial designation in the wordmark, browser title and sharing metadata.
+- Creator attribution, independent-project disclaimer and privacy notice; Community Tracker wordmark, with unofficial designation in browser title and sharing metadata.
 - Documented checklist provenance and creator-confirmed origin of promotional miniature imagery.
 - Custom domain, canonical URL, search metadata, Open Graph and Twitter/X metadata, and original 1200 × 630 social sharing image.
 - Optional cookieless Cloudflare Web Analytics with explicit opt-in, equal consent choices, locally remembered preference and withdrawal through Privacy settings.
 - Self-hosted Space Grotesk and Plus Jakarta Sans with original SIL Open Font Licences, and a dedicated privacy notice.
+- Root sitemap.xml and robots.txt for search engine discovery.
 - Project README and rights-reserved notice.
 
 ### Corrected during pre-release testing
@@ -32,6 +33,8 @@ Initial public release preparation. This entry describes the current implementat
 - Alignment of Wanted & Spares panels.
 - Inconsistent icon weights and glyph alignment.
 - Horizontal layout shifts when switching between workspaces of different page heights.
+- Initial font-loading layout shifts and missing fonts in Brave; stable local-font startup.
+- Mobile header wrapping after the branding update; Backup, Restore and theme controls grouped on one row.
 - Stale-tab writes, accidental overwriting of unreadable stored data, keyboard focus loss and copying from a hidden workspace.
 
 ### Validation recorded
@@ -40,6 +43,11 @@ Initial public release preparation. This entry describes the current implementat
 - Selected light and dark colour pairs were checked for contrast.
 - User-confirmed browser checks, including resolution of the Brave desktop layout shift.
 - Social previews confirmed in Facebook, LinkedIn and Discord.
+- 14 initial simulated analytics consent checks and 12/12 final consent regression checks passed.
+- Five simulated font-startup checks passed.
+- Creator-confirmed live analytics tests (5/5): no requests before consent or after decline, successful opt-in and withdrawal, and persisted preference.
 - Cloudflare page-view reporting confirmed.
+- Creator-confirmed mobile header alignment and final font-loading correction.
+- SEO deployment succeeded; Google Search Console ownership verified and live URL inspection passed for sitemap and tracker. Sitemap processing and actual indexing remain unconfirmed.
 
-These checks are not an exhaustive cross-browser, accessibility, legal or security certification. The release tag, final privacy and brand-rights review, and search indexing setup remain separate release milestones.
+These checks are not an exhaustive cross-browser, accessibility, legal or security certification. Technical privacy verification is complete. Formal brand and catalogue rights clearance, the release tag and published GitHub release remain outstanding; wider promotion is on hold pending rights resolution.
