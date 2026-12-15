@@ -1,4 +1,4 @@
-# Painters Arsenal — Unofficial Collection Tracker
+# Painters Arsenal — Community Tracker
 
 [**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
 
@@ -61,6 +61,8 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `painters-arsenal/social-preview.png` | Original promotional artwork for shared links |
 | `index.html` | Root redirect to the tracker |
 | `CNAME` | Custom GitHub Pages hostname |
+| `sitemap.xml` | Canonical page URLs |
+| `robots.txt` | Crawler directives |
 | `CHANGELOG.md` | Version history and release notes |
 | `LICENSE` | Rights-reserved notice and permitted use |
 
@@ -83,5 +85,7 @@ The tracker is free to use at its official hosted URL. The public repository is 
 ## Release status
 
 Preparing the initial v1.0.0 release. See [CHANGELOG.md](CHANGELOG.md) for the current pre-release scope. A version is considered released when its corresponding release is published.
+
+Application versions follow MAJOR.MINOR.PATCH: breaking changes, backwards-compatible features, and fixes respectively. Backup and trade format versions are maintained independently. Preserve stable card identifiers and backwards compatibility where possible.
 
 © 2026 Ulverbite Miniatures.
