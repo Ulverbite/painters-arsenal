@@ -1,4 +1,4 @@
-# Painters Arsenal — Collection Tracker
+# Painters Arsenal — Unofficial Collection Tracker
 
 [**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
 
@@ -44,7 +44,7 @@ The site is hosted by GitHub Pages, which records visitor IP addresses for secur
 
 ## Catalogue and credits
 
-The initial checklist was assembled from collector records, with artist credits cross-referenced against the [official Painters Arsenal catalogue](https://www.redgrasscreative.com/painters-arsenal/) on 13 December 2026. Artist filters are views of one shared collection, not separate confirmed product releases.
+The initial checklist was assembled from collector records, with artist credits cross-referenced against the [official Painters Arsenal catalogue](https://www.redgrasscreative.com/painters-arsenal/) on 13 December 2026. Artist filters are views of one shared collection, not separate confirmed product releases. The checklist contains card titles, artist attributions and internal identifiers used for collection management; it does not reproduce tutorial instructions, original card artwork or official card layouts. The official reference is linked for attribution and verification. This records the source of the factual checklist, not a licence or permission from Redgrass Creative.
 
 The catalogue distinguishes **Quick Purple Skin** by Angel Giraldez from **Purple Skin** by Durgin Paint Forge. **Quick Pale Skin** corresponds to the Angel Giraldez tutorial listed as Pale Skin in the official reference. Corrected titles retain stable card identifiers, and supported legacy collection aliases are merged without double-counting.
 
@@ -73,6 +73,8 @@ Created by Andrej, the miniature painter behind Ulverbite Miniatures.
 For feedback, catalogue corrections or collaboration and licensing enquiries, visit [Ulverbite Miniatures](https://ulverbiteminiatures.com/) or [Instagram](https://www.instagram.com/ulverbiteminiatures/). Please do not share private collection files publicly unless you intend to do so.
 
 ## Rights and independence
+
+The creator confirms that the promotional miniature imagery used for this project comes entirely from their own Ulverbite Miniatures painting and photography work. No official Redgrass tutorial-card imagery is used. Rights in any underlying third-party miniature designs remain with their respective holders; this statement is not a claim of ownership of those designs.
 
 Painters Arsenal Collection Tracker is an independent community project, not affiliated with or endorsed by Redgrass Creative. The Painters Arsenal product name, original tutorial cards, artist names, artwork and other third-party materials remain subject to their respective rights.
 
