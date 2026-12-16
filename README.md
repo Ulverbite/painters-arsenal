@@ -2,7 +2,7 @@
 
 [**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
 
-![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview.png)
+![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview-v2.png)
 
 A free, independent browser-based tool by [Ulverbite Miniatures](https://ulverbiteminiatures.com/) for collectors of Redgrass Creative's Painters Arsenal miniature painting tutorial cards.
 
@@ -58,7 +58,8 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `painters-arsenal/privacy.html` | Privacy information |
 | `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
-| `painters-arsenal/social-preview.png` | Original promotional artwork for shared links |
+| `painters-arsenal/social-preview-v2.png` | Current promotional artwork for shared links |
+| `painters-arsenal/social-preview.png` | Compatibility URL for previously shared previews |
 | `painters-arsenal/redgrass-logo.webp` | Redgrass logo supplied for use with permission |
 | `index.html` | Root redirect to the tracker |
 | `CNAME` | Custom GitHub Pages hostname |
