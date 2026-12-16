@@ -1,8 +1,8 @@
 # Painters Arsenal — Collection Tracker
 
-## v1.0.0 — draft release notes
+## v1.0.0 — Initial release
 
-**Unpublished draft.** Publication date to be assigned after approval. These notes describe the current implementation, not a published release or Redgrass endorsement.
+Publication status and date are recorded on [GitHub Releases](https://github.com/Ulverbite/painters-arsenal/releases).
 
 A free, independent browser-based collection tracker by Ulverbite Miniatures for collectors of Redgrass Creative's Painters Arsenal tutorial cards. It grew out of collectors looking for ways to organise and trade cards after Amulet D20 GT 2026.
 

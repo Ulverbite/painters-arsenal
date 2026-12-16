@@ -65,7 +65,8 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `CNAME` | Custom GitHub Pages hostname |
 | `sitemap.xml` | Canonical page URLs |
 | `robots.txt` | Crawler directives |
-| `CHANGELOG.md` | Version history and release notes |
+| `CHANGELOG.md` | Version history and validation record |
+| `RELEASE_NOTES.md` | v1.0.0 release notes |
 | `LICENSE` | Rights-reserved notice and permitted use |
 
 The application uses native HTML, CSS and JavaScript. No build step, backend or package installation is required to deploy the current implementation.
@@ -86,7 +87,7 @@ The tracker is free to use at its official hosted URL. The public repository is 
 
 ## Release status
 
-Preparing the initial v1.0.0 release. See [CHANGELOG.md](CHANGELOG.md) for the current pre-release scope. A version is considered released when its corresponding release is published.
+Initial version: v1.0.0. See [CHANGELOG.md](CHANGELOG.md) for the version history, [RELEASE_NOTES.md](RELEASE_NOTES.md) for the initial release notes and [GitHub Releases](https://github.com/Ulverbite/painters-arsenal/releases) for published versions.
 
 Application versions follow MAJOR.MINOR.PATCH: breaking changes, backwards-compatible features, and fixes respectively. Backup and trade format versions are maintained independently. Preserve stable card identifiers and backwards compatibility where possible.
 

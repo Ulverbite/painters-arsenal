@@ -2,9 +2,13 @@
 
 Notable changes to Painters Arsenal Collection Tracker are documented here.
 
-## [Unreleased] — planned v1.0.0
+## [Unreleased]
 
-Initial public release preparation. This entry describes the current implementation; it is not an announcement of a published release.
+No changes recorded.
+
+## [1.0.0]
+
+Initial release scope.
 
 ### Added
 
@@ -43,7 +47,7 @@ Initial public release preparation. This entry describes the current implementat
 - 41 initial automated logic checks and 18 targeted regression checks passed during development, using isolated test data and simulated browser storage.
 - Selected light and dark colour pairs were checked for contrast.
 - User-confirmed browser checks, including resolution of the Brave desktop layout shift.
-- Social previews confirmed in Facebook, LinkedIn and Discord.
+- Final Redgrass-acknowledged social artwork confirmed in Facebook, LinkedIn and Discord (Discord tested with a fresh URL); versioned image filename used to mitigate stale caches.
 - 14 initial simulated analytics consent checks and 12/12 final consent regression checks passed.
 - Five simulated font-startup checks passed.
 - Creator-confirmed live analytics tests (5/5): no requests before consent or after decline, successful opt-in and withdrawal, and persisted preference.
@@ -51,4 +55,4 @@ Initial public release preparation. This entry describes the current implementat
 - Creator-confirmed mobile header alignment and final font-loading correction.
 - SEO deployment succeeded; Google Search Console ownership verified and live URL inspection passed for sitemap and tracker. Sitemap processing and actual indexing remain unconfirmed.
 
-These checks are not an exhaustive cross-browser, accessibility, legal or security certification. Technical privacy verification is complete. Redgrass granted written permission on 16 December 2026 for the tracker as presented, its card list, numbers and artist names, and the Redgrass logo, excluding online use of full original card images. Final visual checks, the release tag and published GitHub release remain outstanding.
+These checks are not an exhaustive cross-browser, accessibility, legal or security certification. Technical privacy verification is complete. Redgrass granted written permission on 16 December 2026 for the tracker as presented, its card list, numbers and artist names, and the Redgrass logo, excluding online use of full original card images. Final visual checks were confirmed by the creator. See GitHub Releases for the publication status.
