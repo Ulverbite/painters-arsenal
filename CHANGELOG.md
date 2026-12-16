@@ -20,6 +20,7 @@ Initial public release preparation. This entry describes the current implementat
 - Responsive layouts, keyboard navigation, improved focus handling, clipboard fallback and semantic heading.
 - Creator attribution, independent-project disclaimer and privacy notice; Collection Tracker wordmark and matching browser title and sharing metadata; independent-project positioning retained.
 - Documented checklist provenance and creator-confirmed origin of promotional miniature imagery.
+- Redgrass acknowledgement card, locally hosted supplied logo and updated attribution following written permission on 16 December 2026.
 - Custom domain, canonical URL, search metadata, Open Graph and Twitter/X metadata, and original 1200 × 630 social sharing image.
 - Optional cookieless Cloudflare Web Analytics with explicit opt-in, equal consent choices, locally remembered preference and withdrawal through Privacy settings.
 - Self-hosted Space Grotesk and Plus Jakarta Sans with original SIL Open Font Licences, and a dedicated privacy notice.
@@ -50,4 +51,4 @@ Initial public release preparation. This entry describes the current implementat
 - Creator-confirmed mobile header alignment and final font-loading correction.
 - SEO deployment succeeded; Google Search Console ownership verified and live URL inspection passed for sitemap and tracker. Sitemap processing and actual indexing remain unconfirmed.
 
-These checks are not an exhaustive cross-browser, accessibility, legal or security certification. Technical privacy verification is complete. Formal brand and catalogue rights clearance, the release tag and published GitHub release remain outstanding; wider promotion is on hold pending rights resolution.
+These checks are not an exhaustive cross-browser, accessibility, legal or security certification. Technical privacy verification is complete. Redgrass granted written permission on 16 December 2026 for the tracker as presented, its card list, numbers and artist names, and the Redgrass logo, excluding online use of full original card images. Final visual checks, the release tag and published GitHub release remain outstanding.

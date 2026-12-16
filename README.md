@@ -4,7 +4,7 @@
 
 ![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview.png)
 
-A free, unofficial browser-based tool by [Ulverbite Miniatures](https://ulverbiteminiatures.com/) for collectors of Redgrass Creative's Painters Arsenal miniature painting tutorial cards.
+A free, independent browser-based tool by [Ulverbite Miniatures](https://ulverbiteminiatures.com/) for collectors of Redgrass Creative's Painters Arsenal miniature painting tutorial cards.
 
 Track your collection, organise spare copies, find missing cards and compare trade lists with fellow painters. No account is required.
 
@@ -44,7 +44,7 @@ The site is hosted by GitHub Pages, which records visitor IP addresses for secur
 
 ## Catalogue and credits
 
-The initial checklist was assembled from collector records, with artist credits cross-referenced against the [official Painters Arsenal catalogue](https://www.redgrasscreative.com/painters-arsenal/) on 13 December 2026. Artist filters are views of one shared collection, not separate confirmed product releases. The checklist contains card titles, artist attributions and internal identifiers used for collection management; it does not reproduce tutorial instructions, original card artwork or official card layouts. The official reference is linked for attribution and verification. This records the source of the factual checklist, not a licence or permission from Redgrass Creative.
+The initial checklist was assembled from collector records, with artist credits cross-referenced against the [official Painters Arsenal catalogue](https://www.redgrasscreative.com/painters-arsenal/) on 13 December 2026. Artist filters are views of one shared collection, not separate confirmed product releases. The checklist contains card titles, artist attributions and internal identifiers used for collection management; it does not reproduce tutorial instructions, original card artwork or official card layouts. The official reference is linked for attribution and verification. This records the source of the factual checklist. Redgrass separately confirmed permission for the tracker and its factual catalogue on 16 December 2026.
 
 The catalogue distinguishes **Quick Purple Skin** by Angel Giraldez from **Purple Skin** by Durgin Paint Forge. **Quick Pale Skin** corresponds to the Angel Giraldez tutorial listed as Pale Skin in the official reference. Corrected titles retain stable card identifiers, and supported legacy collection aliases are merged without double-counting.
 
@@ -59,6 +59,7 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
 | `painters-arsenal/social-preview.png` | Original promotional artwork for shared links |
+| `painters-arsenal/redgrass-logo.webp` | Redgrass logo supplied for use with permission |
 | `index.html` | Root redirect to the tracker |
 | `CNAME` | Custom GitHub Pages hostname |
 | `sitemap.xml` | Canonical page URLs |
@@ -78,7 +79,7 @@ For feedback, catalogue corrections or collaboration and licensing enquiries, vi
 
 The creator confirms that the promotional miniature imagery used for this project comes entirely from their own Ulverbite Miniatures painting and photography work. No official Redgrass tutorial-card imagery is used. Rights in any underlying third-party miniature designs remain with their respective holders; this statement is not a claim of ownership of those designs.
 
-Painters Arsenal Collection Tracker is an independent community project, not affiliated with or endorsed by Redgrass Creative. The Painters Arsenal product name, original tutorial cards, artist names, artwork and other third-party materials remain subject to their respective rights.
+Painters Arsenal Collection Tracker is independently developed and operated by Ulverbite Miniatures. On 16 December 2026, Redgrass Creative granted written permission to publish the tracker as presented, use its card list, numbers and artist names, and use the Redgrass logo. Full original card images must not be used online. This permission does not establish a formal partnership, transfer ownership or grant downstream reuse rights. Original card imagery and other third-party materials remain subject to their respective rights.
 
 The tracker is free to use at its official hosted URL. The public repository is **not an open-source project**. Rights in the original implementation, visual design and Ulverbite Miniatures artwork are reserved to the extent held by the creator. See [LICENSE](LICENSE) for details. Third-party components and materials retain their own applicable terms.
 

@@ -32,6 +32,6 @@ No account is required. Collection data is stored in the browser. Trade comparis
 
 ### Credits and rights
 
-Created by Ulverbite Miniatures. Independent community project, not affiliated with or endorsed by Redgrass Creative. The tracker references factual card titles and artist attributions; it does not reproduce original tutorial cards or instructions. Original project materials remain subject to the repository's [rights-reserved notice](LICENSE); third-party rights are preserved. The hosted tracker is free to use.
+Created and operated independently by Ulverbite Miniatures, published with permission from Redgrass Creative. The supplied Redgrass logo is used with permission. This is not an official Redgrass product or a formal partnership. The tracker references factual card titles and artist attributions; it does not reproduce original tutorial cards or instructions. Original project materials remain subject to the repository's [rights-reserved notice](LICENSE); third-party rights are preserved. The hosted tracker is free to use.
 
 See [CHANGELOG.md](CHANGELOG.md) for implementation and verification details.
