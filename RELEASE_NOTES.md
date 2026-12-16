@@ -1,4 +1,4 @@
-# Painters Arsenal — Community Tracker
+# Painters Arsenal — Collection Tracker
 
 ## v1.0.0 — draft release notes
 

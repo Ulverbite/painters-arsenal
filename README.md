@@ -1,4 +1,4 @@
-# Painters Arsenal — Community Tracker
+# Painters Arsenal — Collection Tracker
 
 [**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
 

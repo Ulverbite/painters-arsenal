@@ -18,7 +18,7 @@ Initial public release preparation. This entry describes the current implementat
 - Wet Palette Studio dark theme (default), coordinated light theme and persistent appearance settings.
 - Original card-and-brush emblem, transparent SVG favicon and consistent functional SVG icons.
 - Responsive layouts, keyboard navigation, improved focus handling, clipboard fallback and semantic heading.
-- Creator attribution, independent-project disclaimer and privacy notice; Community Tracker wordmark, with unofficial designation in browser title and sharing metadata.
+- Creator attribution, independent-project disclaimer and privacy notice; Collection Tracker wordmark and matching browser title and sharing metadata; independent-project positioning retained.
 - Documented checklist provenance and creator-confirmed origin of promotional miniature imagery.
 - Custom domain, canonical URL, search metadata, Open Graph and Twitter/X metadata, and original 1200 × 630 social sharing image.
 - Optional cookieless Cloudflare Web Analytics with explicit opt-in, equal consent choices, locally remembered preference and withdrawal through Privacy settings.
