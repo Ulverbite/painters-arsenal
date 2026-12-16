@@ -1326,6 +1326,10 @@
     .redgrass-section{margin-top:12px;align-items:center}
     .redgrass-emblem img{width:112px;max-width:100%;margin-inline:auto}
     @media(max-width:540px){.redgrass-section{align-items:flex-start}.redgrass-emblem{width:112px}}
+    /* Prevent mobile Safari from zooming on focus without restricting user zoom. */
+    @media (max-width:820px), (pointer:coarse){
+      .search-input,.filter-select,.collector-field input,.trade-textarea{font-size:16px}
+    }
   </style>
   <script>
 (function(){

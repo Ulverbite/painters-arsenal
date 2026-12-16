@@ -4,7 +4,9 @@ Notable changes to Painters Arsenal Collection Tracker are documented here.
 
 ## [Unreleased]
 
-No changes recorded.
+### Fixed
+
+- Prevented automatic mobile browser focus zoom by setting search, artist filter, collector nickname and trade text fields to 16px on small screens and coarse-pointer devices. Manual pinch-to-zoom remains available.
 
 ## [1.0.0]
 
