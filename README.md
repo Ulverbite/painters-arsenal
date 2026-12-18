@@ -59,8 +59,6 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
 | `painters-arsenal/social-preview-v3.png` | Current promotional artwork for shared links |
-| `painters-arsenal/social-preview-v2.png` | Compatibility URL for previously shared previews |
-| `painters-arsenal/social-preview.png` | Compatibility URL for previously shared previews |
 | `painters-arsenal/redgrass-logo.webp` | Redgrass logo supplied for use with permission |
 | `index.html` | Root redirect to the tracker |
 | `CNAME` | Custom GitHub Pages hostname |
