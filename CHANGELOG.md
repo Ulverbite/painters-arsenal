@@ -4,7 +4,14 @@ Notable changes to Painters Arsenal Collection Tracker are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Added collector-confirmed Basic Fur (Trained to Paint) and Blue Armor (Lillegend Studio), bringing the tracked catalogue to 60 cards from 23 artists. Existing card identifiers and collection backup format are unchanged.
+- Updated the 60-card sharing metadata and promotional artwork (versioned image URL).
+
 ### Fixed
+
+- Alphabetised card titles consistently in the full catalogue and all artist/status/search views; recalculated displayed catalogue row numbers from the sorted list.
 
 - Prevented automatic mobile browser focus zoom by setting search, artist filter, collector nickname and trade text fields to 16px on small screens and coarse-pointer devices. Manual pinch-to-zoom remains available.
 

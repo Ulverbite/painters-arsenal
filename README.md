@@ -2,7 +2,7 @@
 
 [**Open the collection tracker**](https://tools.ulverbiteminiatures.com/painters-arsenal/)
 
-![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview-v3.png)
+![Painters Arsenal collection tracker — Collect. Organise. Trade.](painters-arsenal/social-preview-v4.png)
 
 A free, independent browser-based tool by [Ulverbite Miniatures](https://ulverbiteminiatures.com/) for collectors of Redgrass Creative's Painters Arsenal miniature painting tutorial cards.
 
@@ -10,7 +10,7 @@ Track your collection, organise spare copies, find missing cards and compare tra
 
 ## Features
 
-- Catalogue of 58 distinct cards from 23 artists, with search, artist and ownership filters.
+- Catalogue of 60 confirmed distinct cards from 23 artists, with search, artist and ownership filters.
 - Collection dashboard with owned and missing totals, spare copies and completion progress.
 - Per-card ownership and quantity controls; changes are reflected throughout the tracker.
 - Wanted & Spares workspace and copyable trade messages.
@@ -48,7 +48,7 @@ The initial checklist was assembled from collector records, with artist credits 
 
 The catalogue distinguishes **Quick Purple Skin** by Angel Giraldez from **Purple Skin** by Durgin Paint Forge. **Quick Pale Skin** corresponds to the Angel Giraldez tutorial listed as Pale Skin in the official reference. Corrected titles retain stable card identifiers, and supported legacy collection aliases are merged without double-counting.
 
-The catalogue reflects the current tracked set and may need updates as new cards become available. For corrections, include the card title, artist and a reliable reference.
+On 19 December 2026, collector-provided physical card photographs confirmed two additional cards not listed on the official website: **Basic Fur** by Trained to Paint and **Blue Armor** by Lillegend Studio. The catalogue reflects the currently verified set (60 cards) and may need further updates as missing cards are identified or new cards become available. For corrections, include the card title, artist and a reliable reference.
 
 ## Project structure
 
@@ -58,7 +58,7 @@ The catalogue reflects the current tracked set and may need updates as new cards
 | `painters-arsenal/privacy.html` | Privacy information |
 | `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
-| `painters-arsenal/social-preview-v3.png` | Current promotional artwork for shared links |
+| `painters-arsenal/social-preview-v4.png` | Current promotional artwork for shared links |
 | `painters-arsenal/redgrass-logo.webp` | Redgrass logo supplied for use with permission |
 | `index.html` | Root redirect to the tracker |
 | `CNAME` | Custom GitHub Pages hostname |
