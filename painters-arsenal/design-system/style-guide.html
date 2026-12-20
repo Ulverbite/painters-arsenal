@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Painters Arsenal — Design System v0.1</title>
+<title>Painters Arsenal — Design System v0.1.1</title>
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
 <link rel="stylesheet" href="tokens.css?v=1">
 <link rel="stylesheet" href="../styles.css?v=1">
@@ -18,23 +18,40 @@
 .guide-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .guide-links a{color:var(--ink-primary);font-size:13px;text-underline-offset:3px}
 .guide-section{margin-top:32px;scroll-margin-top:24px}
-.guide-section h2{font-family:var(--font-display);font-size:24px;line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+.guide-section > h2{font-family:var(--font-display);font-size:24px;line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
 .guide-section > p{color:var(--ink-secondary);font-size:13px;line-height:1.5;margin-bottom:14px}
 .guide-swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--grid-gap)}
 .guide-swatch{min-width:0;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card);padding:10px;display:grid;gap:6px;box-shadow:var(--card-shadow)}
 .guide-color{height:50px;border:1px solid var(--ctrl-border);border-radius:var(--radius-btn)}
 .guide-swatch code,.guide-value{font-size:11px;overflow-wrap:anywhere}
 .guide-value{color:var(--ink-secondary)}
-.guide-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
-.guide-type .surface-panel{display:grid;gap:12px}
-.guide-type .stat-value{margin:0}
-.guide-type .guide-meta{font-size:11px;color:var(--ink-secondary)}
+/* Side-by-side foreground samples read their values from both runtime modes. */
+.guide-ink-grid,.guide-type-grid{display:grid;gap:8px}
+.guide-ink-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:12px;align-items:center;padding:12px;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card)}
+.guide-ink-label,.guide-type-info{display:grid;gap:4px;min-width:0}
+.guide-ink-label strong,.guide-type-info strong{font-size:13px;font-weight:600}
+.guide-ink-label code,.guide-ink-label span,.guide-ink-hex,.guide-type-info code,.guide-type-info span{font-size:11.5px;line-height:1.45;color:var(--ink-secondary);overflow-wrap:anywhere}
+.guide-ink-mode{display:grid;gap:5px;min-width:0}
+.guide-mode-label{font-size:11px;font-weight:600;color:var(--ink-secondary)}
+.guide-ink-example{border:1px solid var(--line-card);border-radius:var(--radius-btn);padding:3px;min-width:0}
+.guide-ink-sample{display:block;font:500 13px/1.5 var(--font-sans);padding:10px 8px;border-radius:4px;overflow-wrap:anywhere}
+.guide-type-heading{font:600 16px/1.35 var(--font-display);margin:20px 0 10px}
+.guide-type-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:16px;padding:14px;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card)}
+.guide-type-specimen{min-width:0;overflow-wrap:anywhere}
+.guide-type-inline{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.guide-type-context.creator-section,.guide-type-context.analytics-panel,.guide-type-context.app-footer,.guide-type-context.storage-recovery{position:static;display:block;width:auto;max-width:none;max-height:none;overflow:visible;margin:0;padding:0;border:none;box-shadow:none;background:transparent}
+.guide-type-context.toast{position:static;display:inline-block;opacity:1;transform:none;width:auto;margin:0}
+.guide-type-context .creator-links{margin:0}
+.guide-type-specimen .match-label,.guide-type-specimen .catalogue-result{margin:0}
+.guide-type-specimen .trade-textarea.guide-type-textarea{min-height:44px;height:60px;resize:vertical}
+@media(max-width:640px){.guide-ink-row{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-ink-label{grid-column:1/-1}.guide-type-row{grid-template-columns:1fr;gap:10px}}
+
 .guide-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .guide-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
 .guide-caption{color:var(--ink-secondary);font-size:12px;margin:12px 0 0}
 .guide-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .guide-footer{margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line-card);font-size:12px;color:var(--ink-secondary)}
-@media(max-width:820px){.guide-type,.guide-control-grid{grid-template-columns:1fr}.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.guide-control-grid{grid-template-columns:1fr}.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.guide-cards{grid-template-columns:1fr}.guide-section{margin-top:24px}.guide-top .app-header-inner{gap:12px}}
 </style>
 </head>
@@ -44,7 +61,7 @@
   <div class="guide-links"><a href="../index.html">Open tracker</a><a href="#components">Components</a><button type="button" class="btn btn-outline" id="theme" aria-pressed="true">Dark theme</button></div>
 </div></header>
 <main class="app-main">
-  <div class="guide-version">VERSION 0.1.0</div>
+  <div class="guide-version">VERSION 0.1.1</div>
   <h1 class="guide-title">Wet Palette Studio</h1>
   <p class="guide-intro">The tracker’s shared design tokens and component specimens. Switch themes to inspect the same production styles. All quantities and names below are examples; this guide does not read or modify your collection.</p>
   <section class="guide-section" aria-labelledby="color-title"><h2 id="color-title">Colour tokens</h2><p>Semantic colours for surfaces, text, controls, actions and collection states.</p><div class="guide-swatch-grid"><div class="guide-swatch"><div class="guide-color" style="background:var(--bg-page)"></div><code>--bg-page</code><span class="guide-value" data-token="--bg-page"></span></div>
@@ -67,10 +84,103 @@
 <div class="guide-swatch"><div class="guide-color" style="background:var(--state-spare-bg)"></div><code>--state-spare-bg</code><span class="guide-value" data-token="--state-spare-bg"></span></div>
 <div class="guide-swatch"><div class="guide-color" style="background:var(--focus-ring)"></div><code>--focus-ring</code><span class="guide-value" data-token="--focus-ring"></span></div>
 <div class="guide-swatch"><div class="guide-color" style="background:var(--toast-error)"></div><code>--toast-error</code><span class="guide-value" data-token="--toast-error"></span></div></div></section>
-  <section class="guide-section" aria-labelledby="type-title"><h2 id="type-title">Typography</h2><div class="guide-type">
-    <div class="surface-panel"><div class="guide-meta">Space Grotesk · display</div><div class="stat-value">24 / 60</div><h3 class="panel-title">Spares to trade</h3><div class="recipe-title">Basic Fur</div><div class="guide-meta">28px / 700 · 16px / 600 · 14.5px / 600</div></div>
-    <div class="surface-panel"><div class="guide-meta">Plus Jakarta Sans · interface</div><div class="stat-label">Collected</div><div class="recipe-artist">Example artist</div><div class="guide-controls"><span class="status-pill owned">Owned</span><span class="status-pill spare">+2 spares</span><span class="status-pill missing">Missing</span></div><div class="guide-meta">13px / 500 · 12.5px / 400 · 11.5px / 600</div></div>
-  </div></section>
+  <section class="guide-section" aria-labelledby="text-colours-title"><h2 id="text-colours-title">Text colours</h2><p>Foreground roles shown in light and dark against their intended surfaces. Disabled and compatibility roles are included for reference, not as ordinary text colours.</p><div class="guide-ink-grid"><div class="guide-ink-row" data-ink="--ink-primary" data-bg="--bg-surface">
+  <div class="guide-ink-label"><strong>Primary text</strong><code>--ink-primary</code><span>Page titles, card names, primary body text and values</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--ink-secondary" data-bg="--bg-surface">
+  <div class="guide-ink-label"><strong>Secondary text</strong><code>--ink-secondary</code><span>Labels, supporting text, inactive navigation and footer</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--ink-muted" data-bg="--bg-surface">
+  <div class="guide-ink-label"><strong>Muted text</strong><code>--ink-muted</code><span>Artists, card index and stat denominator</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--ink-placeholder" data-bg="--input-bg">
+  <div class="guide-ink-label"><strong>Placeholder</strong><code>--ink-placeholder</code><span>Empty form fields and unloaded trader name</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--action-ink" data-bg="--action-bg">
+  <div class="guide-ink-label"><strong>On action</strong><code>--action-ink</code><span>Primary buttons, active tabs and selected filter chips</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--state-owned" data-bg="--state-owned-bg">
+  <div class="guide-ink-label"><strong>Owned / positive</strong><code>--state-owned</code><span>Owned badge and trade-match labels</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--state-missing" data-bg="--state-missing-bg">
+  <div class="guide-ink-label"><strong>Missing</strong><code>--state-missing</code><span>Missing badge and missing count</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--state-spare" data-bg="--state-spare-bg">
+  <div class="guide-ink-label"><strong>Spare</strong><code>--state-spare</code><span>Spare quantity badge</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--brand-mark" data-bg="--bg-surface">
+  <div class="guide-ink-label"><strong>Brand / link hover</strong><code>--brand-mark</code><span>Creator links on hover; emblem and theme icon</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--toast-ink" data-bg="--toast-bg">
+  <div class="guide-ink-label"><strong>Toast text</strong><code>--toast-ink</code><span>Informational and success toasts</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="literal-white" data-bg="--toast-error">
+  <div class="guide-ink-label"><strong>Error toast text</strong><code>#fff (literal)</code><span>Explicit white foreground in .toast.error (both modes)</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--disabled-ink" data-bg="--stepper-bg">
+  <div class="guide-ink-label"><strong>Disabled foreground</strong><code>--disabled-ink</code><span>Disabled stepper icon, not ordinary readable text</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--inverse-ink" data-bg="--ink-primary">
+  <div class="guide-ink-label"><strong>Inverse foreground</strong><code>--inverse-ink</code><span>Legacy brand monogram; retained compatibility</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--progress-text" data-bg="--bg-surface">
+  <div class="guide-ink-label"><strong>Progress text alias</strong><code>--progress-text</code><span>Alias of primary text; completion currently uses --ink-primary</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div>
+<div class="guide-ink-row" data-ink="--action-bg" data-bg="--action-ink">
+  <div class="guide-ink-label"><strong>Selected tab badge</strong><code>--action-bg</code><span>Legacy selected-navigation badge foreground; not present in current nav markup</span></div>
+  <div class="guide-ink-mode" data-mode="light"><span class="guide-mode-label">Light</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div><div class="guide-ink-mode" data-mode="dark"><span class="guide-mode-label">Dark</span><div class="guide-ink-example"><span class="guide-ink-sample">Painters Arsenal</span></div><code class="guide-ink-hex"></code></div>
+</div></div></section>
+  <section class="guide-section" aria-labelledby="type-title"><h2 id="type-title">Typography</h2><p>Current CSS text styles and responsive overrides. Each specimen uses the production component selectors; the selected theme controls its colour. Size, weight, line height and letter spacing are documented in the metadata.</p><h3 class="guide-type-heading">Space Grotesk · display</h3><div class="guide-type-grid"><div class="guide-type-row"><div class="guide-type-info"><strong>Stat value</strong><code>.stat-value</code><span>28px → 24px at ≤540px · 700 · line 1.15 · tracking −0.02em</span><span class="guide-style-ink">Colour: primary; missing uses missing</span></div><div class="guide-type-specimen"><span class="stat-value">28</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Creator / partner heading</strong><code>.creator-section h2</code><span>19px → 17px at ≤540px · 600 · line 1.35 · tracking −0.025em</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><div class="creator-section guide-type-context"><h2>Created by a painter for painters.</h2></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Brand name</strong><code>.brand-name</code><span>17px → 16px at ≤540px → 15px at ≤360px · 700 · line 1.1 · tracking −0.03em</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><span class="brand-name">Painters Arsenal</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Trade box title</strong><code>.trade-box-title</code><span>17px · 600 · line normal · tracking −0.015em</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><h3 class="trade-box-title">Share your trade list</h3></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Analytics title</strong><code>.analytics-panel h2</code><span>17px · 600 · line 1.3 · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><div class="analytics-panel guide-type-context"><h2>Optional usage analytics</h2></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Panel title</strong><code>.panel-title</code><span>16px · 600 · line normal · tracking −0.015em</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><h3 class="panel-title">Spares to trade</h3></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Stat denominator</strong><code>.stat-value .stat-denom</code><span>16px · 400 · line 1.15 inherited · tracking −0.02em inherited</span><span class="guide-style-ink">Colour: muted</span></div><div class="guide-type-specimen"><div class="stat-value"><span class="stat-denom">/ 60</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Recipe title</strong><code>.recipe-title</code><span>14.5px · 600 · line 1.35 · tracking −0.01em</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><h3 class="recipe-title">Basic Fur</h3></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Panel count badge</strong><code>.panel-title .tab-badge</code><span>11.5px · 600 · line normal · tracking −0.015em inherited</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><div class="panel-title"><span class="tab-badge">16</span></div></div></div></div>
+<h3 class="guide-type-heading">Plus Jakarta Sans · interface</h3><div class="guide-type-grid"><div class="guide-type-row"><div class="guide-type-info"><strong>Trader name / empty identity</strong><code>.peer-identity span / .peer-identity.is-empty span</code><span>16px · 600 / 400 · line 20px · tracking normal</span><span class="guide-style-ink">Colour: primary / placeholder</span></div><div class="guide-type-specimen"><div class="peer-identity"><span>Ulverbite</span></div><div class="peer-identity is-empty"><span>No trader loaded</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Nickname input</strong><code>.collector-field input</code><span>14px → 16px at ≤820px or coarse pointer · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary / placeholder</span></div><div class="guide-type-specimen"><div class="collector-field"><input aria-label="Example nickname" value="Ulverbite"><input aria-label="Example empty nickname" placeholder="e.g. Ulverbite"></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>List empty state</strong><code>.empty-state / .match-empty</code><span>14px · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><p class="match-empty">No matching cards yet.</p></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Navigation tab</strong><code>.nav-tab</code><span>13.5px → 11.5px at ≤540px → 10.5px at ≤360px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary / primary hover / on action selected</span></div><div class="guide-type-specimen"><span class="nav-tab">Catalogue</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Button</strong><code>.btn / .header-actions .btn / .analytics-actions .btn</code><span>13.5px; header 12px at ≤540px; analytics 13px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary / on action</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="btn btn-outline">Backup</span><span class="btn btn-dark">Compare</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Search input</strong><code>.search-input</code><span>13.5px → 16px at ≤820px or coarse pointer · 400 (native regular) · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary / placeholder</span></div><div class="guide-type-specimen"><input class="search-input" type="search" aria-label="Example search" placeholder="Search cards or artists..."></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Filter select</strong><code>.filter-select</code><span>13.5px → 16px at ≤820px or coarse pointer · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><select class="filter-select" aria-label="Example filter"><option>All artists</option></select></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Stepper quantity</strong><code>.stepper-val</code><span>13.5px · 600 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><span class="stepper-val">12</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Compact row title</strong><code>.compact-row-title</code><span>13.5px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><span class="compact-row-title">Basic Fur</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Trade match label</strong><code>.match-label</code><span>13.5px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: owned</span></div><div class="guide-type-specimen"><div class="match-label"><span>They have, I need</span><span>3</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Toast message</strong><code>.toast / .toast.error</code><span>13.5px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: toast / white on error</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="toast guide-type-context">List copied</span><span class="toast error guide-type-context">Invalid file</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Stat label</strong><code>.stat-label</code><span>13px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><span class="stat-label">Collected</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Filter chip</strong><code>.chip / .chip.is-active</code><span>13px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary / on action</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="chip">Owned</span><span class="chip is-active">Owned</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Form label</strong><code>.collector-field label / .collector-field-label</code><span>13px · 500 · line normal · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><span class="collector-field-label">Collector nickname (optional)</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Trade textarea</strong><code>.trade-textarea</code><span>13px → 16px at ≤820px or coarse pointer · 400 (native regular) · line 1.5 · tracking normal</span><span class="guide-style-ink">Colour: primary / placeholder</span></div><div class="guide-type-specimen"><textarea class="trade-textarea guide-type-textarea" aria-label="Example trade message" readonly>My spares: Basic Fur</textarea></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Trade information / match chip</strong><code>.trade-info / .match-chip</code><span>13px · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary / primary</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="trade-info">Trade list loaded</span><span class="match-chip">2 available</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Creator, partner and analytics body</strong><code>.creator-section p:not(.creator-wordmark) / .analytics-panel p</code><span>13px · 400 · line 1.6 · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><div class="creator-section guide-type-context"><p>Organise your collection and exchange spare cards.</p></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Creator link</strong><code>.creator-links a</code><span>13px · 500 · line 1.6 inherited · tracking normal</span><span class="guide-style-ink">Colour: primary / brand hover</span></div><div class="guide-type-specimen"><div class="app-footer guide-type-context"><div class="creator-links"><a href="../index.html">Painting portfolio</a></div></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Recipe artist</strong><code>.recipe-artist</code><span>12.5px · 400 · line 1.4 · tracking normal</span><span class="guide-style-ink">Colour: muted</span></div><div class="guide-type-specimen"><span class="recipe-artist">Example artist</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Card index / compact row artist</strong><code>.card-index / .compact-row-artist</code><span>12px · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: muted</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="card-index">#01</span><span class="compact-row-artist">Example artist</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Catalogue result</strong><code>.catalogue-result</code><span>12px · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><span class="catalogue-result">60 cards</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Collector help</strong><code>.collector-help</code><span>12px · 400 · line 1.45 · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><span class="collector-help">Remembered on this device.</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Footer / privacy / recovery copy</strong><code>.app-footer / .privacy-settings-link / .storage-recovery / .creator-privacy strong</code><span>12px · 400 / 600 strong · line 1.6 · tracking normal</span><span class="guide-style-ink">Colour: secondary; primary for strong, recovery and hover</span></div><div class="guide-type-specimen"><div class="app-footer guide-type-context"><p class="creator-privacy"><strong>Privacy:</strong> No account is required. <a class="privacy-settings-link" href="../privacy.html">Privacy notice</a>.</p><div class="storage-recovery guide-type-context">Saved data could not be read.</div></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Status badge</strong><code>.status-pill</code><span>11.5px · 600 · line normal · tracking normal</span><span class="guide-style-ink">Colour: owned / missing / spare</span></div><div class="guide-type-specimen"><div class="guide-type-inline"><span class="status-pill owned">Owned</span><span class="status-pill missing">Missing</span><span class="status-pill spare">+2 spares</span></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Physical card total</strong><code>.physical-total</code><span>11.5px · 400 · line normal · tracking normal</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><span class="physical-total">29 physical cards</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Creator wordmark</strong><code>.creator-section .creator-wordmark</code><span>11px · 700 · line 1.6 inherited · tracking 0.095em, uppercase</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><div class="app-footer guide-type-context"><div class="creator-section guide-type-context"><p class="creator-wordmark">Ulverbite Miniatures</p></div></div></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Brand subtitle</strong><code>.brand-subtitle</code><span>9px · 700 · line 1.05 · tracking 0.08em, uppercase</span><span class="guide-style-ink">Colour: secondary</span></div><div class="guide-type-specimen"><span class="brand-subtitle">Collection tracker</span></div></div>
+<div class="guide-type-row"><div class="guide-type-info"><strong>Analytics link / status</strong><code>.analytics-panel a / .analytics-panel .analytics-status</code><span>13px · 400 · line 1.6 inherited from paragraph / explicit on paragraph · tracking normal</span><span class="guide-style-ink">Colour: primary</span></div><div class="guide-type-specimen"><div class="analytics-panel guide-type-context"><p><a href="../privacy.html">Privacy notice</a></p><p class="analytics-status">Preferences saved.</p></div></div></div></div><p class="guide-caption">Normal means no explicit custom metric. The historical unused brand monogram is documented in README.md; it is not part of the live header.</p></section>
   <section class="guide-section" id="components" aria-labelledby="overview-title"><h2 id="overview-title">Overview</h2><div class="overview-grid">
     <div class="stat-card"><div class="stat-meta"><span class="stat-label">Collected</span><span class="stat-value">24 <span class="stat-denom">/ 60</span></span><span class="physical-total">29 physical cards</span></div></div>
     <div class="stat-card"><div class="stat-meta"><span class="stat-label">Missing</span><span class="stat-value is-missing">36</span></div></div>
@@ -102,7 +212,7 @@
     <section class="trade-box"><h3 class="trade-box-title">Compare with another collector</h3><div class="collector-field"><span class="collector-field-label">Trader nickname</span><div class="peer-identity is-empty"><span>No trader loaded</span></div><p class="collector-help">Import a list to identify the trader.</p></div><textarea class="trade-textarea" aria-label="Example imported trade message" placeholder="Paste trade message..."></textarea><div class="trade-actions"><button class="btn btn-dark" type="button" data-feedback="Compare specimen">Compare</button><button class="btn btn-dark-subtle" type="button" data-feedback="Import specimen">Import trade JSON</button></div></section>
     <div class="match-grid"><section class="match-card"><h3 class="match-label">They have, I need <span>0</span></h3><p class="match-empty">No matching cards yet.</p></section><section class="match-card"><h3 class="match-label">I have, they need <span>1</span></h3><div class="match-list"><span class="match-chip">Emerald Fabric · 2 available</span></div></section></div>
   </div></section>
-  <footer class="guide-footer">Painters Arsenal Design System · v0.1.0 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
+  <footer class="guide-footer">Painters Arsenal Design System · v0.1.1 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
 </main>
 <div class="toast" id="guide-toast" role="status" hidden></div>
 <script>
@@ -118,6 +228,27 @@ function refreshTheme(){
 }
 theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';refreshTheme();});
 refreshTheme();
+function renderTextColourPairs(){
+  const initialTheme=root.dataset.theme;
+  const rows=[...document.querySelectorAll('[data-ink][data-bg]')];
+  for(const mode of ['light','dark']){
+    root.dataset.theme=mode;
+    const css=getComputedStyle(root);
+    for(const row of rows){
+      const fg=row.dataset.ink==='literal-white'?'#ffffff':css.getPropertyValue(row.dataset.ink).trim();
+      const bg=css.getPropertyValue(row.dataset.bg).trim();
+      const surface=css.getPropertyValue('--bg-surface').trim();
+      const example=row.querySelector('[data-mode="'+mode+'"] .guide-ink-example');
+      const sample=example.querySelector('.guide-ink-sample');
+      example.style.backgroundColor=surface;
+      sample.style.color=fg;
+      sample.style.backgroundColor=bg;
+      row.querySelector('[data-mode="'+mode+'"] .guide-ink-hex').textContent=fg;
+    }
+  }
+  root.dataset.theme=initialTheme;
+}
+renderTextColourPairs();
 const navTabs=[...document.querySelectorAll('.nav-tabs .nav-tab')];
 function selectNav(btn,focus=false){
   navTabs.forEach(b=>{b.setAttribute('aria-selected',String(b===btn));b.tabIndex=b===btn?0:-1;});
