@@ -11,7 +11,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
-- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/cc623c13c3d3cb21324d600017dff9fd063ad92b/painters-arsenal/design-system/button-qa.html).
+- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/423e0910d1719562ed6bdf0c47dac2f119cce139/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -274,7 +274,7 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 
 ## Changelog
 
-- **0.7.0 (development)** — Approved and implemented native field family: Input, Search, Select, Textarea, 32/40/44px single-line sizing, 14px desktop and 16px mobile type, 12px padding, shared hover/focus/disabled/invalid treatment; read-only text remains selectable with distinct surface, textarea minimum 128px. No application validation, filtering, storage or trade logic changes. Pending final component QA/deployment.
+- **0.7.0 (development)** — Approved and implemented native field family: Input, Search, Select, Textarea, 32/40/44px single-line sizing, 14px desktop and 16px mobile type, 12px padding, shared hover/focus/disabled/invalid treatment; read-only text remains selectable with distinct surface, textarea minimum 128px. No application validation, filtering, storage or trade logic changes. Initial field QA passed 20 simulated viewport/theme/view combinations plus search, artist filtering, nickname-generated message and invalid Compare behavior. Pending device and final release QA/deployment.
 
 - **0.6.0 (development)** — Approved and implemented action components: two button variants, square icon button, 32/40/44px size scale with 12/12/16px horizontal padding, native disabled treatment, shared link and text-button roles. Standard height changes 38→40px; compact header and consent exceptions retained. No collection or storage logic changes. Initial action component QA passed 24 tested width/theme/view combinations; final full-device QA and deployment pending.
 
