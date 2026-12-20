@@ -36,8 +36,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./design-system/tokens.css?v=9" />
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./design-system/tokens.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -142,7 +142,7 @@
         <div class="progress-ring-wrap" aria-hidden="true">
           <svg class="progress-ring" viewBox="0 0 56 56">
             <circle class="progress-ring-bg" cx="28" cy="28" r="22" />
-            <circle class="progress-ring-fill" id="progress-ring-circle" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23" />
+            <circle class="progress-ring-fill" id="progress-ring-circle" data-empty="true" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23" />
           </svg>
         </div>
       </div>
@@ -190,7 +190,7 @@
             <h2 class="panel-title">
               <span class="dot dot-spare"></span>
               Spares to trade
-              <span class="tab-badge" id="spares-heading">0</span>
+              <span class="count-badge" id="spares-heading">0</span>
             </h2>
             <button class="btn btn-secondary" id="btn-copy-quick-trade" type="button">Copy list</button>
           </div>
@@ -202,7 +202,7 @@
             <h2 class="panel-title">
               <span class="dot dot-missing"></span>
               Still missing
-              <span class="tab-badge" id="wanted-heading">60</span>
+              <span class="count-badge" id="wanted-heading">60</span>
             </h2>
           </div>
           <div class="compact-list" id="wanted-list" tabindex="-1" aria-label="Still missing"></div>
@@ -254,7 +254,7 @@
           <div class="match-card">
             <div class="match-label">
               <span id="receive-heading">They have, I need</span>
-              <span id="match-they-count">0</span>
+              <span class="count-badge" id="match-they-count">0</span>
             </div>
             <div class="match-list" id="receive-list">
               <span class="match-empty">No matching cards yet.</span>
@@ -264,7 +264,7 @@
           <div class="match-card">
             <div class="match-label">
               <span id="give-heading">I have, they need</span>
-              <span id="match-i-count">0</span>
+              <span class="count-badge" id="match-i-count">0</span>
             </div>
             <div class="match-list" id="give-list">
               <span class="match-empty">No matching cards yet.</span>
@@ -499,7 +499,7 @@ function restoreCollection(next,startFresh=false){
 }
 let noticeTimer;function notify(message,error=false){const el=$('notice');clearTimeout(noticeTimer);el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);if(message&&!error)noticeTimer=setTimeout(()=>{el.hidden=true;},3500);}
 function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
-function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
+function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('progress-ring-circle').dataset.empty=String(s.owned===0);$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function statusMatch(id,status){const n=count(id);return status==='all'||(status==='owned'&&n>0)||(status==='missing'&&n===0)||(status==='duplicate'&&n>1);}
 const indexById=new Map(cards.map((card,i)=>[card.id,i+1]));
