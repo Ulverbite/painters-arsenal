@@ -17,6 +17,8 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Navigation and actions (5)
 
+**Next-phase proposal:** [Buttons, Icon Buttons & Links](button-spec.md) · [visual review](button-review.html). The source inventory below stays unchanged until implementation.
+
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
 | A1 | **Brand link / header** — `.brand`, `.brand-pill`, `.app-header` | Logo + name + subtitle; compact header and ≤350px reflow | Activate → Catalogue + scroll top; focus-visible | No distinct hover; legacy monogram not rendered. |
