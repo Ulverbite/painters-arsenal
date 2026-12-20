@@ -118,17 +118,17 @@ button {
 .nav-tab[aria-selected="true"]:hover{background:var(--action-hover);color:var(--action-ink)}
 .nav-tab:active{transform:translateY(1px)}
 
-.tab-badge {
-  font-size: var(--type-paragraph-5-size);
-  font-weight: var(--type-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  padding: var(--space-2) var(--space-6);
-  
-  background: var(--ctrl-bg);
-  color: var(--ink-secondary);
+/* Passive badges — shared typography and geometry, distinct semantics. */
+.status-pill,.count-badge{
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  min-height:var(--badge-height);height:auto;white-space:nowrap;
+  font:var(--type-weight-semibold) var(--type-paragraph-4-size)/1.25 var(--font-sans);
+  letter-spacing:normal;font-variant-numeric:tabular-nums;
 }
-
-.nav-tab[aria-selected="true"] .tab-badge{background:var(--action-ink);color:var(--action-bg)}
+.count-badge{
+  min-width:var(--badge-height);padding:0 var(--space-6);
+  background:var(--ctrl-bg);color:var(--ink-secondary);
+}
 
 /* Header Actions */
 .header-actions {
@@ -213,6 +213,7 @@ button {
 }
 
 .stat-value {
+  overflow-wrap:anywhere;min-width:0;
   font-size: var(--type-heading-1-size);
   line-height: 1.15;
   font-weight: var(--type-weight-medium);
@@ -231,18 +232,12 @@ button {
   color: var(--state-missing);
 }
 
-.stat-value.is-spare {
-  color: var(--state-spare);
-}
-
-.stat-value.is-progress {
-  color: var(--progress-text);
-}
+.stat-value.is-spare,.stat-value.is-progress{color:var(--ink-primary)}
 
 /* Progress Ring */
 .progress-ring-wrap {
-  width: 52px;
-  height: 52px;
+  width:var(--progress-ring-size);
+  height:var(--progress-ring-size);
   flex-shrink: 0;
   position: relative;
   display: flex;
@@ -251,14 +246,14 @@ button {
 }
 
 .progress-ring {
-  width: 52px;
-  height: 52px;
+  width:var(--progress-ring-size);
+  height:var(--progress-ring-size);
   transform: rotate(-90deg);
 }
 
 .progress-ring-bg {
   fill: none;
-  stroke: var(--ctrl-bg);
+  stroke: var(--line-card);
   stroke-width: 5;
 }
 
@@ -269,6 +264,7 @@ button {
   stroke-linecap: round;
   transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.progress-ring-fill[data-empty="true"]{visibility:hidden}
 
 /* Toolbar */
 .toolbar {
@@ -349,11 +345,9 @@ button {
 .chip.is-active .dot{background:currentColor}
 .chip:active{transform:translateY(1px)}
 
-.dot {
-  width: 7px;
-  height: 7px;
-  
-  display: inline-block;
+.dot{
+  width:var(--status-dot-size);height:var(--status-dot-size);
+  flex:0 0 var(--status-dot-size);display:inline-block;
 }
 
 .dot-owned { background: var(--state-owned); }
@@ -417,32 +411,10 @@ button {
   text-overflow: ellipsis;
 }
 
-.status-pill {
-  flex-shrink: 0;
-  height: 22px;
-  padding: 0 var(--space-8);
-  
-  font-size: var(--type-paragraph-5-size);
-  font-weight: var(--type-weight-medium);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.status-pill.owned {
-  background: var(--state-owned-bg);
-  color: var(--state-owned);
-}
-
-.status-pill.spare {
-  background: var(--state-spare-bg);
-  color: var(--state-spare);
-}
-
-.status-pill.missing {
-  background: var(--bg-page);
-  color: var(--ink-muted);
-}
+.status-pill{padding:0 var(--space-8);gap:var(--space-4)}
+.status-pill.owned{background:var(--state-owned-bg);color:var(--state-owned)}
+.status-pill.spare{background:var(--state-spare-bg);color:var(--state-spare)}
+.status-pill.missing{background:var(--state-missing-bg);color:var(--state-missing)}
 
 .recipe-card-bottom {
   display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);
@@ -531,6 +503,7 @@ button {
 }
 
 .panel-title {
+  min-width:0;flex-wrap:wrap;
   font-size: var(--type-heading-3-size);
   font-weight: var(--type-weight-semibold);
   letter-spacing: -0.015em;
@@ -764,13 +737,12 @@ button {
 [hidden]{display:none!important}
 .tab-panel:not([hidden]){display:block}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7356d8;outline-offset:3px}
-.physical-total{font-size:var(--type-paragraph-5-size);color:var(--ink-secondary);font-weight:var(--type-weight-regular)}
+.physical-total{overflow-wrap:anywhere;font-size:var(--type-paragraph-5-size);color:var(--ink-secondary);font-weight:var(--type-weight-regular)}
 .catalogue-result{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);margin:0 0 var(--space-12)}
 .recipe-card{min-width:0;min-height:112px}
 .recipe-artist{white-space:normal;overflow-wrap:anywhere}
 .recipe-card-top{flex-wrap:wrap;gap:var(--space-8)}
 .recipe-info{flex:1;min-width:90px}
-.status-pill.spare{white-space:nowrap}
 .app-footer{margin-top:var(--space-32);font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);line-height:1.6}
 .app-footer details{margin-bottom:var(--space-8)}
 .app-footer details p{margin:var(--space-8) 0}
@@ -785,12 +757,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .match-label{color:#86efac}
 .match-card{min-width:0}
 .compact-row-info{overflow-wrap:anywhere}
-.progress-ring-fill{stroke:var(--state-owned)}
 @media(max-width:540px){
   .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
   .stat-card{padding:var(--space-12);gap:var(--space-4);min-width:0}
   .stat-value{font-size:var(--type-heading-1-compact-size)}
-  .progress-ring-wrap,.progress-ring{width:38px;height:38px}
   .app-header-inner{padding:0 var(--space-12);gap:var(--space-8)}
   .header-actions{gap:var(--space-4)}
   .header-actions .btn{font-size:var(--type-paragraph-4-size)}
@@ -917,11 +887,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .recipe-card{border-color:var(--line-card)}
 .recipe-card:hover{border-color:var(--border-strong);}
 .recipe-card.is-owned,.recipe-card.is-owned:hover{border-color:var(--owned-border);}
-.status-pill{font-weight:var(--type-weight-semibold)}
-.status-pill.missing{background:var(--state-missing-bg);color:var(--state-missing)}
-.stat-value.is-spare,.stat-value.is-progress{color:var(--ink-primary)}
-.progress-ring-bg{stroke:var(--line-card)}
-.progress-ring-fill{stroke:var(--state-owned)}
 @media(max-width:540px){.brand-name{font-size:var(--type-heading-3-size)}.nav-tabs{gap:var(--space-2)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
@@ -1024,12 +989,11 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
   .header-actions .btn:not(.btn-icon){flex:1 1 0;min-width:0}
   .header-actions .btn:not(.btn-icon) .icon{display:block}
   .nav-tab{flex:1 1 auto;min-width:0;padding:var(--space-4)}
-  .stat-card--completion{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:var(--space-6) var(--space-4);align-items:center}
+  .stat-card--completion{display:grid;grid-template-columns:minmax(0,1fr) var(--progress-ring-size);gap:var(--space-6) var(--space-4);align-items:center}
   .stat-card--completion .stat-meta{display:contents}
   .stat-card--completion .stat-label{grid-column:1/-1;grid-row:1}
   .stat-card--completion .stat-value{grid-column:1;grid-row:2}
   .stat-card--completion .progress-ring-wrap{grid-column:2;grid-row:2}
-  .stat-card--completion .progress-ring-wrap,.stat-card--completion .progress-ring{width:28px;height:28px}
   .stat-card--completion .physical-total{grid-column:1/-1;grid-row:3;overflow-wrap:anywhere}
   .toolbar-left{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
   .filter-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1037,7 +1001,7 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
 }
 
 /* Shared component shape — three corner radii; circles are geometry, not a scale step. */
-.tab-badge,
+.count-badge,
 .status-pill,
 .stepper-btn{border-radius:var(--radius-4)}
 .nav-tab,
