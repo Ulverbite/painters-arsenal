@@ -90,6 +90,8 @@ States listed below are present in actual source or native controls; gaps are id
 | Text links/action | Yes | Creator/settings only | Native | Yes | Not used | Settings expanded |
 | Display-only panels/badges | Yes | N/A (recipe border excepted) | N/A | On controls only | N/A | Data variants above |
 
+[Badges & Progress Indicators (v0.9.0 candidate)](badge-progress-spec.md) · [Before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html): 24px badges, 8px dots, 48/40/28px progress ring; awaiting approval.
+
 No generic loading/skeleton state, dropdown component, accordion, switch, radio, slider or custom modal is implemented in the tracker. Do not add variants just to fill a matrix. Empty results, native confirmation, read-only content and selected tabs are not Disabled.
 
 ## Sibling screen, compatibility and consistency
