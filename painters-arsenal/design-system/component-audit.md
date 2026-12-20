@@ -1,6 +1,6 @@
 # Component & interaction-state audit — Painters Arsenal
 
-**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select and Textarea changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
+**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select, Textarea, Tabs, Filter Chips, Checkbox and Quantity Stepper changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
 
 Sources: [application markup and render functions](../index.html), [shared CSS](../styles.css), [tokens](tokens.css), [analytics UI controller](../analytics.js), [existing style guide](style-guide.html), [Privacy notice](../privacy.html). Production tracker baseline: merge commit `1417ab3f46f8d51488feab2aed789a840ce4a958`. [Interactive component audit](component-audit.html) uses the same CSS and tokens with isolated, illustrative data; it does not read or write collection storage or send analytics.
 
@@ -17,7 +17,7 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Navigation and actions (5)
 
-**Approved and implemented on the development branch:** [Buttons, Icon Buttons & Links](button-spec.md) · [visual review](button-review.html). The table records the original production baseline for comparison.
+**Approved and implemented on the development branch:** [Buttons, Icon Buttons & Links](button-spec.md) · [visual review](button-review.html). [Selection & Collection Controls](selection-spec.md) are also approved and implemented. The table records the original production baseline for comparison.
 
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Form and filtering controls (8)
 
-**Approved and implemented on the development branch:** [Input, Select & Textarea](form-spec.md) · [visual review](form-review.html). The source inventory records the original baseline for comparison.
+**Approved and implemented on the development branch:** [Input, Select & Textarea](form-spec.md) · [visual review](form-review.html). [Selection & Collection Controls](selection-spec.md) are also approved and implemented; the source inventory records the original baseline for comparison.
 
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Legacy/unrendered styles include the brand monogram, selected-navigation count b
 
 1. **Buttons and text actions:** approve semantic Primary/Secondary/Icon/Text naming; unify duplicate style aliases without visual changes; decide if Disabled is needed for future work. Document appropriate action choice, height and icon placement; no generic loading unless real asynchronous operation needs it.
 2. **Form controls:** unify focus-border/ring approach; document editable/read-only/filled/placeholder; review error/disabled patterns only for meaningful actual use. Review 16px mobile text and native selector/file behavior.
-3. **Selection and collection controls:** [v0.8.0 candidate specification](selection-spec.md) · [before/after interactive review](https://raw.githack.com/Ulverbite/painters-arsenal/ddefcabc834a7130eb189e8765afe51f4009f837/painters-arsenal/design-system/selection-review.html). Proposal: 40/44px tabs and filters, 20px native checkbox with 44px touch label, 32/44px stepper; distinct Selected vs Pressed and six-digit fit. Awaiting approval before runtime changes.
+3. **Selection and collection controls:** [v0.8.0 approved specification](selection-spec.md) · [before/after interactive review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html). Implemented: 40/44px tabs and filters, 20px native checkbox with 44px touch label and rounded 4px focus ring, 32/44px stepper; distinct Selected vs Pressed. See specification for implementation QA.
 4. **Composite collection/trade components:** card, stat, panel, compact row, match result, empty state; use compositional specs; verify zero/one/many and 320px.
 5. **Feedback and privacy:** persistent error toast, storage recovery discoverability, analytics dialog coexistence/keyboard/focus; check secondary privacy page foundations separately.
 
