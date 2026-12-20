@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.7.0
+/* Painters Arsenal Design System v0.8.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -123,6 +123,12 @@
   --field-area-min-height: 128px;
   --field-error: var(--state-missing);
 
+  /* Selection and collection controls — reuse the action size scale. */
+  --selection-height: var(--button-height-md);
+  --stepper-target: var(--button-height-sm);
+  --checkbox-size: 20px;
+  --checkbox-target: var(--button-height-sm);
+
   /* Legacy compatibility — do not use for new components */
   --bg-dark: #1d1d1b;
   --bg-dark-elevated: #242422;
@@ -216,5 +222,13 @@
   :root {
     --card-padding: var(--space-12);
     --control-padding: var(--space-8);
+  }
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  :root {
+    --selection-height: var(--button-height-lg);
+    --stepper-target: var(--button-height-lg);
+    --checkbox-target: var(--button-height-lg);
   }
 }
