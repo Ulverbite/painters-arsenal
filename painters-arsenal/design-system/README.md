@@ -1,8 +1,8 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.1.1 · **Visual direction:** Wet Palette Studio · **Status:** first baseline, derived from the existing tracker.
+**Version:** 0.2.0 · **Visual direction:** Wet Palette Studio · **Status:** baseline with a consolidated typography scale.
 
-The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It describes the existing product, not a redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
+The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
 ## Start here
 
@@ -77,63 +77,71 @@ The first four roles are intentionally separate even though secondary, muted and
 
 ### Typography
 
-Two self-hosted variable-font families are used in both modes:
+The type system uses two variable font families, with **five heading styles** and **six paragraph styles**. Style names describe visual hierarchy rather than a particular component. Use the same style for multiple purposes, and choose a text colour independently from the semantic foreground tokens. The scale is identical in both themes.
 
-- **Space Grotesk** (`--font-display`) — display and product headings, statistics and recipe titles; active weights 400, 600, 700.
-- **Plus Jakarta Sans** (`--font-sans`) — interface controls, navigation, supporting text, labels and status badges; active weights 400, 500, 600, 700.
+- **Space Grotesk** (`--font-display`) — headings, display text and prominent values.
+- **Plus Jakarta Sans** (`--font-sans`) — paragraphs, controls, labels, supporting text and compact UI text.
 
-All sizes below are CSS pixels. Weight values are numeric CSS font weights. `normal` means the stylesheet does not prescribe a more specific value; browser/font metrics and inheritance apply. Responsive values document existing overrides rather than a new type scale. Font sizes of native inputs can also be affected by user/browser preferences. Typography is identical in both themes; only semantic text colours change.
+#### Heading — Space Grotesk
 
-Tabular figures are requested on statistics, panel count badges, card indexes and quantity steppers. The display face is inherited by the stat denominator and panel count badge. Actual control and contextual variants reuse the selectors below; this is a source inventory, not additional hard-coded production text styles.
+| Style | CSS utility | Size | Default weight | Line height | Tracking | Example uses |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics; 24px at ≤540px |
+| Heading 2 | `.type-heading-2` | 19px | 600 | 1.35 | −0.025em | Creator/partner headings; 17px at ≤540px |
+| Heading 3 | `.type-heading-3` | 17px | 600 | 1.3 | −0.015em | Brand (700), trade panel and analytics heading |
+| Heading 4 | `.type-heading-4` | 16px | 600 | 1.35 | −0.015em | Panel headings; stat denominator (400) |
+| Heading 5 | `.type-heading-5` | 14px | 600 | 1.35 | −0.01em | Recipe titles |
 
-#### Space Grotesk · display
+#### Paragraph — Plus Jakarta Sans
 
-| Role | Selector | Size | Weight | Line height | Letter spacing / case | Text colour |
-| --- | --- | --- | --- | --- | --- | --- |
-| Stat value | `.stat-value` | 28px → 24px at ≤540px | 700 | 1.15 | −0.02em | primary; missing uses missing |
-| Creator / partner heading | `.creator-section h2` | 19px → 17px at ≤540px | 600 | 1.35 | −0.025em | primary |
-| Brand name | `.brand-name` | 17px → 16px at ≤540px → 15px at ≤360px | 700 | 1.1 | −0.03em | primary |
-| Trade box title | `.trade-box-title` | 17px | 600 | normal | −0.015em | primary |
-| Analytics title | `.analytics-panel h2` | 17px | 600 | 1.3 | normal | primary |
-| Panel title | `.panel-title` | 16px | 600 | normal | −0.015em | primary |
-| Stat denominator | `.stat-value .stat-denom` | 16px | 400 | 1.15 inherited | −0.02em inherited | muted |
-| Recipe title | `.recipe-title` | 14.5px | 600 | 1.35 | −0.01em | primary |
-| Panel count badge | `.panel-title .tab-badge` | 11.5px | 600 | normal | −0.015em inherited | secondary |
+| Style | CSS utility | Size | Default weight | Line height | Example uses |
+| --- | --- | ---: | ---: | --- | --- |
+| Paragraph 1 | `.type-paragraph-1` | 16px | 400 | 1.5 | Trader identity (400/600); responsive form controls |
+| Paragraph 2 | `.type-paragraph-2` | 14px | 400 | 1.5 | Empty states, nickname input |
+| Paragraph 3 | `.type-paragraph-3` | 13px | 400 | 1.5 | Body, trade text, standard buttons, navigation, filters, labels, quantity and row titles (400/500/600) |
+| Paragraph 4 | `.type-paragraph-4` | 12px | 400 | 1.5 | Artist details, results, index, helper and footer text; mobile header button (500) |
+| Paragraph 5 | `.type-paragraph-5` | 11px | 400 | 1.5 | Status/count badges (600), physical total, compact tabs (500), creator wordmark (700) |
+| Paragraph 6 | `.type-paragraph-6` | 10px | 400 | 1.5 | Brand subtitle (700); reserve for compact supplementary text |
 
-#### Plus Jakarta Sans · interface
+#### Weight variants — both families
 
-| Role | Selector | Size | Weight | Line height | Letter spacing / case | Text colour |
-| --- | --- | --- | --- | --- | --- | --- |
-| Trader name / empty identity | `.peer-identity span` / `.peer-identity.is-empty span` | 16px | 600 / 400 | 20px | normal | primary / placeholder |
-| Nickname input | `.collector-field input` | 14px → 16px at ≤820px or coarse pointer | 400 | normal | normal | primary / placeholder |
-| List empty state | `.empty-state` / `.match-empty` | 14px | 400 | normal | normal | secondary |
-| Navigation tab | `.nav-tab` | 13.5px → 11.5px at ≤540px → 10.5px at ≤360px | 500 | normal | normal | secondary / primary hover / on action selected |
-| Button | `.btn` / `.header-actions .btn` / `.analytics-actions .btn` | 13.5px; header 12px at ≤540px; analytics 13px | 500 | normal | normal | primary / on action |
-| Search input | `.search-input` | 13.5px → 16px at ≤820px or coarse pointer | 400 (native regular) | normal | normal | primary / placeholder |
-| Filter select | `.filter-select` | 13.5px → 16px at ≤820px or coarse pointer | 500 | normal | normal | primary |
-| Stepper quantity | `.stepper-val` | 13.5px | 600 | normal | normal | primary |
-| Compact row title | `.compact-row-title` | 13.5px | 500 | normal | normal | primary |
-| Trade match label | `.match-label` | 13.5px | 500 | normal | normal | owned |
-| Toast message | `.toast` / `.toast.error` | 13.5px | 500 | normal | normal | toast / white on error |
-| Stat label | `.stat-label` | 13px | 500 | normal | normal | secondary |
-| Filter chip | `.chip` / `.chip.is-active` | 13px | 500 | normal | normal | primary / on action |
-| Form label | `.collector-field label` / `.collector-field-label` | 13px | 500 | normal | normal | primary |
-| Trade textarea | `.trade-textarea` | 13px → 16px at ≤820px or coarse pointer | 400 (native regular) | 1.5 | normal | primary / placeholder |
-| Trade information / match chip | `.trade-info` / `.match-chip` | 13px | 400 | normal | normal | secondary / primary |
-| Creator, partner and analytics body | `.creator-section p:not(.creator-wordmark)` / `.analytics-panel p` | 13px | 400 | 1.6 | normal | secondary |
-| Creator link | `.creator-links a` | 13px | 500 | 1.6 inherited | normal | primary / brand hover |
-| Recipe artist | `.recipe-artist` | 12.5px | 400 | 1.4 | normal | muted |
-| Card index / compact row artist | `.card-index` / `.compact-row-artist` | 12px | 400 | normal | normal | muted |
-| Catalogue result | `.catalogue-result` | 12px | 400 | normal | normal | secondary |
-| Collector help | `.collector-help` | 12px | 400 | 1.45 | normal | secondary |
-| Footer / privacy / recovery copy | `.app-footer` / `.privacy-settings-link` / `.storage-recovery` / `.creator-privacy strong` | 12px | 400 / 600 strong | 1.6 | normal | secondary; primary for strong, recovery and hover |
-| Status badge | `.status-pill` | 11.5px | 600 | normal | normal | owned / missing / spare |
-| Physical card total | `.physical-total` | 11.5px | 400 | normal | normal | secondary |
-| Creator wordmark | `.creator-section .creator-wordmark` | 11px | 700 | 1.6 inherited | 0.095em, uppercase | secondary |
-| Brand subtitle | `.brand-subtitle` | 9px | 700 | 1.05 | 0.08em, uppercase | secondary |
-| Analytics link / status | `.analytics-panel a` / `.analytics-panel .analytics-status` | 13px | 400 | 1.6 inherited from paragraph / explicit on paragraph | normal | primary |
+| Weight | Value | CSS utility |
+| --- | ---: | --- |
+| Regular | 400 | `.type-weight-regular` |
+| Medium | 500 | `.type-weight-medium` |
+| Semibold | 600 | `.type-weight-semibold` |
+| Bold | 700 | `.type-weight-bold` |
 
-**Compatibility / inherited defaults:** The unused historical `.brand-monogram` style is Plus Jakarta Sans, 11px / 700, −0.02em tracking with `--inverse-ink`; it is not shown in the live header. A `.tab-badge` would inherit Plus Jakarta Sans if nested in a navigation tab; current rendered panel badges inherit Space Grotesk. Unstyled body text inherits the browser base size (normally 16px), regular weight and normal line height from `html`; the tracker does not define a separate body-size token. The self-hosted font definitions and system fallback are in [fonts](../fonts).
+For example, use `class="type-paragraph-3 type-weight-medium"` for a 13px medium-weight label, or `class="type-heading-4"` for a reusable 16px semibold heading. Choose HTML elements in accordance with semantic document structure; visual heading style numbers do not dictate HTML heading levels.
+
+The utilities and production components share the numeric size tokens in [tokens.css](tokens.css) (`--type-heading-1-size` through `--type-heading-5-size`, and `--type-paragraph-1-size` through `--type-paragraph-6-size`) plus weight tokens. All production component font-size declarations now reference this scale, including mobile overrides.
+
+#### Responsive variants and component exceptions
+
+Use the general styles for new content. Existing components retain their established line heights, letter spacing, case and contextual weights where they have a functional reason; their font sizes are bound to the shared scale.
+
+- Heading 1: 28px desktop → 24px at ≤540px.
+- Heading 2: 19px desktop → Heading 3 (17px) at ≤540px.
+- Existing brand name: Heading 3 / Bold → Heading 4 (16px) at ≤540px → 15px compact size at ≤360px. The subtitle is Paragraph 6 / Bold (10px) with uppercase and 0.08em tracking.
+- Search, select, nickname and textarea controls: retain a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom.
+- Compact navigation: Paragraph 3 / Medium (13px) → Paragraph 5 / Medium (11px) at ≤540px (also at ≤360px).
+- Header actions: Paragraph 3 / Medium (13px) → Paragraph 4 / Medium (12px) at ≤540px.
+- Status badges use Paragraph 5 / Semibold (11px); panel count badges inherit Space Grotesk (same 11px size). Statistics, count badges, card indexes and steppers retain tabular figures.
+- Use Paragraph 6 only for brief supplementary text such as the brand subtitle. Prefer at least Paragraph 4 for longer supporting text and Paragraph 3 for actions.
+- The legacy unused brand monogram uses 11px; it is not shown in the live header. Unstyled body text preserves the browser base size and system font fallback. Fonts remain self-hosted in [fonts](../fonts).
+
+#### Integer size normalization
+
+| Previous | New | Applied to |
+| ---: | ---: | --- |
+| 14.5px | 14px | Recipe title |
+| 13.5px | 13px | Buttons, tabs, toolbar fields, steppers, row titles, match label, toast |
+| 12.5px | 12px | Recipe artist |
+| 11.5px | 11px | Count/status badges, physical total, compact tabs |
+| 10.5px | 11px | Narrowest navigation breakpoint; rounded up for legibility |
+| 9px | 10px | Brand subtitle; increased for legibility |
+
+All other integer production font sizes and the existing component-specific line heights and tracking are retained. The generic utilities introduce default line heights and tracking for **new** uses; existing component metrics are not silently replaced.
 
 ### Shape, space and elevation
 
@@ -214,5 +222,6 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 
 ## Changelog
 
+- **0.2.0** — Replaced component-specific typography entries with five heading and six paragraph styles, added shared size/weight tokens and reusable type utilities, eliminated fractional production font sizes, and increased the smallest subtitle/navigation text for readability. Both theme palettes and collection logic remain unchanged.
 - **0.1.1** — Expanded theme-specific foreground roles and added a comprehensive CSS-derived typography inventory, with live visual specimens for each role. No runtime styling or token values changed.
 - **0.1.0** — Initial inventory of the existing Wet Palette Studio UI. Consolidated effective tokens into a runtime stylesheet; moved unchanged component rules into a shared stylesheet; added a specimen guide and maintenance checklist.
