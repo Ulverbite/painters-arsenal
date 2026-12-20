@@ -36,8 +36,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./design-system/tokens.css?v=7" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./design-system/tokens.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -152,13 +152,13 @@
     <section class="tab-panel" id="catalogue" role="tabpanel" aria-labelledby="tab-catalogue">
       <div class="toolbar">
         <div class="toolbar-left">
-          <div class="search-field">
+          <div class="search-field field-wrap field-leading">
             <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg>
-            <input type="search" id="search" class="search-input" placeholder="Search cards or artists..." aria-label="Search cards or artists" />
+            <input type="search" id="search" class="field field-md" placeholder="Search cards or artists..." aria-label="Search cards or artists" />
           </div>
 
-          <div class="select-wrap">
-            <select id="set-filter" class="filter-select" aria-label="Filter by artist">
+          <div class="select-wrap field-wrap field-trailing">
+            <select id="set-filter" class="field field-md" aria-label="Filter by artist">
               <option value="all">All artists</option>
             </select>
             <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
@@ -217,10 +217,13 @@
           <h2 class="trade-box-title">Share your trade list</h2>
           <div class="collector-field">
             <label for="collector-name">Collector nickname (optional)</label>
-            <input id="collector-name" type="text" maxlength="40" placeholder="e.g. Ulverbite" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="collector-help" />
+            <input id="collector-name" class="field field-lg" type="text" maxlength="40" placeholder="e.g. Ulverbite" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="collector-help" />
             <p class="collector-help" id="collector-help">Remembered on this device. Included in exported files and copied trade messages.</p>
           </div>
-          <textarea id="share-text" class="trade-textarea" readonly aria-label="Your trade message"></textarea>
+          <div class="field-group">
+            <label class="field-label" for="share-text">Your trade message (read-only)</label>
+            <textarea id="share-text" class="field field-area" readonly></textarea>
+          </div>
           <div class="trade-actions">
             <button class="btn btn-primary" id="copy-share" type="button">
               <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="8" height="8" rx="1.5"/><path d="M3.5 10H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v.5"/></svg>
@@ -240,7 +243,7 @@
             </div>
             <p class="collector-help" id="peer-export-date">Import JSON or paste a trade message to identify the trader.</p>
           </div>
-          <textarea id="other-trade-input" class="trade-textarea" placeholder="Paste a trade message or JSON here..." aria-label="Paste collector trade message or JSON"></textarea>
+          <textarea id="other-trade-input" class="field field-area" placeholder="Paste a trade message or JSON here..." aria-label="Paste collector trade message or JSON"></textarea>
           <div class="trade-actions">
             <button class="btn btn-primary" id="btn-run-compare" type="button">Compare</button>
             <button class="btn btn-secondary" id="import-trade" type="button">Import trade JSON</button><input type="file" id="trade-file" accept=".json,application/json" hidden /><button class="btn btn-secondary" id="clear-trade" type="button" hidden>Clear</button>
