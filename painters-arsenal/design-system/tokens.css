@@ -1,0 +1,208 @@
+/* Painters Arsenal Design System v0.5.0
+   Wet Palette Studio · semantic tokens shared by the tracker and style guide.
+   Update the corresponding documentation and verify both themes when changing a token. */
+
+:root {
+  /* Surfaces */
+  color-scheme: light;
+  --bg-page: #f1f5f8;
+  --bg-surface: #ffffff;
+  --header-bg: #ffffff;
+  --input-bg: #f8fafc;
+  --stepper-bg: #f1f5f8;
+
+  /* Text */
+  --ink-primary: #182431;
+  --ink-secondary: #52637a;
+  --ink-muted: #52637a;
+  --ink-placeholder: #52637a;
+  --inverse-ink: #ffffff;
+  --disabled-ink: #9aa8b8;
+
+  /* Controls and borders */
+  --ctrl-bg: #e9eff4;
+  --ctrl-border: #b5c3d1;
+  --ctrl-active: #007a52;
+  --ctrl-hover: #dce7ef;
+  --line-card: #d1dce5;
+  --line-subtle: #dce5ec;
+  --border-strong: #8195a9;
+  --checkbox-border: #788ca3;
+
+  /* Brand and interaction */
+  --brand-mark: #007a52;
+  --action-bg: #007a52;
+  --action-hover: #006342;
+  --action-ink: #ffffff;
+  --focus-ring: #007a52;
+  --toast-bg: #182431;
+  --toast-ink: #ffffff;
+  --toast-error: #a61b3d;
+
+  /* Collection status and progress */
+  --state-owned: #007a52;
+  --state-owned-bg: #e2f6ec;
+  --owned-border: #75bea2;
+  --state-missing: #b91f48;
+  --state-missing-bg: #fff0f3;
+  --state-spare: #865400;
+  --state-spare-dot: #a16a00;
+  --state-spare-bg: #fff4d8;
+  --progress-text: var(--ink-primary);
+  --progress-start: var(--state-owned);
+  --progress-end: var(--state-owned);
+
+  /* Elevation — shared geometry, theme-specific color and opacity. */
+  --shadow-surface: 0 2px 8px rgba(24,36,49,.05);
+  --shadow-overlay: 0 8px 24px rgba(24,36,49,.18);
+  --shadow-inset: inset 0 1px 2px rgba(24,36,49,.04);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-display: 'Space Grotesk',var(--font-sans);
+
+  /* Shared heading scale — Space Grotesk */
+  --type-heading-1-size: 28px;
+  --type-heading-1-compact-size: 24px; /* Mobile statistics only */
+  --type-heading-2-size: 18px;
+  --type-heading-3-size: 16px;
+  --type-heading-4-size: 14px;
+
+  /* Shared paragraph scale — Plus Jakarta Sans */
+  --type-paragraph-1-size: 16px;
+  --type-paragraph-2-size: 14px;
+  --type-paragraph-3-size: 13px;
+  --type-paragraph-4-size: 12px;
+  --type-paragraph-5-size: 11px;
+  --type-paragraph-6-size: 10px;
+
+  /* Shared font weights (both families) */
+  --type-weight-regular: 400;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
+  --type-weight-bold: 700;
+
+  /* Shape — shared corner radius scale (both themes). */
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-circle: 50%; /* Circular indicators and legacy monogram only */
+
+  /* Spacing primitives — 4px rhythm, with 2px/6px for compact UI. */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Responsive layout aliases — choose by component purpose. */
+  --workspace-columns: 4;
+  --workspace-gutter: var(--space-32);
+  --grid-gap: var(--space-16);
+  --card-padding: var(--space-20);
+  --section-gap: var(--space-24);
+  --control-height: 40px;
+  --control-padding: var(--space-12);
+
+  /* Legacy compatibility — do not use for new components */
+  --bg-dark: #1d1d1b;
+  --bg-dark-elevated: #242422;
+  --bg-dark-card: #2b2b29;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: #aaaaaa;
+  --line-dark: #3a3a38;
+}
+
+:root[data-theme="dark"] {
+  /* Surfaces */
+  color-scheme: dark;
+  --bg-page: #0e1116;
+  --bg-surface: #181e26;
+  --header-bg: #131820;
+  --input-bg: #12171e;
+  --stepper-bg: #12171e;
+
+  /* Text */
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #8b9bb4;
+  --ink-muted: #8b9bb4;
+  --ink-placeholder: #8b9bb4;
+  --inverse-ink: #0e1116;
+  --disabled-ink: #526177;
+
+  /* Controls and borders */
+  --ctrl-bg: #1f2733;
+  --ctrl-border: #415066;
+  --ctrl-active: #00e599;
+  --ctrl-hover: #2b3544;
+  --line-card: #2b3544;
+  --line-subtle: #242d3b;
+  --border-strong: #415066;
+  --checkbox-border: #6b819a;
+
+  /* Brand and interaction */
+  --brand-mark: #00e599;
+  --action-bg: #00e599;
+  --action-hover: #35efb0;
+  --action-ink: #0e1116;
+  --focus-ring: #00e599;
+  --toast-bg: #1f2733;
+  --toast-ink: #f1f5f9;
+  --toast-error: #a61b3d;
+
+  /* Collection status and progress */
+  --state-owned: #00e599;
+  --state-owned-bg: rgba(0,229,153,.14);
+  --owned-border: rgba(0,229,153,.55);
+  --state-missing: #ff5376;
+  --state-missing-bg: rgba(255,83,118,.14);
+  --state-spare: #fbbf24;
+  --state-spare-dot: #fbbf24;
+  --state-spare-bg: rgba(251,191,36,.16);
+  --progress-text: var(--ink-primary);
+  --progress-start: var(--state-owned);
+  --progress-end: var(--state-owned);
+
+  /* Elevation — shared geometry, theme-specific color and opacity. */
+  --shadow-surface: 0 2px 8px rgba(0,0,0,.28);
+  --shadow-overlay: 0 8px 24px rgba(0,0,0,.44);
+  --shadow-inset: inset 0 1px 2px rgba(0,0,0,.45);
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --workspace-columns: 2;
+    --workspace-gutter: var(--space-24);
+    --card-padding: var(--space-16);
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --workspace-gutter: var(--space-20);
+    --grid-gap: var(--space-12);
+    --card-padding: var(--space-16);
+    --section-gap: var(--space-20);
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --workspace-gutter: var(--space-12);
+    --control-padding: var(--space-12);
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --card-padding: var(--space-12);
+    --control-padding: var(--space-8);
+  }
+}
