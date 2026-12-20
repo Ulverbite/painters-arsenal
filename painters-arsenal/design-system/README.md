@@ -7,6 +7,8 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 ## Start here
 
 - [Visual style guide](style-guide.html) — theme-switchable examples using the same CSS as the application. Open via a local web server (not GitHub's file viewer).
+- [Component & interaction-state audit](component-audit.md) — proposed detailed inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
+- [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -223,6 +225,8 @@ Overview, catalogue and toolbar share the workspace grid. At ≤1100px the searc
 - Control transitions typically 140–180ms; progress ring 450ms. Honour `prefers-reduced-motion`.
 
 ## Component inventory
+
+The summary below is the approved foundation baseline. See the [detailed component audit](component-audit.md) and its [interactive preview](component-audit.html) for the next-phase inventory under review. The audit does not change application behaviour or approve new component styles.
 
 | Family | CSS / markup | States or variants | Usage |
 | --- | --- | --- | --- |
