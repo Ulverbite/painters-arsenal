@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.7.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system.
+**Version:** 0.8.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -11,8 +11,8 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
-- [Selection & Collection Controls — proposal](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/ddefcabc834a7130eb189e8765afe51f4009f837/painters-arsenal/design-system/selection-review.html); awaiting approval, no runtime changes.
-- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/423e0910d1719562ed6bdf0c47dac2f119cce139/painters-arsenal/design-system/button-qa.html).
+- [Selection & Collection Controls — approved](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html); implemented on the development branch, rounded checkbox focus ring included.
+- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -178,7 +178,7 @@ Use only these three corner radius primitives. They are shared by light and dark
 
 | Token | Value | Component examples |
 | --- | ---: | --- |
-| `--radius-4` | 4px | Status/count badges, quantity stepper buttons |
+| `--radius-4` | 4px | Status/count badges, quantity stepper buttons, checkbox focus ring |
 | `--radius-6` | 6px | Buttons, inputs, select, navigation tabs, filter chips, stepper, compact rows, trade textarea and match chips, toast |
 | `--radius-8` | 8px | Stat and recipe cards, segmented navigation container, panels, trade workspace, match cards, creator surface/logo and analytics panel |
 
@@ -206,7 +206,7 @@ See [Shadow & elevation audit](shadow-audit.md) for the previous six effects, ap
 | --- | --- |
 | Workspace max width | 1240px, includes gutters |
 | Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
-| Button / filter control heights | 32 / 40 / 44px button size scale (40px default); 32 / 40 / 44px field size scale (40px default, 44px mobile/coarse-pointer); textarea ≥128px; nickname 44px |
+| Button / filter control heights | 32 / 40 / 44px button size scale (40px default); 32 / 40 / 44px field size scale (40px default, 44px mobile/coarse-pointer); textarea ≥128px; nickname 44px; Tabs / Filter Chips 40px desktop / 44px mobile |
 
 Do not treat every historical fixed CSS value as a reusable design token. Standardise new values where appropriate, and document exceptions rather than silently changing existing screens.
 
@@ -234,15 +234,16 @@ The summary below is the approved foundation baseline. See the [detailed compone
 
 | Family | CSS / markup | States or variants | Usage |
 | --- | --- | --- | --- |
-| Navigation | `.nav-tabs`, `.nav-tab` | Default, hover, selected, focus-visible | Catalogue, Wanted & Spares, Compare trades; ARIA tabs and panels |
+| Navigation | `.nav-tabs`, `.nav-tab` | Default, hover, selected, selected-hover, pressed, focus-visible | Catalogue, Wanted & Spares, Compare trades; ARIA tabs and panels; 40/44px |
 | Button | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-icon`, `.btn-sm`, `.btn-md`, `.btn-lg` | Primary, secondary, icon; default, hover, pressed, focus-visible, disabled | 32/40/44px; Medium default; see [button spec](button-spec.md) |
 | Links & text action | `.link-inline`, `.link-external`, `.text-button` | Inline and external anchor; inline text button | Shared hover foreground and focus ring; native semantics |
 | Statistics | `.stat-card`, `.stat-value`, `.progress-ring` | Collected, missing, spares, completion | Summary values update from live collection, no fixed catalogue size |
 | Fields | `.field`, `.field-sm`, `.field-md`, `.field-lg`, `.field-area`, `.field-wrap` | Empty, filled, default, hover, focus, focus-visible, read-only, disabled, invalid | Native Search, Select, Text Input and Textarea; [field spec](form-spec.md) |
-| Filters | `.chip` | Default/selected, hover, focus-visible | All/Owned/Missing/Spares |
+| Filters | `.chip` | Default/selected, hover, selected-hover, pressed, focus-visible | All/Owned/Missing/Spares; 40/44px, 12px inline padding |
+| Checkbox | `.card-index input` | Native unchecked/checked, focus-visible, disabled reserved | 20px native indicator; min 44px touch label; 4px rounded focus ring |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
 | Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | Always label status/count; distinguish card quantity from spare quantity |
-| Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | Never below zero; 28px buttons, 34px at ≤540px |
+| Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | 0–999999; 32px buttons desktop, 44px on narrow/coarse pointer |
 | Panels & lists | `.surface-panel`, `.panel-head`, `.compact-row`, `.empty-state` | Wanted, spares, empty, scrollable | Compact list rows align; preserve actionable empty states |
 | Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
 | Feedback | `.toast`, `.toast.error`, `.storage-recovery` | Success/info, error, recovery | Clear, actionable feedback without using colour alone |
@@ -274,6 +275,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.8.0 (development)** — Approved and implemented Tabs, Filter Chips, Checkbox and Quantity Stepper. Tabs/filters 40/44px, native checkbox 20px with 44px touch target and rounded 4px focus ring, stepper 32/44px. Shared selection sizing aliases, pressed/selected-hover treatment, consolidated obsolete component rules; retained colors, type, status semantics and runtime JS. Verified 36 actual-app simulated width/theme/view combinations plus filter, keyboard, checkbox and last-spare behavior. Final physical-device and release QA pending.
 
 - **0.7.0 (development)** — Approved and implemented native field family: Input, Search, Select, Textarea, 32/40/44px single-line sizing, 14px desktop and 16px mobile type, 12px padding, shared hover/focus/disabled/invalid treatment; read-only text remains selectable with distinct surface, textarea minimum 128px. No application validation, filtering, storage or trade logic changes. Initial field QA passed 20 simulated viewport/theme/view combinations plus search, artist filtering, nickname-generated message and invalid Compare behavior. Pending device and final release QA/deployment.
 
