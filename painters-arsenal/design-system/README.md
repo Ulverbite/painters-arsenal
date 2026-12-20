@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.8.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system.
+**Version:** 0.9.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -12,8 +12,8 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
 - [Selection & Collection Controls — approved](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html); implemented on the development branch, rounded checkbox focus ring included.
-- [Badges & Progress Indicators — proposal](badge-progress-spec.md) — status/count badges, status dots and responsive completion ring; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html); awaiting approval, no application changes.
-- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/button-qa.html).
+- [Badges & Progress Indicators — approved](badge-progress-spec.md) — status/count badges, status dots and responsive completion ring; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html); implemented on the development branch.
+- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/6e4d92275c8343046315d7eaca4c56452643da54/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -106,8 +106,8 @@ The type system uses two variable font families, with **four heading styles** an
 | Paragraph 1 | `.type-paragraph-1` | 16px | 400 | 1.5 | Trader identity (400/600); responsive form controls |
 | Paragraph 2 | `.type-paragraph-2` | 14px | 400 | 1.5 | Empty states, desktop field values |
 | Paragraph 3 | `.type-paragraph-3` | 13px | 400 | 1.5 | Body, trade text, standard buttons, navigation, filters, labels, quantity and row titles (400/500/600) |
-| Paragraph 4 | `.type-paragraph-4` | 12px | 400 | 1.5 | Artist details, results, index, helper and footer text; mobile header button (500) |
-| Paragraph 5 | `.type-paragraph-5` | 11px | 400 | 1.5 | Status/count badges (600), physical total, compact tabs (500), creator wordmark (700) |
+| Paragraph 4 | `.type-paragraph-4` | 12px | 400 | 1.5 | Artist details, results, index, helper and footer text; mobile header button (500); status/count badges (600) |
+| Paragraph 5 | `.type-paragraph-5` | 11px | 400 | 1.5 | Physical total, compact tabs (500), creator wordmark (700) |
 | Paragraph 6 | `.type-paragraph-6` | 10px | 400 | 1.5 | Brand subtitle (700); reserve for compact supplementary text |
 
 #### Weight variants — both families
@@ -133,7 +133,7 @@ Use the general styles for new content. Existing components retain their establi
 - Search, select, nickname and textarea controls: 14px Regular on desktop and a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom. Single-line fields use 44px on mobile/coarse pointers.
 - Compact navigation: Paragraph 3 / Medium (13px) → Paragraph 5 / Medium (11px) at ≤540px (also at ≤360px).
 - Header actions: Paragraph 3 / Medium (13px) → Paragraph 4 / Medium (12px) at ≤540px.
-- Status badges use Paragraph 5 / Semibold (11px); panel count badges inherit Space Grotesk (same 11px size). Statistics, count badges, card indexes and steppers retain tabular figures.
+- Status and count badges use Paragraph 4 / Semibold (12px), Plus Jakarta Sans, 24px min height and 4px radius. Count badges use neutral colors and 24px min width; status badges retain status colours. Status dots are 8px; progress ring is 48/40/28px by viewport. Statistics, count badges, card indexes and steppers retain tabular figures.
 - Use Paragraph 6 only for brief supplementary text such as the brand subtitle. Prefer at least Paragraph 4 for longer supporting text and Paragraph 3 for actions.
 - The legacy unused brand monogram uses 11px; it is not shown in the live header. Unstyled body text preserves the browser base size and system font fallback. Fonts remain self-hosted in [fonts](../fonts).
 
@@ -144,7 +144,7 @@ Use the general styles for new content. Existing components retain their establi
 | 14.5px | 14px | Recipe title |
 | 13.5px | 13px | Buttons, tabs, toolbar fields, steppers, row titles, match label, toast |
 | 12.5px | 12px | Recipe artist |
-| 11.5px | 11px | Count/status badges, physical total, compact tabs |
+| 11.5px | 11px | Historical count/status badges (now 12px), physical total, compact tabs |
 | 10.5px | 11px | Narrowest navigation breakpoint; rounded up for legibility |
 | 9px | 10px | Brand subtitle; increased for legibility |
 
@@ -243,7 +243,10 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Filters | `.chip` | Default/selected, hover, selected-hover, pressed, focus-visible | All/Owned/Missing/Spares; 40/44px, 12px inline padding |
 | Checkbox | `.card-index input` | Native unchecked/checked, focus-visible, disabled reserved | 20px native indicator; min 44px touch label; 4px rounded focus ring |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
-| Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | Always label status/count; distinguish card quantity from spare quantity |
+| Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | 24px min height, 12px Semibold, 8px inline padding, 4px radius; distinguish card quantity from spare quantity |
+| Count badge | `.count-badge` | Neutral 0 / N | 24px min height/width, 12px Semibold, 6px inline padding, 4px radius; panel and Compare headings |
+| Status dot | `.dot` | Owned, Missing, Spares | 8px circle, paired with text |
+| Progress ring | `.progress-ring` | Empty, partial, complete | 48/40/28px; track only at zero, no glow |
 | Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | 0–999999; 32px buttons desktop, 44px on narrow/coarse pointer |
 | Panels & lists | `.surface-panel`, `.panel-head`, `.compact-row`, `.empty-state` | Wanted, spares, empty, scrollable | Compact list rows align; preserve actionable empty states |
 | Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
@@ -277,6 +280,7 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 
 ## Changelog
 
+- **0.9.0 (development)** — Approved and implemented status/count badges (24px, 12px Semibold, radius 4px), 8px status dots and responsive 48/40/28px completion ring. Actual app verified in 36 partial-collection combinations and 18 maximum-quantity combinations, plus empty Restore. No measured horizontal overflow. Full physical-device/release QA pending.
 - **0.8.0 (development)** — Approved and implemented Tabs, Filter Chips, Checkbox and Quantity Stepper. Tabs/filters 40/44px, native checkbox 20px with 44px touch target and rounded 4px focus ring, stepper 32/44px. Shared selection sizing aliases, pressed/selected-hover treatment, consolidated obsolete component rules; retained colors, type, status semantics and runtime JS. Verified 36 actual-app simulated width/theme/view combinations plus filter, keyboard, checkbox and last-spare behavior. Final physical-device and release QA pending.
 
 - **0.7.0 (development)** — Approved and implemented native field family: Input, Search, Select, Textarea, 32/40/44px single-line sizing, 14px desktop and 16px mobile type, 12px padding, shared hover/focus/disabled/invalid treatment; read-only text remains selectable with distinct surface, textarea minimum 128px. No application validation, filtering, storage or trade logic changes. Initial field QA passed 20 simulated viewport/theme/view combinations plus search, artist filtering, nickname-generated message and invalid Compare behavior. Pending device and final release QA/deployment.
