@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.3.0 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography and spacing scales; narrow-screen layout refinement.
+**Version:** 0.4.0 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography, spacing and corner radius scales; narrow-screen layout refinement.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -165,14 +165,22 @@ These categories are examples, not mandatory semantic roles. Use the existing re
 
 See [the full source spacing audit](spacing-audit.md) for all 27 original positive values, the mapping and affected selectors. The [visual guide](style-guide.html#spacing-title) includes true-size specimens.
 
-### Shape and elevation
+### Border radius
+
+Use only these three corner radius primitives. They are shared by light and dark themes. The numeric names describe the shape and do not limit use to a particular component.
+
+| Token | Value | Component examples |
+| --- | ---: | --- |
+| `--radius-4` | 4px | Status/count badges, quantity stepper buttons |
+| `--radius-6` | 6px | Buttons, inputs, select, navigation tabs, filter chips, stepper, compact rows, trade textarea and match chips, toast |
+| `--radius-8` | 8px | Stat and recipe cards, segmented navigation container, panels, trade workspace, match cards, creator surface/logo and analytics panel |
+
+**Geometric exception:** `--radius-circle: 50%` is for round status dots and the legacy unused monogram. It is not a fourth corner-radius step. The SVG progress ring is already circular by geometry. The app now defines its component radius groups together in the shared CSS to avoid overridden radius declarations. Guide-only components use the same primitives; see [true-size radius specimens](style-guide.html#radius-title) and [Border radius audit](radius-audit.md) for all historical values and selector mappings.
+
+### Layout dimensions and elevation
 
 | Foundation | Existing value / token |
 | --- | --- |
-| Cards, panels | 8px · `--radius-card` |
-| Buttons and input fields | 6px · `--radius-btn` |
-| Segments / chips / stepper | 6px · `--radius-pill` (legacy name; not circular) |
-| Badge, stepper button | 4px · `--radius-badge` (stepper currently fixed CSS) |
 | Workspace max width | 1240px, includes gutters |
 | Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
 | Button / filter control heights | 38px standard button; 40px filter/input; 42px minimum nickname field |
@@ -232,7 +240,7 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 - WCAG AA text contrast (4.5:1 normal text; 3:1 large text); non-text contrast and touch target sizes, including native checkbox, stepper and compact header.
 - Analytics choices remain equally prominent and independent of tracker access.
 
-**Known baseline follow-ups:** the source contains historical overridden rules, name `--radius-pill` no longer describes the shape, some historical overridden component rules remain, and some small action targets require a dedicated accessibility audit. This baseline does not claim WCAG conformance.
+**Known baseline follow-ups:** some historical overridden non-radius component rules remain, and some small action targets require a dedicated accessibility audit. This baseline does not claim WCAG conformance.
 
 ## Change workflow
 
@@ -243,6 +251,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.4.0** — Consolidated 35 component border-radius declarations into four grouped rules using the three shared primitives (4, 6, 8px) and a 50% circle geometry exception. Removed the obsolete radius aliases and overridden 10/12/22px and round stepper rules, added true-size radius specimens and a complete source audit. The 12 before/after browser combinations (320/1280px × dark/light × all three views) found no computed radius differences or horizontal overflow in tested UI. The 390px light Catalogue control also passed. Spacing, typography, colour, control dimensions, elevation and collection logic remain unchanged.
 
 - **0.3.0** — Introduced 12 shared spacing primitives (2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64px), normalized component and guide padding/margin/gap and layout insets, mapped responsive aliases to primitives, added live spacing specimens and the complete spacing audit. Preserved typography, colour, control dimensions, shapes, shadows and collection logic. Verified 48 view/width/theme combinations in Chromium without measured overflow.
 
