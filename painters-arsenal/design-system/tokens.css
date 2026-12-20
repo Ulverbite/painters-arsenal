@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.6.0
+/* Painters Arsenal Design System v0.7.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -115,6 +115,13 @@
   --button-height-sm: 32px;
   --button-height-md: var(--control-height);
   --button-height-lg: 44px;
+
+  /* Field sizing and validation — shared colour roles, no new hues. */
+  --field-height-sm: 32px;
+  --field-height-md: var(--control-height);
+  --field-height-lg: 44px;
+  --field-area-min-height: 128px;
+  --field-error: var(--state-missing);
 
   /* Legacy compatibility — do not use for new components */
   --bg-dark: #1d1d1b;
