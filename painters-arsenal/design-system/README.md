@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.1.0 · **Visual direction:** Wet Palette Studio · **Status:** first baseline, derived from the existing tracker.
+**Version:** 0.1.1 · **Visual direction:** Wet Palette Studio · **Status:** first baseline, derived from the existing tracker.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It describes the existing product, not a redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -51,20 +51,89 @@ Use semantic roles, not raw hex values, in component rules. Only the canonical f
 
 **Status meanings:** Owned = green (quantity ≥ 1); Missing = red/pink (quantity = 0); Spare = amber (quantity ≥ 2, spare quantity = total − 1). A card with spares is still owned. Use text labels and quantities in addition to colour. Active navigation and filters use the action colour; selected filter-dot colour follows the action text, not the underlying status.
 
+### Text colours by theme
+
+Text colours are semantic foreground roles. Use the role appropriate to the content and its surrounding surface, rather than choosing a hue by appearance. Regular text must not use the disabled foreground; status colours are always paired with a label or quantity.
+
+| Foreground role | CSS token | Light theme | Dark theme | Current use |
+| --- | --- | --- | --- | --- |
+| Primary text | `--ink-primary` | `#182431` | `#f1f5f9` | Page titles, card names, primary body text and values |
+| Secondary text | `--ink-secondary` | `#52637a` | `#8b9bb4` | Labels, supporting text, inactive navigation and footer |
+| Muted text | `--ink-muted` | `#52637a` | `#8b9bb4` | Artists, card index and stat denominator |
+| Placeholder | `--ink-placeholder` | `#52637a` | `#8b9bb4` | Empty form fields and unloaded trader name |
+| On action | `--action-ink` | `#ffffff` | `#0e1116` | Primary buttons, active tabs and selected filter chips |
+| Owned / positive | `--state-owned` | `#007a52` | `#00e599` | Owned badge and trade-match labels |
+| Missing | `--state-missing` | `#b91f48` | `#ff5376` | Missing badge and missing count |
+| Spare | `--state-spare` | `#865400` | `#fbbf24` | Spare quantity badge |
+| Brand / link hover | `--brand-mark` | `#007a52` | `#00e599` | Creator links on hover; emblem and theme icon |
+| Toast text | `--toast-ink` | `#ffffff` | `#f1f5f9` | Informational and success toasts |
+| Error toast text | Literal `#fff` | `#ffffff` | `#ffffff` | Explicit white foreground in .toast.error (both modes) |
+| Disabled foreground | `--disabled-ink` | `#9aa8b8` | `#526177` | Disabled stepper icon, not ordinary readable text |
+| Inverse foreground | `--inverse-ink` | `#ffffff` | `#0e1116` | Legacy brand monogram; retained compatibility |
+| Progress text alias | `--progress-text` | `#182431` | `#f1f5f9` | Alias of primary text; completion currently uses --ink-primary |
+| Selected tab badge | `--action-bg` | `#007a52` | `#00e599` | Legacy selected-navigation badge foreground; not present in current nav markup |
+
+The first four roles are intentionally separate even though secondary, muted and placeholder currently resolve to the same value in each theme. This permits future accessibility or hierarchy adjustments without renaming component styles. Error toast foreground is currently a hard-coded white value in `styles.css`, not a new token. The inverse foreground and selected tab badge are compatibility roles; the progress alias resolves to primary text. See the [interactive specimens](style-guide.html#text-colours-title) for both actual theme colours side by side.
+
 ### Typography
 
-| Role | Family | Size / weight | Notes |
-| --- | --- | --- | --- |
-| Display / brand | Space Grotesk | 17px / 700 | 16px at ≤540, 15px at ≤360 |
-| Stat value | Space Grotesk | 28px / 700 | 24px at ≤540; tabular figures |
-| Recipe title | Space Grotesk | 14.5px / 600 | 1.35 line height; wrap long names |
-| Panel heading | Space Grotesk | 16px / 600 | Trade box heading: 17px / 600 |
-| Label & control | Plus Jakarta Sans | 13–13.5px / 500 | Input/select/textarea at 16px on ≤820px or coarse pointer |
-| Artist / supporting | Plus Jakarta Sans | 12–12.5px / 400 | Allow wrap or overflow-wrap for long names |
-| Status badge | Plus Jakarta Sans | 11.5px / 600 | Compact label, not a primary action |
-| Stepper value | Plus Jakarta Sans | 13.5px / 600 | Tabular figures |
+Two self-hosted variable-font families are used in both modes:
 
-Fonts are self-hosted in [fonts](../fonts). Existing system fallback remains supported.
+- **Space Grotesk** (`--font-display`) — display and product headings, statistics and recipe titles; active weights 400, 600, 700.
+- **Plus Jakarta Sans** (`--font-sans`) — interface controls, navigation, supporting text, labels and status badges; active weights 400, 500, 600, 700.
+
+All sizes below are CSS pixels. Weight values are numeric CSS font weights. `normal` means the stylesheet does not prescribe a more specific value; browser/font metrics and inheritance apply. Responsive values document existing overrides rather than a new type scale. Font sizes of native inputs can also be affected by user/browser preferences. Typography is identical in both themes; only semantic text colours change.
+
+Tabular figures are requested on statistics, panel count badges, card indexes and quantity steppers. The display face is inherited by the stat denominator and panel count badge. Actual control and contextual variants reuse the selectors below; this is a source inventory, not additional hard-coded production text styles.
+
+#### Space Grotesk · display
+
+| Role | Selector | Size | Weight | Line height | Letter spacing / case | Text colour |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stat value | `.stat-value` | 28px → 24px at ≤540px | 700 | 1.15 | −0.02em | primary; missing uses missing |
+| Creator / partner heading | `.creator-section h2` | 19px → 17px at ≤540px | 600 | 1.35 | −0.025em | primary |
+| Brand name | `.brand-name` | 17px → 16px at ≤540px → 15px at ≤360px | 700 | 1.1 | −0.03em | primary |
+| Trade box title | `.trade-box-title` | 17px | 600 | normal | −0.015em | primary |
+| Analytics title | `.analytics-panel h2` | 17px | 600 | 1.3 | normal | primary |
+| Panel title | `.panel-title` | 16px | 600 | normal | −0.015em | primary |
+| Stat denominator | `.stat-value .stat-denom` | 16px | 400 | 1.15 inherited | −0.02em inherited | muted |
+| Recipe title | `.recipe-title` | 14.5px | 600 | 1.35 | −0.01em | primary |
+| Panel count badge | `.panel-title .tab-badge` | 11.5px | 600 | normal | −0.015em inherited | secondary |
+
+#### Plus Jakarta Sans · interface
+
+| Role | Selector | Size | Weight | Line height | Letter spacing / case | Text colour |
+| --- | --- | --- | --- | --- | --- | --- |
+| Trader name / empty identity | `.peer-identity span` / `.peer-identity.is-empty span` | 16px | 600 / 400 | 20px | normal | primary / placeholder |
+| Nickname input | `.collector-field input` | 14px → 16px at ≤820px or coarse pointer | 400 | normal | normal | primary / placeholder |
+| List empty state | `.empty-state` / `.match-empty` | 14px | 400 | normal | normal | secondary |
+| Navigation tab | `.nav-tab` | 13.5px → 11.5px at ≤540px → 10.5px at ≤360px | 500 | normal | normal | secondary / primary hover / on action selected |
+| Button | `.btn` / `.header-actions .btn` / `.analytics-actions .btn` | 13.5px; header 12px at ≤540px; analytics 13px | 500 | normal | normal | primary / on action |
+| Search input | `.search-input` | 13.5px → 16px at ≤820px or coarse pointer | 400 (native regular) | normal | normal | primary / placeholder |
+| Filter select | `.filter-select` | 13.5px → 16px at ≤820px or coarse pointer | 500 | normal | normal | primary |
+| Stepper quantity | `.stepper-val` | 13.5px | 600 | normal | normal | primary |
+| Compact row title | `.compact-row-title` | 13.5px | 500 | normal | normal | primary |
+| Trade match label | `.match-label` | 13.5px | 500 | normal | normal | owned |
+| Toast message | `.toast` / `.toast.error` | 13.5px | 500 | normal | normal | toast / white on error |
+| Stat label | `.stat-label` | 13px | 500 | normal | normal | secondary |
+| Filter chip | `.chip` / `.chip.is-active` | 13px | 500 | normal | normal | primary / on action |
+| Form label | `.collector-field label` / `.collector-field-label` | 13px | 500 | normal | normal | primary |
+| Trade textarea | `.trade-textarea` | 13px → 16px at ≤820px or coarse pointer | 400 (native regular) | 1.5 | normal | primary / placeholder |
+| Trade information / match chip | `.trade-info` / `.match-chip` | 13px | 400 | normal | normal | secondary / primary |
+| Creator, partner and analytics body | `.creator-section p:not(.creator-wordmark)` / `.analytics-panel p` | 13px | 400 | 1.6 | normal | secondary |
+| Creator link | `.creator-links a` | 13px | 500 | 1.6 inherited | normal | primary / brand hover |
+| Recipe artist | `.recipe-artist` | 12.5px | 400 | 1.4 | normal | muted |
+| Card index / compact row artist | `.card-index` / `.compact-row-artist` | 12px | 400 | normal | normal | muted |
+| Catalogue result | `.catalogue-result` | 12px | 400 | normal | normal | secondary |
+| Collector help | `.collector-help` | 12px | 400 | 1.45 | normal | secondary |
+| Footer / privacy / recovery copy | `.app-footer` / `.privacy-settings-link` / `.storage-recovery` / `.creator-privacy strong` | 12px | 400 / 600 strong | 1.6 | normal | secondary; primary for strong, recovery and hover |
+| Status badge | `.status-pill` | 11.5px | 600 | normal | normal | owned / missing / spare |
+| Physical card total | `.physical-total` | 11.5px | 400 | normal | normal | secondary |
+| Creator wordmark | `.creator-section .creator-wordmark` | 11px | 700 | 1.6 inherited | 0.095em, uppercase | secondary |
+| Brand subtitle | `.brand-subtitle` | 9px | 700 | 1.05 | 0.08em, uppercase | secondary |
+| Analytics link / status | `.analytics-panel a` / `.analytics-panel .analytics-status` | 13px | 400 | 1.6 inherited from paragraph / explicit on paragraph | normal | primary |
+
+**Compatibility / inherited defaults:** The unused historical `.brand-monogram` style is Plus Jakarta Sans, 11px / 700, −0.02em tracking with `--inverse-ink`; it is not shown in the live header. A `.tab-badge` would inherit Plus Jakarta Sans if nested in a navigation tab; current rendered panel badges inherit Space Grotesk. Unstyled body text inherits the browser base size (normally 16px), regular weight and normal line height from `html`; the tracker does not define a separate body-size token. The self-hosted font definitions and system fallback are in [fonts](../fonts).
 
 ### Shape, space and elevation
 
@@ -145,4 +214,5 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 
 ## Changelog
 
+- **0.1.1** — Expanded theme-specific foreground roles and added a comprehensive CSS-derived typography inventory, with live visual specimens for each role. No runtime styling or token values changed.
 - **0.1.0** — Initial inventory of the existing Wet Palette Studio UI. Consolidated effective tokens into a runtime stylesheet; moved unchanged component rules into a shared stylesheet; added a specimen guide and maintenance checklist.
