@@ -11,6 +11,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
+- [Selection & Collection Controls — proposal](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/ddefcabc834a7130eb189e8765afe51f4009f837/painters-arsenal/design-system/selection-review.html); awaiting approval, no runtime changes.
 - [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/423e0910d1719562ed6bdf0c47dac2f119cce139/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
