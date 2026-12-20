@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Painters Arsenal — Design System v0.3.0</title>
+<title>Painters Arsenal — Design System v0.4.0</title>
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="tokens.css?v=4">
-<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="tokens.css?v=5">
+<link rel="stylesheet" href="../styles.css?v=6">
 <style>
 /* Guide-only layout. Production component styles live in ../styles.css. */
 .guide-top{position:static;height:auto;padding:var(--space-16) 0}
@@ -21,22 +21,22 @@
 .guide-section > h2{font-family:var(--font-display);font-size:var(--type-heading-2-size);font-weight:var(--type-weight-semibold);line-height:1.35;letter-spacing:-.025em;margin-bottom:var(--space-12)}
 .guide-section > p{color:var(--ink-secondary);font-size:var(--type-paragraph-3-size);line-height:1.5;margin-bottom:var(--space-12)}
 .guide-swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--grid-gap)}
-.guide-swatch{min-width:0;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card);padding:var(--space-8);display:grid;gap:var(--space-6);box-shadow:var(--card-shadow)}
-.guide-color{height:50px;border:1px solid var(--ctrl-border);border-radius:var(--radius-btn)}
+.guide-swatch{min-width:0;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8);padding:var(--space-8);display:grid;gap:var(--space-6);box-shadow:var(--card-shadow)}
+.guide-color{height:50px;border:1px solid var(--ctrl-border);border-radius:var(--radius-6)}
 .guide-swatch code,.guide-value{font-size:var(--type-paragraph-5-size);overflow-wrap:anywhere}
 .guide-value{color:var(--ink-secondary)}
 /* Side-by-side foreground samples read their values from both runtime modes. */
 .guide-ink-grid,.guide-type-grid{display:grid;gap:var(--space-8)}
-.guide-ink-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--space-12);align-items:center;padding:var(--space-12);background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card)}
+.guide-ink-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:var(--space-12);align-items:center;padding:var(--space-12);background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8)}
 .guide-ink-label,.guide-type-info{display:grid;gap:var(--space-4);min-width:0}
 .guide-ink-label strong,.guide-type-info strong{font-size:var(--type-paragraph-3-size);font-weight:var(--type-weight-semibold)}
 .guide-ink-label code,.guide-ink-label span,.guide-ink-hex,.guide-type-info code,.guide-type-info span{font-size:var(--type-paragraph-5-size);line-height:1.45;color:var(--ink-secondary);overflow-wrap:anywhere}
 .guide-ink-mode{display:grid;gap:var(--space-4);min-width:0}
 .guide-mode-label{font-size:var(--type-paragraph-5-size);font-weight:var(--type-weight-semibold);color:var(--ink-secondary)}
-.guide-ink-example{border:1px solid var(--line-card);border-radius:var(--radius-btn);padding:var(--space-4);min-width:0}
-.guide-ink-sample{display:block;font:var(--type-weight-medium) var(--type-paragraph-3-size)/1.5 var(--font-sans);padding:var(--space-8) var(--space-8);border-radius:4px;overflow-wrap:anywhere}
+.guide-ink-example{border:1px solid var(--line-card);border-radius:var(--radius-6);padding:var(--space-4);min-width:0}
+.guide-ink-sample{display:block;font:var(--type-weight-medium) var(--type-paragraph-3-size)/1.5 var(--font-sans);padding:var(--space-8) var(--space-8);border-radius:var(--radius-4);overflow-wrap:anywhere}
 .guide-type-heading{font:var(--type-weight-semibold) var(--type-heading-3-size)/1.35 var(--font-display);margin:var(--space-20) 0 var(--space-8)}
-.guide-type-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:var(--space-16);padding:var(--space-12);background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-card)}
+.guide-type-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:var(--space-16);padding:var(--space-12);background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8)}
 .guide-type-specimen{min-width:0;overflow-wrap:anywhere}
 .guide-weights{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-12);row-gap:var(--space-12)}
 .guide-weight{display:flex;flex-direction:column;gap:var(--space-4);min-width:0;overflow-wrap:anywhere}
@@ -51,19 +51,23 @@
 @media(max-width:820px){.guide-control-grid{grid-template-columns:1fr}.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.guide-cards{grid-template-columns:1fr}.guide-section{margin-top:var(--space-24)}.guide-top .app-header-inner{gap:var(--space-12)}}
 .guide-space-grid{display:grid;gap:var(--space-8)}
-.guide-space-row{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:var(--space-12);padding:var(--space-12);border:1px solid var(--line-card);border-radius:var(--radius-card);background:var(--bg-surface)}
+.guide-space-row{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:var(--space-12);padding:var(--space-12);border:1px solid var(--line-card);border-radius:var(--radius-8);background:var(--bg-surface)}
 .guide-space-row code{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary)}
 .guide-space-label{display:flex;flex-direction:column;gap:var(--space-2)}
-.guide-space-bar{display:block;width:var(--specimen-space);height:16px;background:var(--brand-mark);border-radius:var(--radius-badge)}
+.guide-space-bar{display:block;width:var(--specimen-space);height:16px;background:var(--brand-mark);border-radius:var(--radius-4)}
+.guide-radius-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
+.guide-radius-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0;padding:var(--space-12);border:1px solid var(--line-card);border-radius:var(--radius-8);background:var(--bg-surface)}
+.guide-radius-item code{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);overflow-wrap:anywhere}
+.guide-radius-sample{width:64px;max-width:100%;aspect-ratio:1;background:var(--ctrl-bg);border:1px solid var(--brand-mark);border-radius:var(--specimen-radius)}
 </style>
 </head>
 <body>
 <header class="app-header guide-top"><div class="app-header-inner">
   <div class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Design system</span></div>
-  <div class="guide-links"><a href="../index.html">Open tracker</a><a href="#spacing-title">Spacing</a><a href="#components">Components</a><button type="button" class="btn btn-outline" id="theme" aria-pressed="true">Dark theme</button></div>
+  <div class="guide-links"><a href="../index.html">Open tracker</a><a href="#spacing-title">Spacing</a><a href="#radius-title">Radius</a><a href="#components">Components</a><button type="button" class="btn btn-outline" id="theme" aria-pressed="true">Dark theme</button></div>
 </div></header>
 <main class="app-main">
-  <div class="guide-version">VERSION 0.3.0</div>
+  <div class="guide-version">VERSION 0.4.0</div>
   <h1 class="guide-title type-heading-1">Wet Palette Studio</h1>
   <p class="guide-intro">The tracker’s shared design tokens and component specimens. Switch themes to inspect the same production styles. All quantities and names below are examples; this guide does not read or modify your collection.</p>
   <section class="guide-section" aria-labelledby="color-title"><h2 id="color-title">Colour tokens</h2><p>Semantic colours for surfaces, text, controls, actions and collection states.</p><div class="guide-swatch-grid"><div class="guide-swatch"><div class="guide-color" style="background:var(--bg-page)"></div><code>--bg-page</code><span class="guide-value" data-token="--bg-page"></span></div>
@@ -177,6 +181,9 @@
 <div class="guide-space-row"><div class="guide-space-label"><strong data-token="--space-40"></strong><code>--space-40</code></div><span class="guide-space-bar" style="--specimen-space:var(--space-40)" aria-hidden="true"></span></div>
 <div class="guide-space-row"><div class="guide-space-label"><strong data-token="--space-48"></strong><code>--space-48</code></div><span class="guide-space-bar" style="--specimen-space:var(--space-48)" aria-hidden="true"></span></div>
 <div class="guide-space-row"><div class="guide-space-label"><strong data-token="--space-64"></strong><code>--space-64</code></div><span class="guide-space-bar" style="--specimen-space:var(--space-64)" aria-hidden="true"></span></div></div></section>
+  <section class="guide-section" aria-labelledby="radius-title"><h2 id="radius-title">Border radius</h2><p>Three shared corner radii, identical in both themes. Circular status indicators are a geometric exception, not an additional corner size.</p><div class="guide-radius-grid"><div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-4)" aria-hidden="true"></span><strong data-token="--radius-4"></strong><code>--radius-4</code><span class="guide-caption">Badges &amp; stepper buttons</span></div>
+<div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-6)" aria-hidden="true"></span><strong data-token="--radius-6"></strong><code>--radius-6</code><span class="guide-caption">Controls &amp; compact rows</span></div>
+<div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-8)" aria-hidden="true"></span><strong data-token="--radius-8"></strong><code>--radius-8</code><span class="guide-caption">Cards &amp; panels</span></div></div></section>
   <section class="guide-section" aria-labelledby="controls-title"><h2 id="controls-title">Controls & navigation</h2>
   <div class="guide-control-grid">
   <div class="surface-panel"><div class="guide-controls" aria-label="Example buttons"><button class="btn btn-dark" type="button" data-feedback="Primary action specimen">Primary action</button><button class="btn btn-outline" type="button" data-feedback="Secondary action specimen">Secondary action</button><button class="btn btn-outline" type="button" data-feedback="Error feedback specimen" data-error>Show error</button></div><p class="guide-caption">Hover, press, or tab through the controls to inspect interactive states.</p></div>
@@ -202,7 +209,7 @@
     <section class="trade-box"><h3 class="trade-box-title">Compare with another collector</h3><div class="collector-field"><span class="collector-field-label">Trader nickname</span><div class="peer-identity is-empty"><span>No trader loaded</span></div><p class="collector-help">Import a list to identify the trader.</p></div><textarea class="trade-textarea" aria-label="Example imported trade message" placeholder="Paste trade message..."></textarea><div class="trade-actions"><button class="btn btn-dark" type="button" data-feedback="Compare specimen">Compare</button><button class="btn btn-dark-subtle" type="button" data-feedback="Import specimen">Import trade JSON</button></div></section>
     <div class="match-grid"><section class="match-card"><h3 class="match-label">They have, I need <span>0</span></h3><p class="match-empty">No matching cards yet.</p></section><section class="match-card"><h3 class="match-label">I have, they need <span>1</span></h3><div class="match-list"><span class="match-chip">Emerald Fabric · 2 available</span></div></section></div>
   </div></section>
-  <footer class="guide-footer">Painters Arsenal Design System · v0.3.0 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
+  <footer class="guide-footer">Painters Arsenal Design System · v0.4.0 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
 </main>
 <div class="toast" id="guide-toast" role="status" hidden></div>
 <script>
