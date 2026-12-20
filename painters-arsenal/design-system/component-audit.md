@@ -1,6 +1,6 @@
 # Component & interaction-state audit — Painters Arsenal
 
-**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button and Link changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
+**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select and Textarea changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
 
 Sources: [application markup and render functions](../index.html), [shared CSS](../styles.css), [tokens](tokens.css), [analytics UI controller](../analytics.js), [existing style guide](style-guide.html), [Privacy notice](../privacy.html). Production tracker baseline: merge commit `1417ab3f46f8d51488feab2aed789a840ce4a958`. [Interactive component audit](component-audit.html) uses the same CSS and tokens with isolated, illustrative data; it does not read or write collection storage or send analytics.
 
@@ -29,7 +29,7 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Form and filtering controls (8)
 
-**Next-phase proposal:** [Input, Select & Textarea](form-spec.md) · [visual review](form-review.html). B1–B4 remain unchanged in the actual app pending approval.
+**Approved and implemented on the development branch:** [Input, Select & Textarea](form-spec.md) · [visual review](form-review.html). The source inventory records the original baseline for comparison.
 
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
