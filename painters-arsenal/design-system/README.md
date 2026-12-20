@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.6.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system.
+**Version:** 0.7.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -10,7 +10,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Component & interaction-state audit](component-audit.md) — proposed detailed inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
-- [Input, Select & Textarea — component proposal](form-spec.md) — proposed shared field size, variants, typography and state contract; [interactive before/after review](form-review.html). Not yet implemented.
+- [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
 - [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/cc623c13c3d3cb21324d600017dff9fd063ad92b/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
@@ -102,7 +102,7 @@ The type system uses two variable font families, with **four heading styles** an
 | Style | CSS utility | Size | Default weight | Line height | Example uses |
 | --- | --- | ---: | ---: | --- | --- |
 | Paragraph 1 | `.type-paragraph-1` | 16px | 400 | 1.5 | Trader identity (400/600); responsive form controls |
-| Paragraph 2 | `.type-paragraph-2` | 14px | 400 | 1.5 | Empty states, nickname input |
+| Paragraph 2 | `.type-paragraph-2` | 14px | 400 | 1.5 | Empty states, desktop field values |
 | Paragraph 3 | `.type-paragraph-3` | 13px | 400 | 1.5 | Body, trade text, standard buttons, navigation, filters, labels, quantity and row titles (400/500/600) |
 | Paragraph 4 | `.type-paragraph-4` | 12px | 400 | 1.5 | Artist details, results, index, helper and footer text; mobile header button (500) |
 | Paragraph 5 | `.type-paragraph-5` | 11px | 400 | 1.5 | Status/count badges (600), physical total, compact tabs (500), creator wordmark (700) |
@@ -128,7 +128,7 @@ Use the general styles for new content. Existing components retain their establi
 - Heading 1: 28px. The existing statistic value alone uses a 24px responsive exception at ≤540px; the generic Heading 1 utility stays 28px.
 - Heading 2: 18px. Creator, partner, trade and analytics titles share this size.
 - Existing brand name: Heading 2 / Bold (18px) → Heading 3 (16px) at ≤540px → Heading 4 (14px) at ≤360px. The subtitle is Paragraph 6 / Bold (10px) with uppercase and 0.08em tracking.
-- Search, select, nickname and textarea controls: retain a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom.
+- Search, select, nickname and textarea controls: 14px Regular on desktop and a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom. Single-line fields use 44px on mobile/coarse pointers.
 - Compact navigation: Paragraph 3 / Medium (13px) → Paragraph 5 / Medium (11px) at ≤540px (also at ≤360px).
 - Header actions: Paragraph 3 / Medium (13px) → Paragraph 4 / Medium (12px) at ≤540px.
 - Status badges use Paragraph 5 / Semibold (11px); panel count badges inherit Space Grotesk (same 11px size). Statistics, count badges, card indexes and steppers retain tabular figures.
@@ -205,7 +205,7 @@ See [Shadow & elevation audit](shadow-audit.md) for the previous six effects, ap
 | --- | --- |
 | Workspace max width | 1240px, includes gutters |
 | Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
-| Button / filter control heights | 32 / 40 / 44px button size scale (40px default); 40px filter/input; 42px minimum nickname field |
+| Button / filter control heights | 32 / 40 / 44px button size scale (40px default); 32 / 40 / 44px field size scale (40px default, 44px mobile/coarse-pointer); textarea ≥128px; nickname 44px |
 
 Do not treat every historical fixed CSS value as a reusable design token. Standardise new values where appropriate, and document exceptions rather than silently changing existing screens.
 
@@ -237,12 +237,13 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Button | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-icon`, `.btn-sm`, `.btn-md`, `.btn-lg` | Primary, secondary, icon; default, hover, pressed, focus-visible, disabled | 32/40/44px; Medium default; see [button spec](button-spec.md) |
 | Links & text action | `.link-inline`, `.link-external`, `.text-button` | Inline and external anchor; inline text button | Shared hover foreground and focus ring; native semantics |
 | Statistics | `.stat-card`, `.stat-value`, `.progress-ring` | Collected, missing, spares, completion | Summary values update from live collection, no fixed catalogue size |
-| Filters | `.search-input`, `.filter-select`, `.chip` | Empty/filled, default/active, hover, focus | Search titles/artists; choose set; all/owned/missing/spares |
+| Fields | `.field`, `.field-sm`, `.field-md`, `.field-lg`, `.field-area`, `.field-wrap` | Empty, filled, default, hover, focus, focus-visible, read-only, disabled, invalid | Native Search, Select, Text Input and Textarea; [field spec](form-spec.md) |
+| Filters | `.chip` | Default/selected, hover, focus-visible | All/Owned/Missing/Spares |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
 | Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | Always label status/count; distinguish card quantity from spare quantity |
 | Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | Never below zero; 28px buttons, 34px at ≤540px |
 | Panels & lists | `.surface-panel`, `.panel-head`, `.compact-row`, `.empty-state` | Wanted, spares, empty, scrollable | Compact list rows align; preserve actionable empty states |
-| Trade desk | `.trade-box`, `.trade-textarea`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
+| Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
 | Feedback | `.toast`, `.toast.error`, `.storage-recovery` | Success/info, error, recovery | Clear, actionable feedback without using colour alone |
 | Footer & privacy | `.creator-section`, `.redgrass-section`, `.analytics-panel` | Attribution, analytics allow/decline, settings | Keep independent-product disclosure and equal consent choices |
 
@@ -272,6 +273,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.7.0 (development)** — Approved and implemented native field family: Input, Search, Select, Textarea, 32/40/44px single-line sizing, 14px desktop and 16px mobile type, 12px padding, shared hover/focus/disabled/invalid treatment; read-only text remains selectable with distinct surface, textarea minimum 128px. No application validation, filtering, storage or trade logic changes. Pending final component QA/deployment.
 
 - **0.6.0 (development)** — Approved and implemented action components: two button variants, square icon button, 32/40/44px size scale with 12/12/16px horizontal padding, native disabled treatment, shared link and text-button roles. Standard height changes 38→40px; compact header and consent exceptions retained. No collection or storage logic changes. Initial action component QA passed 24 tested width/theme/view combinations; final full-device QA and deployment pending.
 
