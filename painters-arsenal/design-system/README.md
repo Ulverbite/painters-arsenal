@@ -9,6 +9,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Visual style guide](style-guide.html) — theme-switchable examples using the same CSS as the application. Open via a local web server (not GitHub's file viewer).
 - [Component & interaction-state audit](component-audit.md) — proposed detailed inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
+- [Buttons, Icon Buttons & Links — component proposal](button-spec.md) — proposed 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
