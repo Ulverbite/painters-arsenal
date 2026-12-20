@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.4.0 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography, spacing and corner radius scales; narrow-screen layout refinement.
+**Version:** 0.5.0 · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -10,6 +10,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
+- [Foundation QA v0.5.0](foundation-qa.md) — final foundation review, scope and results; [interactive app snapshot](https://htmlpreview.github.io/?https://github.com/Ulverbite/painters-arsenal/blob/238b1db47118e9ab7f8eb095b8cfcb132c4105bc/painters-arsenal/visual-qa.html) and [self-contained visual guide](https://htmlpreview.github.io/?https://github.com/Ulverbite/painters-arsenal/blob/0d0733dd50ad620ece9f4cbf4a6a03eaf8504eeb/painters-arsenal/style-guide-qa.html). These QA snapshots are separate from production.
 
 The tracker defaults to dark and remembers the user's choice. Light and dark are equivalent first-class themes. Avoid introducing a third palette or one-off hard-coded colours. The legacy `--bg-dark*`, `--ink-on-dark*` and `--line-dark` variables are retained for CSS compatibility; prefer surface and ink roles for new work.
 
@@ -177,19 +178,29 @@ Use only these three corner radius primitives. They are shared by light and dark
 
 **Geometric exception:** `--radius-circle: 50%` is for round status dots and the legacy unused monogram. It is not a fourth corner-radius step. The SVG progress ring is already circular by geometry. The app now defines its component radius groups together in the shared CSS to avoid overridden radius declarations. Guide-only components use the same primitives; see [true-size radius specimens](style-guide.html#radius-title) and [Border radius audit](radius-audit.md) for all historical values and selector mappings.
 
-### Layout dimensions and elevation
+### Elevation and shadows
+
+The approved system uses two external elevation levels and one inset treatment. The geometry is identical across themes; the colour and opacity respond to the background.
+
+| Token | Geometry | Light | Dark | Use |
+| --- | --- | --- | --- | --- |
+| `--shadow-surface` | `0 2px 8px` | `rgba(24,36,49,.05)` | `rgba(0,0,0,.28)` | All cards, panels and creator surfaces |
+| `--shadow-overlay` | `0 8px 24px` | `rgba(24,36,49,.18)` | `rgba(0,0,0,.44)` | Toast and optional analytics panel; future floating surfaces when appropriate |
+| `--shadow-inset` | `inset 0 1px 2px` | `rgba(24,36,49,.04)` | `rgba(0,0,0,.45)` | Input controls and textarea |
+
+- Owned / spare cards retain their green `--owned-border`, checkmark and readable state labels; regular and owned cards use the same surface shadow, including hover.
+- Active navigation retains the action background, text and focus-visible outline. It has **no shadow**. A selection state is not an elevation level.
+- Use only these three shadow tokens for new shadow treatments. No coloured glows; `none` is the absence of a shadow, not another scale step.
+
+See [Shadow & elevation audit](shadow-audit.md) for the previous six effects, approved changes and comparison; the [visual guide](style-guide.html#shadow-title) includes live examples.
+
+### Layout dimensions
 
 | Foundation | Existing value / token |
 | --- | --- |
 | Workspace max width | 1240px, includes gutters |
 | Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
 | Button / filter control heights | 38px standard button; 40px filter/input; 42px minimum nickname field |
-| Card shadow | `--card-shadow` |
-| Owned card border and shadow | `--owned-border`, `--owned-shadow` |
-| Active navigation shadow | `--active-shadow` |
-| Inset form shadow | `--input-shadow` |
-
-**Pending design decision:** see [Shadow & elevation audit](shadow-audit.md) for all six current effects in both themes and the proposed three-token system. The proposal is preview-only; the current runtime tokens and visual appearance remain unchanged.
 
 Do not treat every historical fixed CSS value as a reusable design token. Standardise new values where appropriate, and document exceptions rather than silently changing existing screens.
 
@@ -253,6 +264,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.5.0** — Approved the three-shadow system (`--shadow-surface`, `--shadow-overlay`, `--shadow-inset`) in both themes. Removed coloured glows while retaining state borders/labels; consolidated nine old runtime declarations into three groups; added live shadow specimens and completed foundation visual QA across 48 simulated width/theme/view combinations plus populated trade results. Preserved typography, colour tokens, spacing, radii, control dimensions and collection logic.
 
 - **0.4.0** — Consolidated 35 component border-radius declarations into four grouped rules using the three shared primitives (4, 6, 8px) and a 50% circle geometry exception. Removed the obsolete radius aliases and overridden 10/12/22px and round stepper rules, added true-size radius specimens and a complete source audit. The 12 before/after browser combinations (320/1280px × dark/light × all three views) found no computed radius differences or horizontal overflow in tested UI. The 390px light Catalogue control also passed. Spacing, typography, colour, control dimensions, elevation and collection logic remain unchanged.
 
