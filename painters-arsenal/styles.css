@@ -1195,3 +1195,23 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
 .type-weight-bold { font-weight: var(--type-weight-bold); }
 
 /* Heading levels are visual styles, not instructions to change HTML heading order. */
+
+/* Narrow phones: reflow the existing controls instead of shrinking type. */
+@media(max-width:350px){
+  .app-header-inner{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .brand-pill{min-height:32px}
+  .header-actions{justify-content:stretch;gap:6px}
+  .header-actions .btn:not(.theme-toggle){flex:1 1 0;min-width:0}
+  .header-actions .btn:not(.theme-toggle) .icon{display:block}
+  .nav-tab{flex:1 1 auto;min-width:0;min-height:34px;height:auto;padding:4px;white-space:normal;text-align:center;line-height:1.2}
+  .stat-card--completion{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px 4px;align-items:center}
+  .stat-card--completion .stat-meta{display:contents}
+  .stat-card--completion .stat-label{grid-column:1/-1;grid-row:1}
+  .stat-card--completion .stat-value{grid-column:1;grid-row:2}
+  .stat-card--completion .progress-ring-wrap{grid-column:2;grid-row:2}
+  .stat-card--completion .progress-ring-wrap,.stat-card--completion .progress-ring{width:28px;height:28px}
+  .stat-card--completion .physical-total{grid-column:1/-1;grid-row:3;overflow-wrap:anywhere}
+  .toolbar-left{grid-template-columns:minmax(0,1fr);gap:8px}
+  .filter-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filter-chips .chip{min-width:0}
+}
