@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Painters Arsenal — Design System v0.4.0</title>
+<title>Painters Arsenal — Design System v0.5.0</title>
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="tokens.css?v=5">
-<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="tokens.css?v=6">
+<link rel="stylesheet" href="../styles.css?v=7">
 <style>
 /* Guide-only layout. Production component styles live in ../styles.css. */
 .guide-top{position:static;height:auto;padding:var(--space-16) 0}
@@ -21,7 +21,7 @@
 .guide-section > h2{font-family:var(--font-display);font-size:var(--type-heading-2-size);font-weight:var(--type-weight-semibold);line-height:1.35;letter-spacing:-.025em;margin-bottom:var(--space-12)}
 .guide-section > p{color:var(--ink-secondary);font-size:var(--type-paragraph-3-size);line-height:1.5;margin-bottom:var(--space-12)}
 .guide-swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--grid-gap)}
-.guide-swatch{min-width:0;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8);padding:var(--space-8);display:grid;gap:var(--space-6);box-shadow:var(--card-shadow)}
+.guide-swatch{min-width:0;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8);padding:var(--space-8);display:grid;gap:var(--space-6);box-shadow:var(--shadow-surface)}
 .guide-color{height:50px;border:1px solid var(--ctrl-border);border-radius:var(--radius-6)}
 .guide-swatch code,.guide-value{font-size:var(--type-paragraph-5-size);overflow-wrap:anywhere}
 .guide-value{color:var(--ink-secondary)}
@@ -59,15 +59,21 @@
 .guide-radius-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0;padding:var(--space-12);border:1px solid var(--line-card);border-radius:var(--radius-8);background:var(--bg-surface)}
 .guide-radius-item code{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);overflow-wrap:anywhere}
 .guide-radius-sample{width:64px;max-width:100%;aspect-ratio:1;background:var(--ctrl-bg);border:1px solid var(--brand-mark);border-radius:var(--specimen-radius)}
+.guide-shadow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.guide-shadow-item{min-width:0;display:grid;gap:var(--space-8);align-content:start;padding:var(--space-20);border:1px solid var(--line-card);border-radius:var(--radius-8);background:var(--bg-page)}
+.guide-shadow-sample{min-height:64px;display:grid;place-items:center;padding:var(--space-12);border:1px solid var(--line-card);border-radius:var(--radius-8);background:var(--bg-surface);box-shadow:var(--specimen-shadow)}
+.guide-shadow-sample.is-inset{background:var(--input-bg);border-radius:var(--radius-6);min-height:42px}
+.guide-shadow-item code,.guide-shadow-item [data-token]{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);overflow-wrap:anywhere}
+@media(max-width:540px){.guide-shadow-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="app-header guide-top"><div class="app-header-inner">
   <div class="brand-text"><span class="brand-name">Painters Arsenal</span><span class="brand-subtitle">Design system</span></div>
-  <div class="guide-links"><a href="../index.html">Open tracker</a><a href="#spacing-title">Spacing</a><a href="#radius-title">Radius</a><a href="#components">Components</a><button type="button" class="btn btn-outline" id="theme" aria-pressed="true">Dark theme</button></div>
+  <div class="guide-links"><a href="../index.html">Open tracker</a><a href="#spacing-title">Spacing</a><a href="#radius-title">Radius</a><a href="#shadow-title">Shadows</a><a href="#components">Components</a><button type="button" class="btn btn-outline" id="theme" aria-pressed="true">Dark theme</button></div>
 </div></header>
 <main class="app-main">
-  <div class="guide-version">VERSION 0.4.0</div>
+  <div class="guide-version">VERSION 0.5.0</div>
   <h1 class="guide-title type-heading-1">Wet Palette Studio</h1>
   <p class="guide-intro">The tracker’s shared design tokens and component specimens. Switch themes to inspect the same production styles. All quantities and names below are examples; this guide does not read or modify your collection.</p>
   <section class="guide-section" aria-labelledby="color-title"><h2 id="color-title">Colour tokens</h2><p>Semantic colours for surfaces, text, controls, actions and collection states.</p><div class="guide-swatch-grid"><div class="guide-swatch"><div class="guide-color" style="background:var(--bg-page)"></div><code>--bg-page</code><span class="guide-value" data-token="--bg-page"></span></div>
@@ -184,6 +190,9 @@
   <section class="guide-section" aria-labelledby="radius-title"><h2 id="radius-title">Border radius</h2><p>Three shared corner radii, identical in both themes. Circular status indicators are a geometric exception, not an additional corner size.</p><div class="guide-radius-grid"><div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-4)" aria-hidden="true"></span><strong data-token="--radius-4"></strong><code>--radius-4</code><span class="guide-caption">Badges &amp; stepper buttons</span></div>
 <div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-6)" aria-hidden="true"></span><strong data-token="--radius-6"></strong><code>--radius-6</code><span class="guide-caption">Controls &amp; compact rows</span></div>
 <div class="guide-radius-item"><span class="guide-radius-sample" style="--specimen-radius:var(--radius-8)" aria-hidden="true"></span><strong data-token="--radius-8"></strong><code>--radius-8</code><span class="guide-caption">Cards &amp; panels</span></div></div></section>
+  <section class="guide-section" aria-labelledby="shadow-title"><h2 id="shadow-title">Elevation &amp; shadows</h2><p>Two external elevation levels and one inset treatment. Switch themes to see actual CSS values. An owned card or selected navigation tab is a state, not a separate elevation level.</p><div class="guide-shadow-grid"><div class="guide-shadow-item"><div class="guide-shadow-sample" style="--specimen-shadow:var(--shadow-surface)">Surface</div><strong>Cards and panels</strong><code>--shadow-surface</code><span data-token="--shadow-surface"></span></div>
+<div class="guide-shadow-item"><div class="guide-shadow-sample" style="--specimen-shadow:var(--shadow-overlay)">Overlay</div><strong>Toast and floating panel</strong><code>--shadow-overlay</code><span data-token="--shadow-overlay"></span></div>
+<div class="guide-shadow-item"><div class="guide-shadow-sample is-inset" style="--specimen-shadow:var(--shadow-inset)">Inset</div><strong>Text inputs and selects</strong><code>--shadow-inset</code><span data-token="--shadow-inset"></span></div></div></section>
   <section class="guide-section" aria-labelledby="controls-title"><h2 id="controls-title">Controls & navigation</h2>
   <div class="guide-control-grid">
   <div class="surface-panel"><div class="guide-controls" aria-label="Example buttons"><button class="btn btn-dark" type="button" data-feedback="Primary action specimen">Primary action</button><button class="btn btn-outline" type="button" data-feedback="Secondary action specimen">Secondary action</button><button class="btn btn-outline" type="button" data-feedback="Error feedback specimen" data-error>Show error</button></div><p class="guide-caption">Hover, press, or tab through the controls to inspect interactive states.</p></div>
@@ -209,7 +218,7 @@
     <section class="trade-box"><h3 class="trade-box-title">Compare with another collector</h3><div class="collector-field"><span class="collector-field-label">Trader nickname</span><div class="peer-identity is-empty"><span>No trader loaded</span></div><p class="collector-help">Import a list to identify the trader.</p></div><textarea class="trade-textarea" aria-label="Example imported trade message" placeholder="Paste trade message..."></textarea><div class="trade-actions"><button class="btn btn-dark" type="button" data-feedback="Compare specimen">Compare</button><button class="btn btn-dark-subtle" type="button" data-feedback="Import specimen">Import trade JSON</button></div></section>
     <div class="match-grid"><section class="match-card"><h3 class="match-label">They have, I need <span>0</span></h3><p class="match-empty">No matching cards yet.</p></section><section class="match-card"><h3 class="match-label">I have, they need <span>1</span></h3><div class="match-list"><span class="match-chip">Emerald Fabric · 2 available</span></div></section></div>
   </div></section>
-  <footer class="guide-footer">Painters Arsenal Design System · v0.4.0 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
+  <footer class="guide-footer">Painters Arsenal Design System · v0.5.0 · Ulverbite Miniatures. Documentation: design-system/README.md.</footer>
 </main>
 <div class="toast" id="guide-toast" role="status" hidden></div>
 <script>
