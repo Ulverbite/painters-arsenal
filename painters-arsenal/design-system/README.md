@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.2.2 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography scale and narrow-screen layout refinement.
+**Version:** 0.3.0 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography and spacing scales; narrow-screen layout refinement.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -142,7 +142,30 @@ Use the general styles for new content. Existing components retain their establi
 
 The v0.2.1 adjustment additionally consolidates former 19px and 17px headings into 18px and the 15px compact brand into 14px. The 24px mobile-statistic exception is retained. Existing component-specific line heights and tracking are retained. The generic utilities introduce default line heights and tracking for **new** uses; existing component metrics are not silently replaced.
 
-### Shape, space and elevation
+### Spacing
+
+Use the shared numeric spacing primitives for padding, margins, gaps and layout insets. Both themes use the same scale. The standard rhythm is 4px; 2px and 6px are compact exceptions.
+
+| Token | Value | Typical application |
+| --- | ---: | --- |
+| `--space-2` | 2px | Compact micro gaps; stepper inset |
+| `--space-4` | 4px | Label-to-value spacing, compact segments |
+| `--space-6` | 6px | Compact icon/text gaps and control spacing |
+| `--space-8` | 8px | Inline groups, compact controls |
+| `--space-12` | 12px | Mobile gutters, grid gaps and control padding |
+| `--space-16` | 16px | Card/panel padding and standard grid rhythm |
+| `--space-20` | 20px | Desktop card padding, panel spacing |
+| `--space-24` | 24px | Section spacing and intermediate gutters |
+| `--space-32` | 32px | Desktop workspace gutter and large spacing |
+| `--space-40` | 40px | Larger mobile page bottom padding |
+| `--space-48` | 48px | Page bottom padding and footer separation |
+| `--space-64` | 64px | Desktop page bottom padding |
+
+These categories are examples, not mandatory semantic roles. Use the existing responsive aliases `--workspace-gutter`, `--grid-gap`, `--card-padding`, `--section-gap` and `--control-padding` when layout should respond to viewport width. They resolve to the primitives; prefer an alias over a fixed step when the purpose matches. Use literal zero and auto where appropriate. Input icon allowances may combine primitives using `calc()`; the `-1px` screen-reader-only margin is not visual spacing. Do not change control heights, icon sizes, outlines or type metrics merely to fit the spacing scale.
+
+See [the full source spacing audit](spacing-audit.md) for all 27 original positive values, the mapping and affected selectors. The [visual guide](style-guide.html#spacing-title) includes true-size specimens.
+
+### Shape and elevation
 
 | Foundation | Existing value / token |
 | --- | --- |
@@ -151,7 +174,7 @@ The v0.2.1 adjustment additionally consolidates former 19px and 17px headings in
 | Segments / chips / stepper | 6px · `--radius-pill` (legacy name; not circular) |
 | Badge, stepper button | 4px · `--radius-badge` (stepper currently fixed CSS) |
 | Workspace max width | 1240px, includes gutters |
-| Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see responsive table |
+| Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
 | Button / filter control heights | 38px standard button; 40px filter/input; 42px minimum nickname field |
 | Card shadow | `--card-shadow` |
 | Owned card border and shadow | `--owned-border`, `--owned-shadow` |
@@ -165,12 +188,12 @@ Do not treat every historical fixed CSS value as a reusable design token. Standa
 | Viewport width | Overview columns | Catalogue columns | Gutter | Grid gap | Card padding | Section gap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | >1100px | 4 | 4 | 32px | 16px | 20px | 24px |
-| 821–1100px | 2 | 2 | 24px | 16px | 18px | 24px |
+| 821–1100px | 2 | 2 | 24px | 16px | 16px | 24px |
 | 541–820px | 2 | 2 | 20px | 12px | 16px | 20px |
 | 361–540px | 2 | 1 | 12px | 12px | 16px | 20px |
 | ≤360px | 2 | 1 | 12px | 12px | 12px | 20px |
 
-Overview, catalogue and toolbar share the workspace grid. At ≤1100px the search and set selector remain paired above filter chips. At ≤820px the header places navigation on a new row and split/match panels stack. At ≤540px the catalogue becomes a single column; the two-column overview remains. Additional compact header adjustments occur at 420px, 360px and 350px. At ≤350px the brand takes its own row, Backup/Restore and theme controls occupy a separate row, navigation distributes and wraps labels if necessary, Completion uses a three-row internal grid with a 28px progress ring, the search and artist controls stack at full width and status filters form a balanced 2×2 grid. All font sizes, weights, colours, card/grid tokens and wider layouts remain unchanged. Allow additional vertical space rather than shrinking text. Avoid horizontal overflow at long text and narrow screens.
+Overview, catalogue and toolbar share the workspace grid. At ≤1100px the search and set selector remain paired above filter chips. At ≤820px the header places navigation on a new row and split/match panels stack. At ≤540px the catalogue becomes a single column; the two-column overview remains. Additional compact header adjustments occur at 420px, 360px and 350px. At ≤350px the brand takes its own row, Backup/Restore and theme controls occupy a separate row, navigation distributes and wraps labels if necessary, Completion uses a three-row internal grid with a 28px progress ring, the search and artist controls stack at full width and status filters form a balanced 2×2 grid. The v0.3.0 spacing normalization retains this arrangement, with no change to font sizes, weights, colours or control dimensions. Allow additional vertical space rather than shrinking text. Avoid horizontal overflow at long text and narrow screens.
 
 ### Icons and motion
 
@@ -209,7 +232,7 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 - WCAG AA text contrast (4.5:1 normal text; 3:1 large text); non-text contrast and touch target sizes, including native checkbox, stepper and compact header.
 - Analytics choices remain equally prominent and independent of tracker access.
 
-**Known baseline follow-ups:** the source contains historical overridden rules, name `--radius-pill` no longer describes the shape, component-specific spacing remains fixed, and some small action targets require a dedicated accessibility audit. This baseline does not claim WCAG conformance.
+**Known baseline follow-ups:** the source contains historical overridden rules, name `--radius-pill` no longer describes the shape, some historical overridden component rules remain, and some small action targets require a dedicated accessibility audit. This baseline does not claim WCAG conformance.
 
 ## Change workflow
 
@@ -220,6 +243,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.3.0** — Introduced 12 shared spacing primitives (2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64px), normalized component and guide padding/margin/gap and layout insets, mapped responsive aliases to primitives, added live spacing specimens and the complete spacing audit. Preserved typography, colour, control dimensions, shapes, shadows and collection logic. Verified 48 view/width/theme combinations in Chromium without measured overflow.
 
 - **0.2.2** — Reflowed the header, completion statistic and catalogue filters at ≤350px without changing typography tokens or themes. Browser QA with embedded fonts: all three views at 320px in dark and light had no measured horizontal overflow in the tested UI; Catalogue at 360, 390 and 1280px in light also checked. This is simulated Chromium viewport testing, not physical-device certification.
 
