@@ -189,6 +189,8 @@ Use only these three corner radius primitives. They are shared by light and dark
 | Active navigation shadow | `--active-shadow` |
 | Inset form shadow | `--input-shadow` |
 
+**Pending design decision:** see [Shadow & elevation audit](shadow-audit.md) for all six current effects in both themes and the proposed three-token system. The proposal is preview-only; the current runtime tokens and visual appearance remain unchanged.
+
 Do not treat every historical fixed CSS value as a reusable design token. Standardise new values where appropriate, and document exceptions rather than silently changing existing screens.
 
 ### Responsive layout
