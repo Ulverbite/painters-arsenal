@@ -2,7 +2,7 @@
 
 **Status:** review proposal; no production implementation. **Baseline:** v0.5.0 plus nickname hotfix. **Scope:** component audit A3–A5. The size scale 32 / 40 / 44px reflects the requested direction; the remaining styling and migration choices are proposed for visual review.
 
-[Interactive review](button-review.html) · [Pinned browser preview](https://raw.githack.com/Ulverbite/painters-arsenal/33d14b6d7de86d03bc6af0f3155d8e2808bbfd6d/painters-arsenal/design-system/button-review.html) · [Component audit](component-audit.md)
+[Interactive review](button-review.html) · [Pinned browser preview](https://raw.githack.com/Ulverbite/painters-arsenal/c15736eb885f314b8f841d8207e413cca2f47f37/painters-arsenal/design-system/button-review.html) · [Component audit](component-audit.md)
 
 ## 1. Existing implementation
 
@@ -23,11 +23,11 @@ Retain the base button and consolidate variants into **Primary** and **Secondary
 
 | Size | Minimum height | Horizontal padding | Text | Icon-only footprint | Use |
 | --- | ---: | ---: | --- | --- | --- |
-| Small (S) | 32px | 8px | 13px / 500 | 32 x 32px | Future dense UI; no existing action assigned |
+| Small (S) | 32px | 12px | 13px / 500 | 32 x 32px | Future dense UI; no existing action assigned |
 | Medium (M) | 40px | 12px | 13px / 500 | 40 x 40px | Default; align with existing filter/input and Add height |
 | Large (L) | 44px | 16px | 13px / 500 | 44 x 44px | Touch-oriented actions or roomier layout; existing consent choices retain equal emphasis and 44px minimum |
 
-All sizes retain Plus Jakarta Sans, 6px radius, 16px functional icons (1.5px stroke, plus/minus 2px), 6px leading icon gap, no elevation. Icon-only controls have zero horizontal padding and an accessible name; the theme toggle remains aria-pressed rather than acquiring a primary fill. Keep the 12px compact header text only where the already-approved responsive exception applies. Retain the <=350px header reflow and spacing; do not make current controls Small just to fit. Consent keeps 8px padding and wraps height upwards rather than clipping. Proposed semantic size tokens: `--button-height-sm: 32px`, `--button-height-md: var(--control-height)`, `--button-height-lg: 44px`; define on implementation after approval; do not use spacing tokens as height tokens.
+Small and Medium share 12px horizontal padding for comfortable label spacing. All sizes retain Plus Jakarta Sans, 6px radius, 16px functional icons (1.5px stroke, plus/minus 2px), 6px leading icon gap, no elevation. Icon-only controls have zero horizontal padding and an accessible name; the theme toggle remains aria-pressed rather than acquiring a primary fill. Keep the 12px compact header text only where the already-approved responsive exception applies. Retain the <=350px header reflow and spacing; do not make current controls Small just to fit. Consent keeps 8px padding and wraps height upwards rather than clipping. Proposed semantic size tokens: `--button-height-sm: 32px`, `--button-height-md: var(--control-height)`, `--button-height-lg: 44px`; define on implementation after approval; do not use spacing tokens as height tokens.
 
 ## 3. Interaction-state contract
 
