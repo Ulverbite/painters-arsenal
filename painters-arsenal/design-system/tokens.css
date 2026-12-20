@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.1.0
+/* Painters Arsenal Design System v0.2.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -61,6 +61,29 @@
   /* Typography */
   --font-sans: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   --font-display: 'Space Grotesk',var(--font-sans);
+
+  /* Shared heading scale — Space Grotesk */
+  --type-heading-1-size: 28px;
+  --type-heading-1-compact-size: 24px;
+  --type-heading-2-size: 19px;
+  --type-heading-3-size: 17px;
+  --type-heading-3-compact-size: 15px;
+  --type-heading-4-size: 16px;
+  --type-heading-5-size: 14px;
+
+  /* Shared paragraph scale — Plus Jakarta Sans */
+  --type-paragraph-1-size: 16px;
+  --type-paragraph-2-size: 14px;
+  --type-paragraph-3-size: 13px;
+  --type-paragraph-4-size: 12px;
+  --type-paragraph-5-size: 11px;
+  --type-paragraph-6-size: 10px;
+
+  /* Shared font weights (both families) */
+  --type-weight-regular: 400;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
+  --type-weight-bold: 700;
 
   /* Shape */
   --radius-card: 8px;
