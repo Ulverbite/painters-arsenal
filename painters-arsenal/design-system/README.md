@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.2.1 · **Visual direction:** Wet Palette Studio · **Status:** baseline with a consolidated typography scale.
+**Version:** 0.2.2 · **Visual direction:** Wet Palette Studio · **Status:** consolidated typography scale and narrow-screen layout refinement.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -170,7 +170,7 @@ Do not treat every historical fixed CSS value as a reusable design token. Standa
 | 361–540px | 2 | 1 | 12px | 12px | 16px | 20px |
 | ≤360px | 2 | 1 | 12px | 12px | 12px | 20px |
 
-Overview, catalogue and toolbar share the workspace grid. At ≤1100px the search and set selector remain paired above filter chips. At ≤820px the header places navigation on a new row and split/match panels stack. At ≤540px the catalogue becomes a single column; the two-column overview remains. Additional compact header adjustments occur at 420px, 360px and 350px. Avoid horizontal overflow at long text and narrow screens.
+Overview, catalogue and toolbar share the workspace grid. At ≤1100px the search and set selector remain paired above filter chips. At ≤820px the header places navigation on a new row and split/match panels stack. At ≤540px the catalogue becomes a single column; the two-column overview remains. Additional compact header adjustments occur at 420px, 360px and 350px. At ≤350px the brand takes its own row, Backup/Restore and theme controls occupy a separate row, navigation distributes and wraps labels if necessary, Completion uses a three-row internal grid with a 28px progress ring, the search and artist controls stack at full width and status filters form a balanced 2×2 grid. All font sizes, weights, colours, card/grid tokens and wider layouts remain unchanged. Allow additional vertical space rather than shrinking text. Avoid horizontal overflow at long text and narrow screens.
 
 ### Icons and motion
 
@@ -200,7 +200,7 @@ The visual guide contains representative specimens, not a second application and
 
 Existing behaviours to retain: keyboard-visible 2px focus ring with 3px offset, labeled controls, ARIA tabs, restored focus when collection cards rerender, reduced-motion support, readable text in each theme, mobile form type at 16px, and readable status labels.
 
-Review both theme modes and all three views at desktop (1440px), intermediate (1024/820px), mobile (390px), and narrow (320–360px). Check:
+Review both theme modes and all three views at desktop (1440px), intermediate (1024/820px), mobile (390px), and narrow (320–360px). The ≤350px compact reflow is intentional; preserve visible Backup/Restore labels and the 24px statistics, and keep search/artist controls stacked. Check:
 
 - Empty, owned and spare recipe cards; long titles/artists and multi-digit quantities.
 - Tab selection, keyboard order, focus after changes, and filter/empty state.
@@ -220,6 +220,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.2.2** — Reflowed the header, completion statistic and catalogue filters at ≤350px without changing typography tokens or themes. Browser QA with embedded fonts: all three views at 320px in dark and light had no measured horizontal overflow in the tested UI; Catalogue at 360, 390 and 1280px in light also checked. This is simulated Chromium viewport testing, not physical-device certification.
 
 - **0.2.1** — Consolidated Heading 2 and 3 into 18px; the standard heading scale is now 28, 18, 16 and 14px. Preserved the 24px mobile-statistics exception and mapped the narrow brand to 14px. Paragraphs and foreground colours are unchanged.
 - **0.2.0** — Replaced component-specific typography entries with five heading and six paragraph styles, added shared size/weight tokens and reusable type utilities, eliminated fractional production font sizes, and increased the smallest subtitle/navigation text for readability. Both theme palettes and collection logic remain unchanged.
