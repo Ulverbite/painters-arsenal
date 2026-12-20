@@ -102,7 +102,7 @@ Legacy/unrendered styles include the brand monogram, selected-navigation count b
 
 1. **Buttons and text actions:** approve semantic Primary/Secondary/Icon/Text naming; unify duplicate style aliases without visual changes; decide if Disabled is needed for future work. Document appropriate action choice, height and icon placement; no generic loading unless real asynchronous operation needs it.
 2. **Form controls:** unify focus-border/ring approach; document editable/read-only/filled/placeholder; review error/disabled patterns only for meaningful actual use. Review 16px mobile text and native selector/file behavior.
-3. **Selection and collection controls:** distinguish Selected vs Pressed; check keyboard and touch hit areas (17px box, 28/34px stepper); check data/state labels and large-quantity fit; retain status colors.
+3. **Selection and collection controls:** [v0.8.0 candidate specification](selection-spec.md) · [before/after interactive review](https://raw.githack.com/Ulverbite/painters-arsenal/ddefcabc834a7130eb189e8765afe51f4009f837/painters-arsenal/design-system/selection-review.html). Proposal: 40/44px tabs and filters, 20px native checkbox with 44px touch label, 32/44px stepper; distinct Selected vs Pressed and six-digit fit. Awaiting approval before runtime changes.
 4. **Composite collection/trade components:** card, stat, panel, compact row, match result, empty state; use compositional specs; verify zero/one/many and 320px.
 5. **Feedback and privacy:** persistent error toast, storage recovery discoverability, analytics dialog coexistence/keyboard/focus; check secondary privacy page foundations separately.
 
