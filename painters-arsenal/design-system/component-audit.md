@@ -29,6 +29,8 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Form and filtering controls (8)
 
+**Next-phase proposal:** [Input, Select & Textarea](form-spec.md) · [visual review](form-review.html). B1–B4 remain unchanged in the actual app pending approval.
+
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
 | B1 | **Search input** — `.search-field`, `.search-input` | Empty/placeholder, filled, browser search-clear where available; compact placeholder | Live input filtering, focus border and focus-visible | No dedicated hover/error/disabled; no validation required for search. |
