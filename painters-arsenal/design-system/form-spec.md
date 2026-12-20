@@ -1,6 +1,6 @@
-# Input, Select & Textarea — component proposal
+# Input, Select & Textarea — component specification
 
-**Status:** proposed for review, not implemented in the app. **Scope:** component audit B1–B4. [Interactive before/after review](form-review.html) · [Pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/ced4fa861adcaa908deef882ebcde70e76d029a6/painters-arsenal/design-system/form-review.html).
+**Status:** approved; implemented in development PR #3, not deployed. **Scope:** component audit B1–B4. [Interactive before/after review](form-review.html) · [Pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/ced4fa861adcaa908deef882ebcde70e76d029a6/painters-arsenal/design-system/form-review.html).
 
 ## 1. Current controls
 
@@ -16,7 +16,7 @@ All use 6px radius, input-bg, line-card border and shadow-inset; focused border 
 
 Existing mobile/coarse-pointer fields already use 16px text to guard against automatic focus zoom. Search/select padding uses responsive control-padding (12px default, 8px <=360px); nickname and textarea use 12px. No general disabled or invalid state. Trade parsing errors appear in a toast. The hidden file inputs and hidden status select are internal native controls, not visible design-system fields.
 
-## 2. Proposed shared field contract
+## 2. Approved shared field contract
 
 One shared field base with Text Input, Search (leading icon), Native Select (trailing icon), Textarea and read-only state. Reuse existing typography, colour, shape and spacing tokens. Do not introduce a custom select or change the data model.
 
@@ -30,7 +30,7 @@ One shared field base with Text Input, Search (leading icon), Native Select (tra
 
 Keep labels 13px / 500 and helper/error text 12px / 400, label/helper gap 6px, line height 1.5 for field values. Leading/trailing functional icons are 16px with 8px icon-to-text gap; 12px edge inset and 36px field padding on icon side. Both icon slots are optional and align on the same baseline; no new visible clear button because native search retains its existing clear behavior. Search/select do not gain additional visible labels in the toolbar; preserve their accessible names. Keep 6px radius across all sizes; a text field uses shadow-inset rather than surface elevation.
 
-This proposes uniform 14px Regular for the desktop field value (including the current medium-weight select). Keep the approved mobile 16px text, even at 320px. Desktop Search and Select stay 40px; nickname increases 42→44px; textarea 126→128px. On touch/narrow viewports Search and Select grow 40→44px instead of shrinking. Do not force 32px where mobile type would be constrained. Any button/field alignment adjustment must preserve the 320px layout and actual filter behavior.
+Implemented uniform 14px Regular for the desktop field value (including the current medium-weight select). Keep the approved mobile 16px text, even at 320px. Desktop Search and Select stay 40px; nickname increases 42→44px; textarea 126→128px. On touch/narrow viewports Search and Select grow 40→44px instead of shrinking. Do not force 32px where mobile type would be constrained. Any button/field alignment adjustment must preserve the 320px layout and actual filter behavior.
 
 ## 3. State matrix
 
@@ -46,7 +46,7 @@ This proposes uniform 14px Regular for the desktop field value (including the cu
 | Disabled | ctrl-bg; ink-secondary; line-card; no inset; native disabled | Only unavailable controls; no hover or keyboard focus |
 | Invalid | Theme-appropriate error border, inline error message, aria-invalid and aria-describedby; focus ring remains visible | Only real validation failures; not empty optional fields or zero search results |
 
-Use existing state-missing red/pink as the visual error colour in the proposal; consider a dedicated semantic alias `--field-error:var(--state-missing)` upon approval, without introducing a new hue. The UI must not use colour alone for validation. No universal required/success state where the existing workflow doesn't require one. Native select does not have a read-only attribute; don't fake it.
+Use `--field-error:var(--state-missing)` as the semantic validation alias, without introducing a new hue. Invalid treatment exists as a reusable CSS contract; existing trade parsing still reports errors via toast. The UI must not use colour alone for validation. No universal required/success state where the existing workflow doesn't require one. Native select does not have a read-only attribute; don't fake it. Implemented shared classes: `.field`, `.field-sm`, `.field-md`, `.field-lg`, `.field-area`, `.field-wrap`, `.field-leading`, `.field-trailing`, `.field-group`, `.field-label`, `.field-hint`, `.field-error`; current inputs keep native tags and original IDs.
 
 | Token | Light | Dark |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Use existing state-missing red/pink as the visual error colour in the proposal; 
 | line-card | #d1dce5 | #2b3544 |
 | border-strong (hover) | #8195a9 | #415066 |
 | focus-ring | #007a52 | #00e599 |
-| state-missing (error proposal) | #b91f48 | #ff5376 |
+| field-error | #b91f48 | #ff5376 |
 
 ## 4. Implementation guardrails
 
