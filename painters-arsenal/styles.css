@@ -99,38 +99,24 @@ button {
 }
 .brand-subtitle{white-space:normal;font-size:var(--type-paragraph-6-size);font-weight:var(--type-weight-bold);line-height:1.05;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-secondary);margin-top:0}
 
-/* Segmented Navigation */
+/* Segmented navigation — shared selection sizing. */
 .nav-tabs {
-  display: inline-flex;
-  align-items: center;
-  background: var(--ctrl-bg);
-  padding: var(--space-4);
-  
-  gap: var(--space-2);
+  display:inline-flex;align-items:stretch;min-width:0;
+  background:var(--ctrl-bg);border:1px solid var(--line-card);
+  padding:var(--space-4);gap:var(--space-4);
 }
-
 .nav-tab {
-  height: 34px;
-  padding: 0 var(--space-16);
-  
-  font-size: var(--type-paragraph-3-size);
-  font-weight: var(--type-weight-medium);
-  color: var(--ink-secondary);
-  transition: background-color 160ms ease, color 160ms ease;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
+  min-height:var(--selection-height);height:auto;padding:var(--space-4) var(--space-12);
+  font-size:var(--type-paragraph-3-size);font-weight:var(--type-weight-medium);
+  line-height:1.2;color:var(--ink-secondary);
+  transition:background-color 160ms ease,color 160ms ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-6);
+  text-align:center;white-space:normal;
 }
-
-.nav-tab:hover {
-  color: var(--ink-primary);
-}
-
-.nav-tab[aria-selected="true"] {
-  background: var(--ctrl-active);
-  color: var(--ink-primary);
-  
-}
+.nav-tab:hover:not([aria-selected="true"]){background:var(--ctrl-hover);color:var(--ink-primary)}
+.nav-tab[aria-selected="true"]{background:var(--action-bg);color:var(--action-ink)}
+.nav-tab[aria-selected="true"]:hover{background:var(--action-hover);color:var(--action-ink)}
+.nav-tab:active{transform:translateY(1px)}
 
 .tab-badge {
   font-size: var(--type-paragraph-5-size);
@@ -142,10 +128,7 @@ button {
   color: var(--ink-secondary);
 }
 
-.nav-tab[aria-selected="true"] .tab-badge {
-  background: var(--bg-page);
-  color: var(--ink-primary);
-}
+.nav-tab[aria-selected="true"] .tab-badge{background:var(--action-ink);color:var(--action-bg)}
 
 /* Header Actions */
 .header-actions {
@@ -354,43 +337,17 @@ button {
 }
 
 .chip {
-  height: 36px;
-  padding: 0 var(--space-12);
-  
-  background: var(--ctrl-bg);
-  font-size: var(--type-paragraph-3-size);
-  font-weight: var(--type-weight-medium);
-  color: var(--ink-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
-  transition: background-color 150ms ease, color 150ms ease;
+  height:var(--selection-height);padding:0 var(--space-12);
+  background:var(--ctrl-bg);border:1px solid var(--line-subtle);
+  font-size:var(--type-paragraph-3-size);font-weight:var(--type-weight-medium);
+  color:var(--ink-primary);display:inline-flex;align-items:center;justify-content:center;
+  gap:var(--space-6);white-space:nowrap;transition:background-color 150ms ease,color 150ms ease;
 }
-
-.chip:hover {
-  background: #e5e5e1;
-  color: var(--ink-primary);
-}
-
-.chip.is-active {
-  background: var(--ink-primary);
-  color: var(--ink-on-dark);
-}
-
-.chip.is-active.chip-owned {
-  background: var(--state-owned-bg);
-  color: var(--state-owned);
-}
-
-.chip.is-active.chip-spare {
-  background: var(--state-spare-bg);
-  color: var(--state-spare);
-}
-
-.chip.is-active.chip-missing {
-  background: var(--state-missing-bg);
-  color: var(--state-missing);
-}
+.chip:hover{background:var(--ctrl-hover);color:var(--ink-primary)}
+.chip.is-active{background:var(--action-bg);border-color:var(--action-bg);color:var(--action-ink)}
+.chip.is-active:hover{background:var(--action-hover);border-color:var(--action-hover);color:var(--action-ink)}
+.chip.is-active .dot{background:currentColor}
+.chip:active{transform:translateY(1px)}
 
 .dot {
   width: 7px;
@@ -488,56 +445,56 @@ button {
 }
 
 .recipe-card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-8);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);
+  flex-wrap:wrap;min-width:0;
 }
-
+.recipe-card-bottom .stepper{margin-inline-start:auto}
 .card-index {
-  font-size: var(--type-paragraph-4-size);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
+  position:relative;display:inline-flex;align-items:center;gap:var(--space-8);
+  min-height:var(--checkbox-target);min-width:var(--checkbox-target);flex-shrink:0;
+  font-size:var(--type-paragraph-4-size);font-variant-numeric:tabular-nums;
+  color:var(--ink-muted);cursor:pointer;
+}
+.card-index input{
+  width:var(--checkbox-size);height:var(--checkbox-size);flex:0 0 var(--checkbox-size);
+  accent-color:var(--state-owned);border-color:var(--checkbox-border);cursor:pointer;
+}
+.card-index input:checked{border-color:var(--state-owned)}
+.card-index input:disabled,.card-index:has(input:disabled){cursor:default}
+
+/* Rounded focus-visible ring around the native indicator. Keep native focus
+   outline as a fallback in browsers without :has(). Offset 3px + stroke 2px. */
+@supports selector(:has(input:focus-visible)){
+  .card-index:has(input:focus-visible) input{outline:none}
+  .card-index:has(input:focus-visible)::after{
+    content:"";position:absolute;pointer-events:none;
+    inset-inline-start:calc(-1 * (3px + 2px));top:50%;transform:translateY(-50%);
+    width:calc(var(--checkbox-size) + 2 * (3px + 2px));
+    height:calc(var(--checkbox-size) + 2 * (3px + 2px));
+    border:2px solid var(--focus-ring);border-radius:var(--radius-4);
+  }
+  @media(forced-colors:active){.card-index:has(input:focus-visible)::after{border-color:Highlight}}
 }
 
-/* Tactile Stepper */
+/* Tactile quantity stepper — fixed action targets, growing number. */
 .stepper {
-  display: inline-flex;
-  align-items: center;
-  background: var(--bg-page);
-  border: 1px solid var(--line-subtle);
-  
-  padding: var(--space-2);
-  gap: var(--space-2);
+  display:inline-flex;align-items:center;flex:0 0 auto;min-width:0;
+  background:var(--stepper-bg);border:1px solid var(--line-subtle);
+  padding:var(--space-2);gap:var(--space-2);
 }
-
 .stepper-btn {
-  width: 28px;
-  height: 28px;
-  
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-primary);
-  transition: background-color 140ms ease;
+  width:var(--stepper-target);height:var(--stepper-target);flex:0 0 var(--stepper-target);
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--ink-primary);transition:background-color 140ms ease;
 }
-
-.stepper-btn:hover:not(:disabled) {
-  background: var(--ctrl-bg);
-}
-
-.stepper-btn:disabled {
-  color: #c5c5c0;
-  cursor: default;
-}
-
+.stepper-btn:hover:not(:disabled){background:var(--ctrl-bg)}
+.stepper-btn:active:not(:disabled){transform:translateY(1px)}
+.stepper-btn:disabled{color:var(--disabled-ink);cursor:default}
+.stepper-btn svg{display:block;width:16px;height:16px;flex:0 0 16px;pointer-events:none}
 .stepper-val {
-  min-width: 26px;
-  text-align: center;
-  font-size: var(--type-paragraph-3-size);
-  font-weight: var(--type-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-primary);
+  min-width:26px;padding-inline:var(--space-2);text-align:center;
+  font-size:var(--type-paragraph-3-size);font-weight:var(--type-weight-semibold);
+  font-variant-numeric:tabular-nums;color:var(--ink-primary);
 }
 
 /* Panels */
@@ -603,7 +560,6 @@ button {
 /* Keep the two collection lists on the same vertical rhythm. */
 .split-grid .panel-head{min-height:53px}
 .split-grid .compact-row{min-height:60px}
-.split-grid .compact-row .stepper{min-height:38px;flex-shrink:0}
 .split-grid .compact-row .btn{flex-shrink:0}
 
 .compact-row-info {
@@ -814,8 +770,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .recipe-artist{white-space:normal;overflow-wrap:anywhere}
 .recipe-card-top{flex-wrap:wrap;gap:var(--space-8)}
 .recipe-info{flex:1;min-width:90px}
-.card-index{display:inline-flex;align-items:center;gap:var(--space-8)}
-.card-index input{width:17px;height:17px;accent-color:var(--state-owned);cursor:pointer}
 .status-pill.spare{white-space:nowrap}
 .app-footer{margin-top:var(--space-32);font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);line-height:1.6}
 .app-footer details{margin-bottom:var(--space-8)}
@@ -831,7 +785,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .match-label{color:#86efac}
 .match-card{min-width:0}
 .compact-row-info{overflow-wrap:anywhere}
-.nav-tabs{min-width:0}
 .progress-ring-fill{stroke:var(--state-owned)}
 @media(max-width:540px){
   .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
@@ -844,14 +797,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .header-actions .btn:not(.btn-icon){padding-inline:var(--space-8)}
   .brand-pill{min-height:42px;gap:var(--space-4)}
   .brand-emblem{width:28px;height:28px;flex-basis:28px}
-  .nav-tab{font-size:var(--type-paragraph-5-size);padding:0 var(--space-6);gap:var(--space-4);white-space:nowrap}
+  .nav-tab{font-size:var(--type-paragraph-5-size);padding:var(--space-4) var(--space-6);gap:var(--space-4);white-space:normal}
   .app-main{padding:var(--space-16) var(--space-12) var(--space-40)}
   .trade-workspace{padding:var(--space-12);gap:var(--space-12)}
   .trade-box,.surface-panel{padding:var(--space-16)}
   .match-card{padding:var(--space-16)}
   .toolbar-left{min-width:0}
   .select-wrap{max-width:100%}
-  .stepper-btn{width:34px;height:34px}
   .toast{left:var(--space-12);right:var(--space-12);bottom:var(--space-12)}
 }
 @media(max-width:360px){.header-actions .btn:not(.btn-icon) .icon{display:none}.stat-card{padding:var(--space-8)}.nav-tab{font-size:var(--type-paragraph-5-size)}}
@@ -859,17 +811,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Global appearance: the same semantic surfaces in every workspace. */
 
 
-.brand-monogram,.chip.is-active{color:var(--inverse-ink)}
-.chip.is-active.chip-owned{color:var(--state-owned)}
-.chip.is-active.chip-spare{color:var(--state-spare)}
-.chip.is-active.chip-missing{color:var(--state-missing)}
-.chip:hover{background:var(--ctrl-hover)}
-.chip.is-active:hover{background:var(--ink-primary)}
-.chip.is-active.chip-owned:hover{background:var(--state-owned-bg)}
-.chip.is-active.chip-spare:hover{background:var(--state-spare-bg)}
-.chip.is-active.chip-missing:hover{background:var(--state-missing-bg)}
+.brand-monogram{color:var(--inverse-ink)}
 .recipe-card.is-owned{border-color:var(--owned-border)}
-.stepper-btn:disabled{color:var(--disabled-ink)}
 .trade-workspace{background:var(--bg-page);color:var(--ink-primary);padding:0;gap:var(--space-20)}
 .trade-box,.match-card{background:var(--bg-surface);border:1px solid var(--line-card);color:var(--ink-primary)}
 .trade-box-title{color:var(--ink-primary)}
@@ -946,7 +889,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 .search-field,.select-wrap{min-width:0;width:100%;max-width:none}
 .filter-chips{grid-column:span 2;justify-content:flex-end;min-width:0;gap:var(--space-8)}
-.filter-chips .chip{height:var(--control-height);padding-inline:var(--control-padding);justify-content:center}
 @media(max-width:1100px){
   
   .filter-chips{grid-column:1/-1;justify-content:flex-start}
@@ -957,7 +899,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .card-grid{grid-template-columns:minmax(0,1fr)}
   .toolbar{row-gap:var(--space-12);margin-bottom:var(--space-12)}
   .filter-chips{gap:var(--space-6);flex-wrap:wrap}
-  .filter-chips .chip{flex:1 0 auto;padding-inline:var(--space-8)}
+  .filter-chips .chip{flex:1 0 auto}
   .stat-card{gap:var(--space-4)}
   .stat-value{font-size:var(--type-heading-1-compact-size)}
 }
@@ -972,9 +914,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand-name{font-weight:var(--type-weight-bold);letter-spacing:-.03em}
 .stat-value{font-weight:var(--type-weight-bold);letter-spacing:-.02em}
 .recipe-title,.panel-title,.trade-box-title{font-weight:var(--type-weight-semibold)}
-.nav-tabs{border:1px solid var(--line-card);gap:var(--space-4)}
-.nav-tab[aria-selected="true"]{background:var(--action-bg);color:var(--action-ink);}
-.nav-tab[aria-selected="true"] .tab-badge{background:var(--action-ink);color:var(--action-bg)}
 .recipe-card{border-color:var(--line-card)}
 .recipe-card:hover{border-color:var(--border-strong);}
 .recipe-card.is-owned,.recipe-card.is-owned:hover{border-color:var(--owned-border);}
@@ -983,13 +922,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .stat-value.is-spare,.stat-value.is-progress{color:var(--ink-primary)}
 .progress-ring-bg{stroke:var(--line-card)}
 .progress-ring-fill{stroke:var(--state-owned)}
-.chip{border:1px solid var(--line-subtle);color:var(--ink-primary)}
-.chip.is-active,.chip.is-active.chip-owned,.chip.is-active.chip-missing,.chip.is-active.chip-spare{background:var(--action-bg);border-color:var(--action-bg);color:var(--action-ink)}
-.chip.is-active:hover,.chip.is-active.chip-owned:hover,.chip.is-active.chip-missing:hover,.chip.is-active.chip-spare:hover{background:var(--action-hover);border-color:var(--action-hover);color:var(--action-ink)}
-.chip.is-active .dot{background:currentColor}
-.stepper{background:var(--stepper-bg);}
-.stepper-btn svg{display:block;width:16px;height:16px;flex:0 0 16px;pointer-events:none}
-
 @media(max-width:540px){.brand-name{font-size:var(--type-heading-3-size)}.nav-tabs{gap:var(--space-2)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
@@ -1002,8 +934,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 :root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
 :root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
 .compact-row .btn svg{display:block;width:16px;height:16px;flex:0 0 16px;pointer-events:none}
-.card-index input{border-color:var(--checkbox-border)}
-.card-index input:checked{border-color:var(--state-owned)}
 
 /* Keep the workspace width constant when switching between long and short tabs. */
 @supports not (scrollbar-gutter: stable) {
@@ -1093,7 +1023,7 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
   .header-actions{justify-content:stretch;gap:var(--space-6)}
   .header-actions .btn:not(.btn-icon){flex:1 1 0;min-width:0}
   .header-actions .btn:not(.btn-icon) .icon{display:block}
-  .nav-tab{flex:1 1 auto;min-width:0;min-height:34px;height:auto;padding:var(--space-4);white-space:normal;text-align:center;line-height:1.2}
+  .nav-tab{flex:1 1 auto;min-width:0;padding:var(--space-4)}
   .stat-card--completion{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:var(--space-6) var(--space-4);align-items:center}
   .stat-card--completion .stat-meta{display:contents}
   .stat-card--completion .stat-label{grid-column:1/-1;grid-row:1}
