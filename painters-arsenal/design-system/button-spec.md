@@ -1,6 +1,6 @@
-# Buttons, Icon Buttons & Links — component proposal
+# Buttons, Icon Buttons & Links — component specification
 
-**Status:** review proposal; no production implementation. **Baseline:** v0.5.0 plus nickname hotfix. **Scope:** component audit A3–A5. The size scale 32 / 40 / 44px reflects the requested direction; the remaining styling and migration choices are proposed for visual review.
+**Status:** approved; implemented in development PR #3, not deployed. **Baseline:** v0.5.0 plus nickname hotfix. **Scope:** component audit A3–A5. The 32 / 40 / 44px sizing and 12 / 12 / 16px padding, variants and interaction states are approved.
 
 [Interactive review](button-review.html) · [Pinned browser preview](https://raw.githack.com/Ulverbite/painters-arsenal/c15736eb885f314b8f841d8207e413cca2f47f37/painters-arsenal/design-system/button-review.html) · [Component audit](component-audit.md)
 
@@ -17,9 +17,9 @@
 
 38px is the standard height of .btn; the compact-row Add is already 40px; analytics choices have a 44px minimum height and allow wrapping. Theme button is 38x38px. Current text is 13px medium (12px mobile header exception). Leading icon 16px, gap 6px, ordinary padding 12px, radius 6px. Header pads 8px at <=540px and 6px <=360px; mobile icons/labels follow the existing responsive breakpoints. General pressed state uses 1px downward transform; focus-visible uses 2px outline with 3px offset. No custom general disabled or loading style currently used by these buttons. Quantity stepper controls are separate (B7), not migrated here.
 
-## 2. Proposed architecture
+## 2. Approved architecture
 
-Retain the base button and consolidate variants into **Primary** and **Secondary**; a square **Icon Button** reuses the secondary treatment with the existing theme-switch presentation. A reusable inline **Text Button** acts in place; Link is a semantic anchor for navigation, with Inline and External appearances. Proposed implementation names: `.btn-primary`, `.btn-secondary`, `.btn-icon`, `.btn-sm`, `.btn-md`, `.btn-lg`; names are not yet runtime classes. No new tertiary, destructive or loading variant without a real use case. Existing deletion/recovery confirmations remain intact.
+Retain the base button and consolidate variants into **Primary** and **Secondary**; a square **Icon Button** reuses the secondary treatment with the existing theme-switch presentation. A reusable inline **Text Button** acts in place; Link is a semantic anchor for navigation, with Inline and External appearances. Implementation names: `.btn-primary`, `.btn-secondary`, `.btn-icon`, `.btn-sm`, `.btn-md`, `.btn-lg`; implemented as shared component classes. No new tertiary, destructive or loading variant without a real use case. Existing deletion/recovery confirmations remain intact.
 
 | Size | Minimum height | Horizontal padding | Text | Icon-only footprint | Use |
 | --- | ---: | ---: | --- | --- | --- |
@@ -27,7 +27,7 @@ Retain the base button and consolidate variants into **Primary** and **Secondary
 | Medium (M) | 40px | 12px | 13px / 500 | 40 x 40px | Default; align with existing filter/input and Add height |
 | Large (L) | 44px | 16px | 13px / 500 | 44 x 44px | Touch-oriented actions or roomier layout; existing consent choices retain equal emphasis and 44px minimum |
 
-Small and Medium share 12px horizontal padding for comfortable label spacing. All sizes retain Plus Jakarta Sans, 6px radius, 16px functional icons (1.5px stroke, plus/minus 2px), 6px leading icon gap, no elevation. Icon-only controls have zero horizontal padding and an accessible name; the theme toggle remains aria-pressed rather than acquiring a primary fill. Keep the 12px compact header text only where the already-approved responsive exception applies. Retain the <=350px header reflow and spacing; do not make current controls Small just to fit. Consent keeps 8px padding and wraps height upwards rather than clipping. Proposed semantic size tokens: `--button-height-sm: 32px`, `--button-height-md: var(--control-height)`, `--button-height-lg: 44px`; define on implementation after approval; do not use spacing tokens as height tokens.
+Small and Medium share 12px horizontal padding for comfortable label spacing. All sizes retain Plus Jakarta Sans, 6px radius, 16px functional icons (1.5px stroke, plus/minus 2px), 6px leading icon gap, no elevation. Icon-only controls have zero horizontal padding and an accessible name; the theme toggle remains aria-pressed rather than acquiring a primary fill. Keep the 12px compact header text only where the already-approved responsive exception applies. Retain the <=350px header reflow and spacing; do not make current controls Small just to fit. Consent keeps 8px padding and wraps height upwards rather than clipping. Semantic size tokens: `--button-height-sm: 32px`, `--button-height-md: var(--control-height)`, `--button-height-lg: 44px`; defined in runtime tokens; do not use spacing tokens as height tokens.
 
 ## 3. Interaction-state contract
 
@@ -37,7 +37,7 @@ Small and Medium share 12px horizontal padding for comfortable label spacing. Al
 | Hover | action-hover / action-ink | ctrl-hover / ink-primary; border-strong | ctrl-hover / brand-mark; border-strong |
 | Pressed | Hover fill on pointer press; translateY(1px) | Hover fill on pointer press; translateY(1px) | Same momentary treatment; distinct from persistent theme selection |
 | Focus-visible | 2px focus-ring outline, 3px offset | same | same |
-| Disabled (new proposal) | input-bg / ink-secondary; line-card border | same | same; muted icon |
+| Disabled | input-bg / ink-secondary; line-card border | same | same; muted icon |
 
 Use native disabled attributes where there is an unavailable action; no hover/pressed transform or activation. Keep text readable rather than using extremely low opacity. Disabled restyles do not imply that any existing app action should become disabled. Do not invent a loading state for synchronous local workflows. Prefer `aria-pressed` for toggle buttons only; keep aria-expanded for privacy settings. Preserve keyboard activation, focus visibility and reduced-motion handling. Pressed is momentary; selected represents persistent state. For keyboard activation without pointer hover, the same translate treatment is used; static matrix shows pointer-pressed example.
 
@@ -51,21 +51,21 @@ Use native disabled attributes where there is an unavailable action; no hover/pr
 | ink-primary | #182431 | #f1f5f9 |
 | line-card | #d1dce5 | #2b3544 |
 | border-strong | #8195a9 | #415066 |
-| input-bg (disabled proposal) | #f8fafc | #12171e |
-| ink-secondary (disabled proposal) | #52637a | #8b9bb4 |
+| input-bg (disabled) | #f8fafc | #12171e |
+| ink-secondary (disabled) | #52637a | #8b9bb4 |
 | focus-ring | #007a52 | #00e599 |
 
 No new theme colour tokens. Further accessibility review is required for subtle secondary boundary contrast against surfaces and touch target sizes; this proposal intentionally preserves approved colour foundations.
 
 ## 4. Links and text actions
 
-Inline links remain underlined with inherited text colour; external attribution links keep 13px medium text, trailing 12px external-link icon, 4px gap and underline on hover. Proposed common hover foreground is brand-mark; all use the same keyboard focus-visible outline. Text Button matches inline link visually but stays a native button: privacy settings must retain its disclosure semantics. Links do not receive a fake disabled state, pressed animation or additional visited treatment.
+Inline links remain underlined with inherited text colour; external attribution links keep 13px medium text, trailing 12px external-link icon, 4px gap and underline on hover. Common hover foreground is brand-mark; all use the same keyboard focus-visible outline. Text Button matches inline link visually but stays a native button: privacy settings must retain its disclosure semantics. Links do not receive a fake disabled state, pressed animation or additional visited treatment.
 
 ## 5. Migration and acceptance
 
 - Map the existing aliases to two semantic variants. Update shared styles, application markup (including generated Add controls), guide specimens and documentation together; remove obsolete selectors only after verifying all references.
 - Standard 38px -> 40px; compact row and analytics remain 40px and 44px minimum. Header theme switch becomes 40px square; preserve visible Backup/Restore and existing narrow layout.
 - Verify all three sizes and focus states in themes on desktop, 1024/820/390/360/320px, including long labels, keyboard, touch and analytics wrapping. Check all real Backup/Restore, trade, add and recovery actions without changing underlying logic. Ensure disabled styles are only applied to explicitly disabled elements.
-- Keep source implementation, design token changes and production deploy pending explicit review. Future JS refactoring remains outside this component proposal.
+- Source implementation and tokens are on the development branch; production deployment remains pending review. Future JS refactoring remains outside this component proposal.
 
 **Preview check:** Desktop Chromium 1363px viewport; measured 32, 40 and 44px heights and corresponding square icon widths for all three proposed sizes; 13px type and 6px radius; light and dark token colors rendered; keyboard Enter on Small primary activated the isolated demo and showed focus-visible outline; native disabled sample was disabled. Both consent choices measured 44px. Fixed-width 320px compact header specimens had no internal overflow in the tested themes. This is not a production app or physical mobile-device regression test. The forced states in the matrix are static visual examples; live buttons exercise actual interaction.
