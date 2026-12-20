@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.5.0 · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement.
+**Version:** 0.6.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -9,7 +9,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Visual style guide](style-guide.html) — theme-switchable examples using the same CSS as the application. Open via a local web server (not GitHub's file viewer).
 - [Component & interaction-state audit](component-audit.md) — proposed detailed inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
-- [Buttons, Icon Buttons & Links — component proposal](button-spec.md) — proposed 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
+- [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -203,7 +203,7 @@ See [Shadow & elevation audit](shadow-audit.md) for the previous six effects, ap
 | --- | --- |
 | Workspace max width | 1240px, includes gutters |
 | Shared grid rhythm | `--grid-gap`, `--card-padding`, `--section-gap`; see spacing and responsive table |
-| Button / filter control heights | 38px standard button; 40px filter/input; 42px minimum nickname field |
+| Button / filter control heights | 32 / 40 / 44px button size scale (40px default); 40px filter/input; 42px minimum nickname field |
 
 Do not treat every historical fixed CSS value as a reusable design token. Standardise new values where appropriate, and document exceptions rather than silently changing existing screens.
 
@@ -232,7 +232,8 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Family | CSS / markup | States or variants | Usage |
 | --- | --- | --- | --- |
 | Navigation | `.nav-tabs`, `.nav-tab` | Default, hover, selected, focus-visible | Catalogue, Wanted & Spares, Compare trades; ARIA tabs and panels |
-| Button | `.btn`, `.btn-dark`, `.btn-white`, `.btn-outline`, `.btn-dark-subtle`, `.theme-toggle` | Primary, secondary, theme-icon; default, hover, active, focus | Legacy dark/white classes share the same semantic primary action |
+| Button | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-icon`, `.btn-sm`, `.btn-md`, `.btn-lg` | Primary, secondary, icon; default, hover, pressed, focus-visible, disabled | 32/40/44px; Medium default; see [button spec](button-spec.md) |
+| Links & text action | `.link-inline`, `.link-external`, `.text-button` | Inline and external anchor; inline text button | Shared hover foreground and focus ring; native semantics |
 | Statistics | `.stat-card`, `.stat-value`, `.progress-ring` | Collected, missing, spares, completion | Summary values update from live collection, no fixed catalogue size |
 | Filters | `.search-input`, `.filter-select`, `.chip` | Empty/filled, default/active, hover, focus | Search titles/artists; choose set; all/owned/missing/spares |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
@@ -269,6 +270,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.6.0 (development)** — Approved and implemented action components: two button variants, square icon button, 32/40/44px size scale with 12/12/16px horizontal padding, native disabled treatment, shared link and text-button roles. Standard height changes 38→40px; compact header and consent exceptions retained. No collection or storage logic changes. Pending final component QA/deployment.
 
 - **0.5.0** — Approved the three-shadow system (`--shadow-surface`, `--shadow-overlay`, `--shadow-inset`) in both themes. Removed coloured glows while retaining state borders/labels; consolidated nine old runtime declarations into three groups; added live shadow specimens and completed foundation visual QA across 48 simulated width/theme/view combinations plus populated trade results. Preserved typography, colour tokens, spacing, radii, control dimensions and collection logic.
 
