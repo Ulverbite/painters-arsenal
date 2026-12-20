@@ -41,6 +41,31 @@ All three views (Catalogue, Wanted & Spares, Compare trades) were inspected in e
 - Style guide: both themes loaded the actual font families; all displayed token values resolved; all 12 spacing widths, 3 radius samples and 3 shadow samples matched the CSS. No measured horizontal page overflow at the desktop browser width.
 - Previous shadow proposal additionally visually checked the analytics panel in desktop Dark and mobile Light. The final CSS uses its approved overlay value for both the panel and toast.
 
+## Backup / Restore functional QA — 20 December 2026
+
+[Run the repeatable isolated QA tests](https://htmlpreview.github.io/?https://github.com/Ulverbite/painters-arsenal/blob/16144d29c5c19f08fdb94dbdbe18fe75adedef6e/painters-arsenal/backup-qa.html). The harness uses the v0.5.0 draft app (source blob `db27860302bcb865f66463aea87f73f0d08941a0`) with a separate collection, collector-name and theme storage namespace and the analytics script removed. It is committed only on the QA branch, not in the production app. The automated test drives the original Backup click handler and Restore file input change handler; it captures the JSON Blob and simulates file selection and confirmation at the browser boundary.
+
+**Automated Chromium regression: 21 passed / 0 failed.**
+
+| Check | Result |
+| --- | --- |
+| Seed collection and all summary metrics | Pass |
+| JSON Blob: type, version, exact counts, timestamp, optional nickname, filename | Pass |
+| Repeated backups have unique filenames and identical counts | Pass |
+| Change collection, cancel restore, confirmed round trip | Pass (3 checks) |
+| Reload from saved data; keep local nickname and theme | Pass |
+| Malformed JSON, wrong type/version, unknown card ID | Pass (4 checks) |
+| Negative, fractional, string, >999999 and null copy counts | Pass (5 checks) |
+| File >1 MB | Pass |
+| Empty backup: confirmation then empty collection | Pass |
+| Zero count normalization and maximum valid count | Pass |
+| Legacy purple/pale skin ID mapping and maximum of aliases | Pass |
+| Preserve unreadable original during recovery; cancel does not replace it; no invalid backup | Pass |
+
+**Additional actual browser file round trip: Pass.** In standalone QA preview, downloaded a JSON file using the real Backup control, added one copy of Alien Blue Armour, selected the previously downloaded file via the real Restore file chooser, and accepted the browser's real confirmation. The summary returned from 3 collected / 57 missing / 4 spares / 7 physical cards to 3 collected / 57 missing / 3 spares / 6 physical cards. Reloaded the page and confirmed those restored stats persist. The initial download attempt within the responsive iframe preview timed out; the standalone preview worked and produced the file.
+
+Backup exports collection quantities, schema version, timestamp and optional collector-name metadata. Restore replaces **collection counts**, not local nickname, theme, analytics preference, or trade data. Validation runs before replacement. No production storage was accessed.
+
 ## Scope and next steps
 
-The responsive review used Chromium and simulated viewports, not physical iOS/Android hardware. Full backup/restore workflows, file exports, native-browser cross-device behaviour, keyboard accessibility and exhaustive WCAG conformance remain separate acceptance checks. This is a foundation baseline for future components, not a claim that every hypothetical state or interaction has been exhaustively tested. No production deployment or PR merge was performed.
+The responsive review used Chromium and simulated viewports, not physical iOS/Android hardware. Backup/Restore and a real Chromium file round trip passed as documented above. Physical iOS/Android file picker/download behaviour, other native browsers, keyboard accessibility and exhaustive WCAG conformance remain separate acceptance checks. This is a foundation baseline for future components, not a claim that every hypothetical state or interaction has been exhaustively tested. No production deployment or PR merge was performed.
