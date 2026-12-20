@@ -1,6 +1,6 @@
 # Component & interaction-state audit — Painters Arsenal
 
-**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select, Textarea, Tabs, Filter Chips, Checkbox and Quantity Stepper changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
+**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select, Textarea, Tabs, Filter Chips, Checkbox, Quantity Stepper, Badges & Progress Indicators changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
 
 Sources: [application markup and render functions](../index.html), [shared CSS](../styles.css), [tokens](tokens.css), [analytics UI controller](../analytics.js), [existing style guide](style-guide.html), [Privacy notice](../privacy.html). Production tracker baseline: merge commit `1417ab3f46f8d51488feab2aed789a840ce4a958`. [Interactive component audit](component-audit.html) uses the same CSS and tokens with isolated, illustrative data; it does not read or write collection storage or send analytics.
 
@@ -43,6 +43,8 @@ States listed below are present in actual source or native controls; gaps are id
 | B8 | **Native file selection** — `#backup-file`, `#trade-file (hidden)` | Restore collection / Import trade JSON; valid, invalid or cancelled selection | Action button opens OS picker; JSON ≤1 MB; invalid file toast; input resets | No custom dropzone, file card or loading UX; browser/OS surface. |
 
 ### Collection and status (7)
+
+**Approved and implemented:** [Badges & Progress Indicators](badge-progress-spec.md) (v0.9.0). The table records the original production baseline for comparison; approved runtime sizes are 24px status/count badges, 8px dot, 48/40/28px ring.
 
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
@@ -90,7 +92,7 @@ States listed below are present in actual source or native controls; gaps are id
 | Text links/action | Yes | Creator/settings only | Native | Yes | Not used | Settings expanded |
 | Display-only panels/badges | Yes | N/A (recipe border excepted) | N/A | On controls only | N/A | Data variants above |
 
-[Badges & Progress Indicators (v0.9.0 candidate)](badge-progress-spec.md) · [Before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html): 24px badges, 8px dots, 48/40/28px progress ring; awaiting approval.
+[Badges & Progress Indicators (v0.9.0 approved)](badge-progress-spec.md) · [Before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html): 24px badges, 8px dots, 48/40/28px progress ring; implemented; actual app QA documented in specification.
 
 No generic loading/skeleton state, dropdown component, accordion, switch, radio, slider or custom modal is implemented in the tracker. Do not add variants just to fill a matrix. Empty results, native confirmation, read-only content and selected tabs are not Disabled.
 
@@ -98,14 +100,15 @@ No generic loading/skeleton state, dropdown component, accordion, switch, radio,
 
 The [Privacy notice](../privacy.html) is a companion page, not a tracker panel. It uses its own inline stylesheet and reads the saved Light/Dark theme. It has a header/back link, article surface, headings, paragraphs, lists, external links and footer. It currently uses hard-coded separate theme colors, 15px body, 20px H2, 28–36px H1, separate spacing and focus offset. This is a genuine cross-page foundation consistency opportunity; do not silently change privacy copy or page styles in this audit.
 
-Legacy/unrendered styles include the brand monogram, selected-navigation count badge selector, btn-dark (primary alias; used in guide), tab-panel.is-active (live visibility via hidden), and toast.is-visible (live visibility via hidden). Audit cascade and live references before removing any alias. Existing guide's panel example uses semantic status pills for counts while runtime uses neutral tab-badge; correct examples first. Guide nickname sample lacks current spellcheck attributes; the new audit uses actual input attributes.
+Legacy/unrendered styles include the brand monogram, selected-navigation count badge selector, btn-dark (primary alias; used in guide), tab-panel.is-active (live visibility via hidden), and toast.is-visible (live visibility via hidden). Audit cascade and live references before removing any alias. The baseline guide used semantic status pills for counts while runtime used neutral tab-badge. v0.9.0 migrated both guide and runtime to neutral .count-badge and removed the unused selected-navigation badge override. Guide nickname sample lacks current spellcheck attributes; the new audit uses actual input attributes.
 
-## Proposed review sequence (not implemented)
+## Review sequence and remaining scope
 
 1. **Buttons and text actions:** approve semantic Primary/Secondary/Icon/Text naming; unify duplicate style aliases without visual changes; decide if Disabled is needed for future work. Document appropriate action choice, height and icon placement; no generic loading unless real asynchronous operation needs it.
 2. **Form controls:** unify focus-border/ring approach; document editable/read-only/filled/placeholder; review error/disabled patterns only for meaningful actual use. Review 16px mobile text and native selector/file behavior.
 3. **Selection and collection controls:** [v0.8.0 approved specification](selection-spec.md) · [before/after interactive review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html). Implemented: 40/44px tabs and filters, 20px native checkbox with 44px touch label and rounded 4px focus ring, 32/44px stepper; distinct Selected vs Pressed. See specification for implementation QA.
-4. **Composite collection/trade components:** card, stat, panel, compact row, match result, empty state; use compositional specs; verify zero/one/many and 320px.
-5. **Feedback and privacy:** persistent error toast, storage recovery discoverability, analytics dialog coexistence/keyboard/focus; check secondary privacy page foundations separately.
+4. **Badges & progress:** [v0.9.0 approved and implemented](badge-progress-spec.md).
+5. **Composite collection/trade components:** card, stat, panel, compact row, match result, empty state; use compositional specs; verify zero/one/many and 320px.
+6. **Feedback and privacy:** persistent error toast, storage recovery discoverability, analytics dialog coexistence/keyboard/focus; check secondary privacy page foundations separately.
 
 For each family record anatomy, variants, state behavior, dimensions, token mapping, keyboard contract, responsive examples and usage. Approve proposals before changing any runtime CSS or JavaScript. Review both themes and desktop/mobile (including 320px and physical touch devices). Preserve collection and trade logic, local persistence, analytics consent and native confirmations.
