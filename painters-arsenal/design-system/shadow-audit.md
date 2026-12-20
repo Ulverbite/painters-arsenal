@@ -1,8 +1,8 @@
-# Shadow & elevation audit — v0.4.0
+# Shadow & elevation audit — v0.4.0 → v0.5.0
 
-**Status: proposal only; not implemented.** The current runtime remains v0.4.0. Review the [interactive current/proposed comparison](https://htmlpreview.github.io/?https://github.com/Ulverbite/painters-arsenal/blob/10337db177e0210e1055024ad040be5b23790bb5/painters-arsenal/shadow-qa.html) before deciding whether to adopt the proposed values.
+**Status: approved and implemented in design-system v0.5.0; production merge pending.** The original [interactive current/proposed comparison](https://htmlpreview.github.io/?https://github.com/Ulverbite/painters-arsenal/blob/10337db177e0210e1055024ad040be5b23790bb5/painters-arsenal/shadow-qa.html) is retained as a historical comparison. The final implementation uses precisely the approved values below.
 
-## Existing treatments
+## Previous treatments (v0.4.0)
 
 Nine production `box-shadow` declarations resolve to six effective treatments (four theme tokens and two literals). Two older declarations are overwritten. There are no separate `text-shadow` or CSS `drop-shadow` effects in the audited app or guide. Each box-shadow value below follows CSS order: X offset, Y offset, blur, optional spread, colour.
 
@@ -20,7 +20,7 @@ Nine production `box-shadow` declarations resolve to six effective treatments (f
 - `.nav-tab[aria-selected="true"]`: `0 1px 2px rgba(29,29,27,.06)` → replaced by `--active-shadow`.
 - `.recipe-card:hover`: `0 4px 14px rgba(29,29,27,.04)` → replaced by `--card-shadow` or `--owned-shadow` for owned cards.
 
-## Recommended foundation
+## Approved foundation (v0.5.0)
 
 The visual depth should communicate a surface's elevation rather than collection status. Use two external elevation levels and one inset treatment; `none` is the absence of a shadow, not another elevation token. The geometry is the same in both themes; colour and opacity vary to suit their backgrounds.
 
@@ -30,14 +30,14 @@ The visual depth should communicate a surface's elevation rather than collection
 | `--shadow-overlay` | `0 8px 24px` | `rgba(24,36,49,.18)` | `rgba(0,0,0,.44)` | Toast and analytics; future floating menus/panels if appropriate |
 | `--shadow-inset` | `inset 0 1px 2px` | `rgba(24,36,49,.04)` | `rgba(0,0,0,.45)` | Input controls |
 
-### Proposed changes
+### Implemented changes
 
 - Keep the existing surface effect exactly as it is in both themes.
 - Remove the green ring/glow from owned recipe cards. Retain the existing green `--owned-border`, checkmark, and Owned/+spare status labels; give the card the same elevation as all other recipe cards. Hover continues to use the regular surface effect.
 - Remove the active-navigation shadow. Retain the existing selected state background and text and the focus-visible outline. The tab is selected, not elevated.
 - Use one shared overlay effect for both toast and optional analytics. The dark opacity is intentionally higher to improve separation against dark surfaces.
 - Consolidate the input inset geometry to 1px Y and 2px blur in both themes. Dark input blur changes from 3px to 2px; opacity stays the same.
-- If approved, migrate the runtime and guide to the new three tokens, remove the two obsolete literals and the two overridden historical declarations, and document the new foundation. Keep existing typography, colors, radius, spacing, layout and collection logic unchanged.
+- The runtime and guide now use the three tokens. The two obsolete literals and two overwritten historical declarations have been removed; all runtime shadow selectors are grouped by elevation. Keep existing typography, colors, radius, spacing, layout and collection logic unchanged.
 
 ```css
 :root {
@@ -54,4 +54,8 @@ The visual depth should communicate a surface's elevation rather than collection
 
 ## Preview verification
 
-The isolated QA snapshot uses the current v0.4.0 CSS and real embedded fonts; a Shadows dropdown toggles the proposal without changing theme, view or test collection. The current and proposed computed values of all six treatments were inspected in both themes at 1280px. The optional analytics panel was viewed in dark desktop and light at 390px. Toast values were inspected via computed styles (not a visual showing of a toast). The proposed variant remains a design decision, not a fully regression-tested runtime release.
+The isolated QA snapshot uses the current v0.4.0 CSS and real embedded fonts; a Shadows dropdown toggles the proposal without changing theme, view or test collection. The current and proposed computed values of all six treatments were inspected in both themes at 1280px. The optional analytics panel was viewed in dark desktop and light at 390px. Toast values were inspected via computed styles (not a visual showing of a toast). This comparison was the design-decision snapshot; the approved runtime was subsequently verified in the final foundation review.
+
+## Final QA
+
+See [Foundation QA v0.5.0](foundation-qa.md) for the complete results and the final interactive app and guide snapshots. The draft branch implements the approved system; the production site remains unchanged.
