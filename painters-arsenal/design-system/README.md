@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.2.0 · **Visual direction:** Wet Palette Studio · **Status:** baseline with a consolidated typography scale.
+**Version:** 0.2.1 · **Visual direction:** Wet Palette Studio · **Status:** baseline with a consolidated typography scale.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -77,7 +77,7 @@ The first four roles are intentionally separate even though secondary, muted and
 
 ### Typography
 
-The type system uses two variable font families, with **five heading styles** and **six paragraph styles**. Style names describe visual hierarchy rather than a particular component. Use the same style for multiple purposes, and choose a text colour independently from the semantic foreground tokens. The scale is identical in both themes.
+The type system uses two variable font families, with **four heading styles** and **six paragraph styles**. Style names describe visual hierarchy rather than a particular component. Use the same style for multiple purposes, and choose a text colour independently from the semantic foreground tokens. The scale is identical in both themes.
 
 - **Space Grotesk** (`--font-display`) — headings, display text and prominent values.
 - **Plus Jakarta Sans** (`--font-sans`) — paragraphs, controls, labels, supporting text and compact UI text.
@@ -86,11 +86,10 @@ The type system uses two variable font families, with **five heading styles** an
 
 | Style | CSS utility | Size | Default weight | Line height | Tracking | Example uses |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics; 24px at ≤540px |
-| Heading 2 | `.type-heading-2` | 19px | 600 | 1.35 | −0.025em | Creator/partner headings; 17px at ≤540px |
-| Heading 3 | `.type-heading-3` | 17px | 600 | 1.3 | −0.015em | Brand (700), trade panel and analytics heading |
-| Heading 4 | `.type-heading-4` | 16px | 600 | 1.35 | −0.015em | Panel headings; stat denominator (400) |
-| Heading 5 | `.type-heading-5` | 14px | 600 | 1.35 | −0.01em | Recipe titles |
+| Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics; 24px for stat values at ≤540px |
+| Heading 2 | `.type-heading-2` | 18px | 600 | 1.35 | −0.015em | Brand (700), creator/partner, trade and analytics headings |
+| Heading 3 | `.type-heading-3` | 16px | 600 | 1.35 | −0.015em | Panel headings; stat denominator (400); mobile brand |
+| Heading 4 | `.type-heading-4` | 14px | 600 | 1.35 | −0.01em | Recipe titles; compact brand at ≤360px |
 
 #### Paragraph — Plus Jakarta Sans
 
@@ -112,17 +111,17 @@ The type system uses two variable font families, with **five heading styles** an
 | Semibold | 600 | `.type-weight-semibold` |
 | Bold | 700 | `.type-weight-bold` |
 
-For example, use `class="type-paragraph-3 type-weight-medium"` for a 13px medium-weight label, or `class="type-heading-4"` for a reusable 16px semibold heading. Choose HTML elements in accordance with semantic document structure; visual heading style numbers do not dictate HTML heading levels.
+For example, use `class="type-paragraph-3 type-weight-medium"` for a 13px medium-weight label, or `class="type-heading-3"` for a reusable 16px semibold heading. Choose HTML elements in accordance with semantic document structure; visual heading style numbers do not dictate HTML heading levels.
 
-The utilities and production components share the numeric size tokens in [tokens.css](tokens.css) (`--type-heading-1-size` through `--type-heading-5-size`, and `--type-paragraph-1-size` through `--type-paragraph-6-size`) plus weight tokens. All production component font-size declarations now reference this scale, including mobile overrides.
+The utilities and production components share the numeric size tokens in [tokens.css](tokens.css) (`--type-heading-1-size` through `--type-heading-4-size`, and `--type-paragraph-1-size` through `--type-paragraph-6-size`) plus weight tokens. All production component font-size declarations now reference this scale, including mobile overrides.
 
 #### Responsive variants and component exceptions
 
 Use the general styles for new content. Existing components retain their established line heights, letter spacing, case and contextual weights where they have a functional reason; their font sizes are bound to the shared scale.
 
-- Heading 1: 28px desktop → 24px at ≤540px.
-- Heading 2: 19px desktop → Heading 3 (17px) at ≤540px.
-- Existing brand name: Heading 3 / Bold → Heading 4 (16px) at ≤540px → 15px compact size at ≤360px. The subtitle is Paragraph 6 / Bold (10px) with uppercase and 0.08em tracking.
+- Heading 1: 28px. The existing statistic value alone uses a 24px responsive exception at ≤540px; the generic Heading 1 utility stays 28px.
+- Heading 2: 18px. Creator, partner, trade and analytics titles share this size.
+- Existing brand name: Heading 2 / Bold (18px) → Heading 3 (16px) at ≤540px → Heading 4 (14px) at ≤360px. The subtitle is Paragraph 6 / Bold (10px) with uppercase and 0.08em tracking.
 - Search, select, nickname and textarea controls: retain a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom.
 - Compact navigation: Paragraph 3 / Medium (13px) → Paragraph 5 / Medium (11px) at ≤540px (also at ≤360px).
 - Header actions: Paragraph 3 / Medium (13px) → Paragraph 4 / Medium (12px) at ≤540px.
@@ -141,7 +140,7 @@ Use the general styles for new content. Existing components retain their establi
 | 10.5px | 11px | Narrowest navigation breakpoint; rounded up for legibility |
 | 9px | 10px | Brand subtitle; increased for legibility |
 
-All other integer production font sizes and the existing component-specific line heights and tracking are retained. The generic utilities introduce default line heights and tracking for **new** uses; existing component metrics are not silently replaced.
+The v0.2.1 adjustment additionally consolidates former 19px and 17px headings into 18px and the 15px compact brand into 14px. The 24px mobile-statistic exception is retained. Existing component-specific line heights and tracking are retained. The generic utilities introduce default line heights and tracking for **new** uses; existing component metrics are not silently replaced.
 
 ### Shape, space and elevation
 
@@ -222,6 +221,7 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 
 ## Changelog
 
+- **0.2.1** — Consolidated Heading 2 and 3 into 18px; the standard heading scale is now 28, 18, 16 and 14px. Preserved the 24px mobile-statistics exception and mapped the narrow brand to 14px. Paragraphs and foreground colours are unchanged.
 - **0.2.0** — Replaced component-specific typography entries with five heading and six paragraph styles, added shared size/weight tokens and reusable type utilities, eliminated fractional production font sizes, and increased the smallest subtitle/navigation text for readability. Both theme palettes and collection logic remain unchanged.
 - **0.1.1** — Expanded theme-specific foreground roles and added a comprehensive CSS-derived typography inventory, with live visual specimens for each role. No runtime styling or token values changed.
 - **0.1.0** — Initial inventory of the existing Wet Palette Studio UI. Consolidated effective tokens into a runtime stylesheet; moved unchanged component rules into a shared stylesheet; added a specimen guide and maintenance checklist.
