@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painters Arsenal — Visual QA v0.2.1</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painters Arsenal — Visual QA v0.2.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#25272c;color:#f1f3f5;font:14px/1.5 system-ui,sans-serif}
 .qa-bar{position:sticky;top:0;z-index:2;background:#181b20;border-bottom:1px solid #444a56;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .qa-title{font-size:15px;font-weight:650}.qa-meta{font-size:12px;color:#b9c3cf}.qa-bar label{font-weight:550;display:flex;align-items:center;gap:8px}.qa-bar select{color:#f1f3f5;background:#2c3037;border:1px solid #656c77;border-radius:6px;padding:8px;font:inherit}
 .qa-stage{padding:10px 12px 16px;display:flex;justify-content:center;min-width:fit-content}
-.qa-stage iframe{border:1px solid #697380;border-radius:5px;display:block;width:1280px;height:820px;box-sizing:content-box;background:#0e1116}
+.qa-stage iframe{border:1px solid #697380;border-radius:5px;display:block;width:320px;height:720px;box-sizing:content-box;background:#0e1116}
 </style></head>
-<body><header class="qa-bar"><div><div class="qa-title">Painters Arsenal · Visual QA v0.2.1</div><div class="qa-meta">Test snapshot · actual embedded fonts and styles · separate browser data · analytics blocked</div></div><label for="viewport">Viewport <select id="viewport"><option value="1280">Desktop · 1280 × 820</option><option value="1024">Desktop · 1024 × 820</option><option value="820">Tablet · 820 × 820</option><option value="540">Small tablet · 540 × 844</option><option value="430">Mobile · 430 × 844</option><option value="390">Mobile · 390 × 844</option><option value="360">Mobile · 360 × 800</option><option value="320">Mobile · 320 × 720</option></select></label></header>
+<body><header class="qa-bar"><div><div class="qa-title">Painters Arsenal · Visual QA v0.2.2</div><div class="qa-meta">Test snapshot · actual embedded fonts and styles · separate browser data · analytics blocked</div></div><label for="viewport">Viewport <select id="viewport"><option value="1280">Desktop · 1280 × 820</option><option value="1024">Desktop · 1024 × 820</option><option value="820">Tablet · 820 × 820</option><option value="540">Small tablet · 540 × 844</option><option value="430">Mobile · 430 × 844</option><option value="390">Mobile · 390 × 844</option><option value="360">Mobile · 360 × 800</option><option value="320" selected>Mobile · 320 × 720</option></select></label></header>
 <main class="qa-stage"><iframe id="preview" title="Painters Arsenal responsive preview" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;
 &lt;head&gt;
@@ -46,7 +46,7 @@
       }
     } catch (e) {}
   &lt;/script&gt;
-  &lt;style&gt;/* Painters Arsenal Design System v0.2.1
+  &lt;style&gt;/* Painters Arsenal Design System v0.2.2
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -1440,6 +1440,26 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
 .type-weight-bold { font-weight: var(--type-weight-bold); }
 
 /* Heading levels are visual styles, not instructions to change HTML heading order. */
+
+/* Narrow phones: reflow the existing controls instead of shrinking type. */
+@media(max-width:350px){
+  .app-header-inner{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .brand-pill{min-height:32px}
+  .header-actions{justify-content:stretch;gap:6px}
+  .header-actions .btn:not(.theme-toggle){flex:1 1 0;min-width:0}
+  .header-actions .btn:not(.theme-toggle) .icon{display:block}
+  .nav-tab{flex:1 1 auto;min-width:0;min-height:34px;height:auto;padding:4px;white-space:normal;text-align:center;line-height:1.2}
+  .stat-card--completion{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px 4px;align-items:center}
+  .stat-card--completion .stat-meta{display:contents}
+  .stat-card--completion .stat-label{grid-column:1/-1;grid-row:1}
+  .stat-card--completion .stat-value{grid-column:1;grid-row:2}
+  .stat-card--completion .progress-ring-wrap{grid-column:2;grid-row:2}
+  .stat-card--completion .progress-ring-wrap,.stat-card--completion .progress-ring{width:28px;height:28px}
+  .stat-card--completion .physical-total{grid-column:1/-1;grid-row:3;overflow-wrap:anywhere}
+  .toolbar-left{grid-template-columns:minmax(0,1fr);gap:8px}
+  .filter-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filter-chips .chip{min-width:0}
+}
 &lt;/style&gt;
   &lt;script&gt;
 (function(){
@@ -1537,7 +1557,7 @@ html.initial-render *,html.initial-render *::before,html.initial-render *::after
         &lt;/div&gt;
       &lt;/div&gt;
 
-      &lt;div class=&quot;stat-card&quot;&gt;
+      &lt;div class=&quot;stat-card stat-card--completion&quot;&gt;
         &lt;div class=&quot;stat-meta&quot;&gt;
           &lt;span class=&quot;stat-label&quot;&gt;Completion&lt;/span&gt;
           &lt;span class=&quot;stat-value is-progress&quot; id=&quot;stat-percent&quot;&gt;0%&lt;/span&gt;&lt;span class=&quot;physical-total&quot; id=&quot;total-stat&quot;&gt;&lt;/span&gt;
