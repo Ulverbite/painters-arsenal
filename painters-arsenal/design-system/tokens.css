@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.3.0
+/* Painters Arsenal Design System v0.4.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -83,11 +83,11 @@
   --type-weight-semibold: 600;
   --type-weight-bold: 700;
 
-  /* Shape */
-  --radius-card: 8px;
-  --radius-btn: 6px;
-  --radius-pill: 6px;
-  --radius-badge: 4px;
+  /* Shape — shared corner radius scale (both themes). */
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-circle: 50%; /* Circular indicators and legacy monogram only */
 
   /* Spacing primitives — 4px rhythm, with 2px/6px for compact UI. */
   --space-2: 2px;
