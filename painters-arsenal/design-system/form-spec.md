@@ -2,7 +2,7 @@
 
 **Status:** approved; implemented in development PR #3, not deployed. **Scope:** component audit B1–B4. [Interactive before/after review](form-review.html) · [Pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/ced4fa861adcaa908deef882ebcde70e76d029a6/painters-arsenal/design-system/form-review.html).
 
-## 1. Current controls
+## 1. Previous production baseline
 
 All use 6px radius, input-bg, line-card border and shadow-inset; focused border uses focus-ring, and keyboard focus-visible has a 2px outline with 3px offset. Hover styling is not explicitly defined.
 
@@ -66,3 +66,10 @@ Use `--field-error:var(--state-missing)` as the semantic validation alias, witho
 - Invalid is a design-system specimen, not new production validation logic. Keep existing trade error toast for now; inline trade validation is a separate behavior decision if approved.
 - Review 320/360/390/820px layouts and long option text, keyboard, copy, resize, disabled/read-only, both themes, and native iOS zoom/tap behavior after implementation. No actual on-device validation yet.
 - Preview checked at desktop Chromium: measured 32/40/44px single-line examples at 14px; mobile specimen 44px/16px; 12px padding without icon; no horizontal overflow at tested width. Native select, typed value, keyboard focus-visible, read-only and disabled attributes, dark/light switch checked. Fixed-state samples are illustrative; native and form controls use isolated demo values only. 
+
+## 5. Implementation QA
+
+- Tested 20 combinations: 320/360/390/820/1280px × dark/light × Catalogue/Compare. No measured horizontal overflow; all fields retained 6px radius, desktop 14px/mobile 16px value text, the expected 40/44px single-line heights and textarea minimum 128px.
+- At 320px the search icon inset is 36px and other non-icon text insets are 12px; editable field elevation and read-only no-shadow verified.
+- Functional checks: Gold search returned four matches; Angel Giraldez selection returned 12 cards; updating the nickname updated the generated read-only trade message; invalid pasted text retained the existing error toast. Test nickname and inputs were reset. Runtime JavaScript unchanged.
+- [Verified actual application QA snapshot](https://raw.githack.com/Ulverbite/painters-arsenal/423e0910d1719562ed6bdf0c47dac2f119cce139/painters-arsenal/design-system/button-qa.html). Chromium simulated viewport testing only; native iOS/Android and final release regression are pending.
