@@ -57,7 +57,7 @@ Checkbox focus uses a pointer-events-none 30×30px rounded ring on the label, sh
 - Owned/Spares filters returned the single owned/spare QA card; ArrowRight moved Catalogue → Wanted & Spares; checking and unchecking a missing card restored zero quantity and disabled minus. Removing the last spare moved focus to the spare list; re-adding the spare restored test quantities. The six-digit limit is verified in the prior isolated layout specimen, not by importing a MAX quantity into the live app.
 - [Actual application QA](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/button-qa.html). Physical iOS/Android, multi-copy confirmation, maximum through actual restore, backup/restore and final post-component regression remain pending. No production deploy.
 
-## Maintenance patch — unchecked checkbox surface (unreleased)
+## Maintenance patch — unchecked checkbox surface (deployed in PR #5; historical)
 
 The native unchecked paint appeared grey and inconsistent with the Input / Select / Textarea family. The actual native checkbox input and label remain intact; override only the unchecked, non-indeterminate visual state with field tokens in both themes.
 
@@ -71,3 +71,19 @@ The native unchecked paint appeared grey and inconsistent with the Input / Selec
 | Forced colors | Native appearance and system focus ring |
 
 Use the existing dedicated checkbox-border token rather than the more subdued field-border token (`--line-card`) so the 20px indicator stays distinguishable on card surfaces. No new colors, sizes, shadows or radii. Keep the 20px indicator, 32px desktop / 44px touch label and 30px rounded focus-visible ring. No HTML, JavaScript, storage or interaction changes to the runtime component.
+
+## Maintenance patch — standardized checked and unchecked appearance (unreleased)
+
+Physical iOS Brave revealed the checked native checkbox uses a rounder outline and a different mark than the field-style unchecked control. Standardize both visual states without replacing the native checkbox input or changing label semantics, keyboard, collection interactions, data or storage.
+
+| State | Shared visual contract |
+| --- | --- |
+| Unchecked | 20×20px; 4px radius; 1px solid `--checkbox-border`; `--input-bg` and `--shadow-inset` |
+| Checked | Same geometry; `--state-owned` fill and 1px edge; 2px `--action-ink` check glyph (white on light theme green; dark on dark theme green); no inset shadow |
+| Indeterminate (reserved) | Same owned fill/edge; centered 10×2px horizontal line in `--action-ink` |
+| Hover (fine pointer) | Enabled unchecked: `--ink-secondary` edge; enabled checked/mixed: `--action-hover` fill/edge. No persistent touch-hover effect. |
+| Focus | `--focus-ring` border and existing 30×30px, 2px, 4px radius focus-visible ring; explicit input outline fallback |
+| Disabled (reserved) | `--ctrl-bg` fill, `--line-card` edge, no inset shadow; checked/mixed glyph uses `--disabled-ink` |
+| Forced colors | Native appearance, native mark and system focus color; hide decorative glyph |
+
+The check is a 7×11px rotated 2px CSS stroke on the adjacent label text's pseudo-element; the mixed mark is a 10×2px CSS stroke. Both are decorative and pointer-events-none, centered on the real checkbox. No generated text, asset, extra runtime markup, JS dependency or token is needed. The 20px indicator and 32px desktop / 44px touch label, 8px gap and all existing collection semantics remain unchanged. Use the [visual guide](style-guide.html#checkbox-title) to compare and operate the states. Historical review links continue to represent their pinned revisions.
