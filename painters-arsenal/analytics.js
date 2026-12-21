@@ -62,5 +62,12 @@
  window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)sync();});
  window.addEventListener('pageshow',sync);
  choice=read();if(choice==='allow')start();else if(choice===null)show();
- if(location.hash==='#privacy-settings'){opener=settings;show(preference(),true);}
+ if(location.hash==='#privacy-settings'){
+  opener=settings;show(preference(),true);
+  // Native fragment navigation can focus the footer anchor after initial script execution.
+  // Restore the intended panel heading only if the browser identified the opener.
+  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    if(!panel.hidden&&document.activeElement===settings)title.focus({preventScroll:true});
+  }),{once:true});
+ }
 })();

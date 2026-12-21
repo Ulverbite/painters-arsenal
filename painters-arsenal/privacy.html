@@ -9,32 +9,32 @@
   <link rel="preload" href="./fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="./design-system/tokens.css?v=12">
   <script>try{const theme=localStorage.getItem('painters-arsenal.theme.v1');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;}catch(e){}</script>
   <style>
-    :root{color-scheme:light;--bg:#f1f5f8;--surface:#fff;--line:#d1dce5;--ink:#182431;--muted:#52637a;--accent:#007a52}
-    :root[data-theme="dark"]{color-scheme:dark;--bg:#0e1116;--surface:#181e26;--line:#2b3544;--ink:#f1f5f9;--muted:#8b9bb4;--accent:#00e599}
     *{box-sizing:border-box}
-    html{scrollbar-gutter:stable;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-    body{margin:0;line-height:1.75;font-size:15px}
-    header{border-bottom:1px solid var(--line);background:var(--surface)}
-    .top,main,footer{max-width:820px;margin:auto;padding:20px 24px}
-    .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-    .brand{display:flex;flex-direction:column;line-height:1.2;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;text-decoration:none}
-    .brand small{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-    a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
-    a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    main{padding-block:36px 12px}
-    article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,4vw,36px)}
-    h1,h2{font-family:'Space Grotesk',sans-serif;line-height:1.25}
-    h1{font-size:clamp(28px,5vw,36px);margin:0 0 8px}
-    h2{font-size:20px;margin:28px 0 8px}
-    p{margin:0 0 12px}
-    .meta,footer{color:var(--muted);font-size:13px}
-    ul{padding-left:22px;margin-top:8px}
-    @media(max-width:540px){.top,main,footer{padding-inline:16px}main{padding-top:20px}}
+    html{scrollbar-gutter:stable;font-family:var(--font-sans);background:var(--bg-page);color:var(--ink-primary)}
+    body{margin:0;line-height:1.5;font-size:var(--type-paragraph-1-size)}
+    header{border-bottom:1px solid var(--line-card);background:var(--header-bg)}
+    .top,main,footer{max-width:820px;margin:auto;padding:var(--space-20) var(--workspace-gutter)}
+    .top{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;line-height:1.2;color:var(--ink-primary);font-family:var(--font-display);font-size:var(--type-heading-2-size);font-weight:var(--type-weight-bold);text-decoration:none}
+    .brand small{font-family:var(--font-sans);font-size:var(--type-paragraph-6-size);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-secondary)}
+    .top>a:not(.brand){font-size:var(--type-paragraph-3-size)}
+    a{color:var(--brand-mark);text-underline-offset:3px;overflow-wrap:anywhere}
+    a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+    main{padding-block:var(--space-32) var(--space-12)}
+    article{background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8);padding:var(--panel-padding);box-shadow:var(--shadow-surface);overflow-wrap:anywhere}
+    h1,h2{font-family:var(--font-display);font-weight:var(--type-weight-semibold);line-height:1.35;letter-spacing:-.015em}
+    h1{font-size:var(--type-heading-1-size);font-weight:var(--type-weight-bold);line-height:1.15;letter-spacing:-.02em;margin:0 0 var(--space-8)}
+    h2{font-size:var(--type-heading-2-size);margin:var(--space-24) 0 var(--space-8)}
+    p{margin:0 0 var(--space-12)}
+    .meta,footer{color:var(--ink-secondary);font-size:var(--type-paragraph-3-size)}
+    ul{padding-left:var(--space-24);margin:var(--space-8) 0 var(--space-12)}
+    @media(max-width:540px){main{padding-top:var(--space-20)}}
     html.initial-render body{visibility:hidden}
     html.initial-render *,html.initial-render *::before,html.initial-render *::after{transition:none!important;animation:none!important}
-    html.initial-font-fallback,html.initial-font-fallback .brand,html.initial-font-fallback .brand small,html.initial-font-fallback h1,html.initial-font-fallback h2{font-family:system-ui,sans-serif}
+    :root.initial-font-fallback{--font-sans:system-ui,sans-serif;--font-display:var(--font-sans)}
   </style>
   <script>
 (function(){
