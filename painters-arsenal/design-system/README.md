@@ -4,9 +4,9 @@
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
-**Unreleased maintenance:** the unchecked checkbox shares the input field surface and inset shadow; its existing semantic border token remains stronger than the field edge for visibility at 20px. Native checked rendering, keyboard focus, touch targets and collection behavior are unchanged. See [selection spec](selection-spec.md).
+**Checkbox maintenance:** [PR #5](https://github.com/Ulverbite/painters-arsenal/pull/5) deployed the input-style unchecked surface and inset with the stronger checkbox border. The current unreleased follow-up standardizes checked and indeterminate paint, 4px corners and a theme-aware checkmark using existing tokens; the actual native control, keyboard focus, touch targets and collection behavior remain unchanged. See [selection spec](selection-spec.md).
 
-**Unreleased startup recovery:** before the first successful catalogue render, display a shared surface panel with a loading status, withholding collection statistics and controls. On a module-load failure or a 12-second initialization timeout, retry automatically once per tab/path when online and session storage is available; if unsuccessful, show a persistent retry action. The guard does not change collection data or preferences. The normal application layout is unchanged after readiness.
+**Startup recovery (deployed in PR #5):** before the first successful catalogue render, display a shared surface panel with a loading status, withholding collection statistics and controls. On a module-load failure or a 12-second initialization timeout, retry automatically once per tab/path when online and session storage is available; if unsuccessful, show a persistent retry action. The guard does not change collection data or preferences. The normal application layout is unchanged after readiness.
 
 ## Start here
 
@@ -186,7 +186,7 @@ Use only these three corner radius primitives. They are shared by light and dark
 
 | Token | Value | Component examples |
 | --- | ---: | --- |
-| `--radius-4` | 4px | Status/count badges, quantity stepper buttons, unchecked checkbox and checkbox focus ring |
+| `--radius-4` | 4px | Status/count badges, quantity stepper buttons, checkbox indicator and focus ring |
 | `--radius-6` | 6px | Buttons, inputs, select, navigation tabs, filter chips, stepper, compact rows, trade textarea and match chips, toast |
 | `--radius-8` | 8px | Stat and recipe cards, segmented navigation container, panels, trade workspace, match cards, creator surface/logo and analytics panel |
 
@@ -248,7 +248,7 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Statistics | `.stat-card`, `.stat-value`, `.progress-ring` | Collected, missing, spares, completion | Summary values update from live collection, no fixed catalogue size |
 | Fields | `.field`, `.field-sm`, `.field-md`, `.field-lg`, `.field-area`, `.field-wrap` | Empty, filled, default, hover, focus, focus-visible, read-only, disabled, invalid | Native Search, Select, Text Input and Textarea; [field spec](form-spec.md) |
 | Filters | `.chip` | Default/selected, hover, selected-hover, pressed, focus-visible | All/Owned/Missing/Spares; 40/44px, 12px inline padding |
-| Checkbox | `.card-index input` | Input-style unchecked, native checked, hover, focus-visible, disabled reserved | 20px native control; unchecked: `--input-bg`, 1px `--checkbox-border`, `--radius-4`, `--shadow-inset`; min 44px touch label; 4px rounded focus ring |
+| Checkbox | `.card-index input` + adjacent label text | Input-style unchecked, standardized checked, hover, focus-visible, disabled/indeterminate reserved | 20px native control; 4px radius in both states; unchecked: `--input-bg`, `--checkbox-border`, `--shadow-inset`; checked: `--state-owned` fill/edge and 2px `--action-ink` checkmark; 32/44px label, rounded focus ring; native forced-colors fallback |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
 | Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | 24px min height, 12px Semibold, 8px inline padding, 4px radius; distinguish card quantity from spare quantity |
 | Count badge | `.count-badge` | Neutral 0 / N | 24px min height/width, 12px Semibold, 6px inline padding, 4px radius; panel and Compare headings |

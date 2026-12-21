@@ -436,36 +436,58 @@ html[data-startup] .feedback-stack{display:none!important}
 }
 .card-index input{
   width:var(--checkbox-size);height:var(--checkbox-size);flex:0 0 var(--checkbox-size);
-  accent-color:var(--state-owned);border-color:var(--checkbox-border);cursor:pointer;
-}
-/* Only the unchecked indicator is styled: share field surface and elevation.
-   A stronger semantic checkbox edge keeps the small control distinguishable.
-   Checked and indeterminate indicators keep the native platform checkmark. */
-.card-index input:where(:not(:checked):not(:indeterminate)){
   -webkit-appearance:none;appearance:none;
   background:var(--input-bg);border:1px solid var(--checkbox-border);
   border-radius:var(--radius-4);box-shadow:var(--shadow-inset);
+  accent-color:var(--state-owned);cursor:pointer;
 }
-.card-index input:where(:not(:checked):not(:indeterminate):not(:disabled):hover:not(:focus)){
-  border-color:var(--ink-secondary);
+/* Standardized paint in every state of the native checkbox. The decorative
+   glyph lives on its adjacent label text, not on the replaced input element. */
+.card-index input:where(:checked,:indeterminate){
+  background:var(--state-owned);border-color:var(--state-owned);box-shadow:none;
 }
-.card-index input:where(:not(:checked):not(:indeterminate):focus){
-  border-color:var(--focus-ring);
+.card-index input:where(:checked,:indeterminate) + span::before{
+  content:"";position:absolute;pointer-events:none;top:50%;
+  color:var(--action-ink);
 }
-.card-index input:where(:not(:checked):not(:indeterminate):disabled){
-  background:var(--ctrl-bg);border-color:var(--line-card);box-shadow:none;
+.card-index input:where(:checked:not(:indeterminate)) + span::before{
+  width:7px;height:11px;inset-inline-start:calc((var(--checkbox-size) - 7px) / 2);
+  border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-70%) rotate(45deg);
 }
-/* Defer to the platform checkbox in forced-colors mode. */
-@media(forced-colors:active){
-  .card-index input:where(:not(:checked):not(:indeterminate)){
-    -webkit-appearance:auto;appearance:auto;background:revert;border:revert;
-    border-radius:revert;box-shadow:none;
+.card-index input:where(:indeterminate) + span::before{
+  width:10px;height:2px;inset-inline-start:calc((var(--checkbox-size) - 10px) / 2);
+  background:currentColor;border-radius:var(--radius-4);transform:translateY(-50%);
+}
+@media(hover:hover) and (pointer:fine){
+  .card-index input:where(:not(:checked):not(:indeterminate):not(:disabled):hover:not(:focus)){
+    border-color:var(--ink-secondary);
+  }
+  .card-index input:where(:is(:checked,:indeterminate):not(:disabled):hover:not(:focus)){
+    background:var(--action-hover);border-color:var(--action-hover);
   }
 }
-.card-index input:checked{border-color:var(--state-owned)}
-.card-index input:disabled,.card-index:has(input:disabled){cursor:default}
+.card-index input:where(:focus:not(:disabled)){border-color:var(--focus-ring)}
+.card-index input:where(:focus-visible){
+  outline:2px solid var(--focus-ring);outline-offset:3px;
+}
+.card-index input:where(:disabled){
+  background:var(--ctrl-bg);border-color:var(--line-card);box-shadow:none;cursor:default;
+}
+.card-index input:where(:disabled) + span::before{color:var(--disabled-ink)}
+.card-index:has(input:disabled){cursor:default}
 
-/* Rounded focus-visible ring around the native indicator. Keep native focus
+/* Use native paint and system focus colors in high-contrast forced-colors. */
+@media(forced-colors:active){
+  .card-index input{
+    -webkit-appearance:auto;appearance:auto;background:revert;border:revert;
+    border-radius:revert;box-shadow:none;accent-color:auto;
+  }
+  .card-index input + span::before{content:none}
+  .card-index input:where(:focus-visible){outline-color:Highlight}
+}
+
+/* Rounded focus-visible ring around the indicator. Keep the explicit input
    outline as a fallback in browsers without :has(). Offset 3px + stroke 2px. */
 @supports selector(:has(input:focus-visible)){
   .card-index:has(input:focus-visible) input{outline:none}
