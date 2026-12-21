@@ -192,7 +192,7 @@ async function checkboxAppearanceRegression(){
    const win=w(app),cb=$(app,selector);cb.blur();
    const field=win.getComputedStyle($(app,'#search')),s=win.getComputedStyle(cb),r=cb.getBoundingClientRect(),target=$(app,label).getBoundingClientRect();
    const context=theme+' '+width;
-   const token=name=>rgb(s.getPropertyValue(name));
+   const token=name=>rgb(win.getComputedStyle(d(app).documentElement).getPropertyValue(name));
    const mark=el=>win.getComputedStyle(el.nextElementSibling,'::before');
    const hover=el=>el.matches(':hover')&&!el.matches(':focus')&&win.matchMedia('(hover:hover) and (pointer:fine)').matches;
    const shape=el=>{const cs=win.getComputedStyle(el),b=el.getBoundingClientRect();return cs.appearance==='none'&&cs.borderTopWidth==='1px'&&cs.borderTopStyle==='solid'&&cs.borderRadius==='4px'&&b.width===20&&b.height===20;};
