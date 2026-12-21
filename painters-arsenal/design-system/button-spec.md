@@ -2,6 +2,8 @@
 
 **Status:** approved; implemented in development PR #3, not deployed. **Baseline:** v0.5.0 plus nickname hotfix. **Scope:** component audit A3–A5. The 32 / 40 / 44px sizing and 12 / 12 / 16px padding, variants and interaction states are approved.
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 [Interactive review](button-review.html) · [Pinned browser preview](https://raw.githack.com/Ulverbite/painters-arsenal/c15736eb885f314b8f841d8207e413cca2f47f37/painters-arsenal/design-system/button-review.html) · [Component audit](component-audit.md)
 
 ## 1. Existing implementation
