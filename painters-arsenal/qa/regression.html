@@ -181,25 +181,49 @@ async function checkboxAppearanceRegression(){
  const rgb=hex=>{const h=hex.trim().replace('#','');return 'rgb('+[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')';};
  for(const theme of ['dark','light']){
   fresh({[C]:'decline',[T]:theme});size(app,1280,850);await load(app);
-  if(w(app).matchMedia('(forced-colors:active)').matches){pass('Checkbox surface check skipped in forced-colors mode (native appearance intended)');return;}
+  if(w(app).matchMedia('(forced-colors:active)').matches){
+   const cb=$(app,selector);check(w(app).getComputedStyle(cb).appearance!=='none','Forced-colors native fallback');
+   click(app,label);await until(()=>$(app,selector).checked,'Forced-colors native checkbox toggle');
+   check(w(app).getComputedStyle($(app,selector).nextElementSibling,'::before').content==='none','Forced-colors duplicate mark');
+   pass('Forced-colors: native appearance, no decorative checkmark and label toggle (custom surface tests skipped)');return;
+  }
   for(const width of [320,390,1280]){
    await resize(app,width,850);
    const win=w(app),cb=$(app,selector);cb.blur();
    const field=win.getComputedStyle($(app,'#search')),s=win.getComputedStyle(cb),r=cb.getBoundingClientRect(),target=$(app,label).getBoundingClientRect();
    const context=theme+' '+width;
-   check(!cb.checked&&s.appearance==='none'&&s.backgroundColor===field.backgroundColor&&s.boxShadow===field.boxShadow,'Unchecked field surface '+context);
-   check(s.borderTopWidth==='1px'&&s.borderTopStyle==='solid'&&s.borderRadius==='4px'&&[rgb(s.getPropertyValue('--checkbox-border')),rgb(s.getPropertyValue('--ink-secondary'))].includes(s.borderTopColor),'Unchecked edge '+context);
-   cb.focus();check(win.getComputedStyle(cb).borderTopColor===rgb(s.getPropertyValue('--focus-ring')),'Unchecked focused edge '+context);cb.blur();
+   const token=name=>rgb(s.getPropertyValue(name));
+   const mark=el=>win.getComputedStyle(el.nextElementSibling,'::before');
+   const hover=el=>el.matches(':hover')&&!el.matches(':focus')&&win.matchMedia('(hover:hover) and (pointer:fine)').matches;
+   const shape=el=>{const cs=win.getComputedStyle(el),b=el.getBoundingClientRect();return cs.appearance==='none'&&cs.borderTopWidth==='1px'&&cs.borderTopStyle==='solid'&&cs.borderRadius==='4px'&&b.width===20&&b.height===20;};
+   check(cb.type==='checkbox'&&cb.hasAttribute('aria-label'),'Native checkbox semantics '+context);
+   check(!cb.checked&&shape(cb)&&s.backgroundColor===field.backgroundColor&&s.boxShadow===field.boxShadow&&mark(cb).content==='none','Unchecked field surface '+context);
+   check(s.borderTopColor===token(hover(cb)?'--ink-secondary':'--checkbox-border'),'Unchecked edge '+context);
+   cb.focus();check(win.getComputedStyle(cb).borderTopColor===token('--focus-ring'),'Unchecked focused edge '+context);cb.blur();
    const minTarget=width<=820||win.matchMedia('(pointer:coarse)').matches?44:32;
    check(r.width===20&&r.height===20&&target.width>=minTarget&&target.height>=minTarget,'Checkbox size/target '+context);
    const g=geometry(app);check(g.doc<=g.client+1&&!g.overflow.length,'Checkbox layout '+context);
+
+   // Reserved states: inspect paint on the real component without firing an app change.
+   cb.indeterminate=true;
+   const mixed=mark(cb);check(shape(cb)&&s.backgroundColor===token(hover(cb)?'--action-hover':'--state-owned')&&mixed.content!=='none'&&mixed.width==='10px'&&mixed.height==='2px'&&mixed.backgroundColor===token('--action-ink')&&mixed.pointerEvents==='none','Indeterminate mark '+context);
+   cb.indeterminate=false;cb.disabled=true;
+   check(shape(cb)&&s.backgroundColor===token('--ctrl-bg')&&s.borderTopColor===token('--line-card')&&s.boxShadow==='none'&&mark(cb).content==='none','Disabled unchecked '+context);
+   cb.checked=true;check(shape(cb)&&s.backgroundColor===token('--ctrl-bg')&&mark(cb).content!=='none'&&mark(cb).borderBottomColor===token('--disabled-ink'),'Disabled checked '+context);
+   cb.checked=false;cb.disabled=false;
+
    click(app,label);await until(()=>$(app,selector).checked&&stat(app,'owned')==='1','Check via label '+context);
-   const checked=win.getComputedStyle($(app,selector));check(checked.appearance!=='none'&&checked.accentColor===rgb(checked.getPropertyValue('--state-owned')),'Native checked state '+context);
+   const active=$(app,selector);active.blur();const checked=win.getComputedStyle(active),glyph=mark(active),fill=token(hover(active)?'--action-hover':'--state-owned');
+   check(shape(active)&&checked.backgroundColor===fill&&checked.borderTopColor===fill&&checked.boxShadow==='none','Checked geometry and fill '+context);
+   check(glyph.content!=='none'&&glyph.width==='7px'&&glyph.height==='11px'&&glyph.borderRightWidth==='2px'&&glyph.borderBottomWidth==='2px'&&glyph.borderBottomColor===token('--action-ink')&&glyph.pointerEvents==='none','Themed CSS checkmark '+context);
+   active.focus();check(win.getComputedStyle(active).borderTopColor===token('--focus-ring'),'Checked focused edge '+context);
+   const ring=win.getComputedStyle(active.closest('label'),'::after');
+   if(active.matches(':focus-visible')&&win.CSS.supports('selector(:has(input:focus-visible))'))check(ring.borderRadius==='4px'&&ring.borderTopWidth==='2px'&&ring.width==='30px'&&ring.height==='30px','Rounded focus-visible ring '+context);
    click(app,label);await until(()=>!$(app,selector).checked&&stat(app,'owned')==='0','Uncheck via label '+context);
-   check(win.getComputedStyle($(app,selector)).appearance==='none','Unchecked style restores '+context);
+   check(shape($(app,selector))&&mark($(app,selector)).content==='none','Unchecked style restores without mark '+context);
   }
  }
- pass('Checkbox surface and native checked state: 6 theme/viewport combinations; label toggling, focus border, 20px indicator and 32/44px targets');
+ pass('Checkbox: standardized checked/unchecked and reserved mixed/disabled states, six theme/viewport combinations; label toggling, 20px/4px geometry, themed glyph, focus border and 32/44px targets');
 }
 
 async function renderEquivalence(ids){
@@ -217,8 +241,8 @@ async function renderEquivalence(ids){
    placeholder:$(frame,'#search').placeholder,theme:doc.documentElement.dataset.theme,
    boxes:[...doc.querySelectorAll(geometrySelectors)].filter(e=>e.getBoundingClientRect().height>0).map(e=>{
     const r=e.getBoundingClientRect(),s=win.getComputedStyle(e);
-    return {id:e.id,className:e.className,box:[r.x+win.scrollX,r.y+win.scrollY,r.width,r.height].map(n=>Math.round(n*2)/2),// The checkbox's unchecked background, radius and inset shadow are the only intentional visual delta.
-    style:[s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight,s.color,...(e.matches('.card-index input:not(:checked):not(:indeterminate)')?['unchecked-surface','unchecked-radius','unchecked-shadow']:[s.backgroundColor,s.borderRadius,s.boxShadow])]};
+    return {id:e.id,className:e.className,box:[r.x+win.scrollX,r.y+win.scrollY,r.width,r.height].map(n=>Math.round(n*2)/2),// Only checkbox background, radius and inset/removed shadow differ intentionally from the pinned native baseline; separately asserted in checkbox QA.
+    style:[s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight,s.color,...(e.matches('.card-index input')?['checkbox-surface','checkbox-radius','checkbox-shadow']:[s.backgroundColor,s.borderRadius,s.boxShadow])]};
    })};
  }
  let n=0;
@@ -240,7 +264,7 @@ async function renderEquivalence(ids){
   }
   peer.hidden=true;
  }
- pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional unchecked checkbox surface/radius/shadow excluded; verified separately)');
+ pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional checkbox surface/radius/shadow excluded; verified separately)');
 }
 
 
