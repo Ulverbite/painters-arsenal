@@ -1,104 +1,37 @@
 'use strict';
-import {cards,records,groups,indexById,label,resolveLegacyCardId,filterCatalogue} from './catalogue.js?v=1';
-import {MAX,validObject,cleanCollectorName} from './domain-utils.js?v=1';
+import {cards,records,groups,indexById,label,filterCatalogue} from './catalogue.js?v=1';
+import {MAX,cleanCollectorName} from './domain-utils.js?v=1';
 import {tradeData,formatTradeMessage,matchTrade,parseTrade,parseTradeInput} from './trade.js?v=1';
 import {initAnalytics} from '../analytics.js?v=3';
 
-const STORAGE='painters-arsenal.collection.v1';
+import {createCollection,parseBackup} from './collection.js?v=1';
+import {STORAGE,createCollectionStorage} from './storage.js?v=1';
 const COLLECTOR_STORAGE='painters-arsenal.collector-name.v1';
 let collectorName='';
 function exportFilename(kind,name,iso,unique){const safe=cleanCollectorName(name).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/g,'');const stamp=iso.slice(0,19).replace('T','-').replace(/:/g,'')+'Z';return ['painters-arsenal',kind,safe,stamp,unique].filter(Boolean).join('-')+'.json';}
 function loadCollectorName(){try{collectorName=cleanCollectorName(localStorage.getItem(COLLECTOR_STORAGE));}catch(e){}$('collector-name').value=collectorName;}
 function saveCollectorName(){collectorName=cleanCollectorName($('collector-name').value);try{if(collectorName)localStorage.setItem(COLLECTOR_STORAGE,collectorName);else localStorage.removeItem(COLLECTOR_STORAGE);}catch(e){}renderTrade();}
 const $=id=>document.getElementById(id);
-let counts=Object.create(null), peer=null, openGroups=new Set(['base']), activeTab='catalogue';
-const count=id=>counts[id]||0;
-const spare=id=>Math.max(0,count(id)-1);
+let peer=null,openGroups=new Set(['base']),activeTab='catalogue';
 const plural=(n,s)=>n===1?s:s+'s';
-function parseBackup(data){
- if(!validObject(data)||data.type!=='painters-arsenal-collection'||data.version!==1||!validObject(data.counts))throw Error('Not a supported collection backup (version 1).');
- const clean=Object.create(null);
- for(const [oldId,n] of Object.entries(data.counts)){
-  const id=resolveLegacyCardId(oldId);
-  if(!records.has(id))throw Error('Unknown card ID: '+id+'. Use the same catalogue version.');
-  if(!Number.isSafeInteger(n)||n<0||n>MAX)throw Error('Invalid copy count for '+id+'.');
-  if(n)clean[id]=Math.max(clean[id]||0,n);
- }return clean;
-}
-function snapshot(){return {type:'painters-arsenal-collection',version:1,counts:{...counts}};}
-
-let lastRaw=null,hasReadStorage=false,unsaved=false,storageIssue='',recoveryRaw=null;
-function storageStatus(issue){
- storageIssue=issue;
- const message=issue==='unreadable'?'Unreadable saved collection — use recovery notice above':issue==='conflict'?'Collection changed in another tab — Backup your unsaved edits before reloading or restoring':issue==='unavailable'||unsaved?'Not saved — use Backup':'Stored on this device';
+const collection=createCollection();
+const {count,spare,stats,snapshot}=collection;
+function renderStorageStatus({message,warningVisible,recoveryVisible}){
  $('save-state').textContent=message;
- const warning=$('storage-warning');warning.hidden=issue==='unreadable'||!(issue==='conflict'||issue==='unavailable'||unsaved);
- warning.textContent=warning.hidden?'':message;
- $('storage-recovery').hidden=recoveryRaw===null;
+ const warning=$('storage-warning');warning.hidden=!warningVisible;
+ warning.textContent=warningVisible?message:'';
+ $('storage-recovery').hidden=!recoveryVisible;
 }
-function refreshStored(){
- let raw;
- try{raw=localStorage.getItem(STORAGE);}catch(e){storageStatus(recoveryRaw!==null?'unreadable':'unavailable');return storageIssue;}
- let parsed;
- try{parsed=raw===null?Object.create(null):parseBackup(JSON.parse(raw));}
- catch(e){recoveryRaw=raw;storageStatus('unreadable');return storageIssue;}
- recoveryRaw=null;
- if(unsaved&&raw!==(hasReadStorage?lastRaw:null)){storageStatus('conflict');return storageIssue;}
- if(!unsaved&&(!hasReadStorage||raw!==lastRaw))counts=parsed;
- lastRaw=raw;hasReadStorage=true;storageStatus('');return '';
-}
-function save(){
- try{
-  const raw=localStorage.getItem(STORAGE);
-  if(raw!==(hasReadStorage?lastRaw:null)){unsaved=true;storageStatus('conflict');return false;}
-  const next=JSON.stringify(snapshot());localStorage.setItem(STORAGE,next);
-  lastRaw=next;hasReadStorage=true;unsaved=false;recoveryRaw=null;storageStatus('');
-  $('save-state').textContent='Saved on this device';return true;
- }catch(e){unsaved=true;storageStatus('unavailable');return false;}
-}
-function load(){refreshStored();}
-function withCollectionLock(work){
- if(typeof navigator!=='undefined'&&navigator.locks&&typeof navigator.locks.request==='function'){
-  return navigator.locks.request(STORAGE,()=>work()).catch(()=>notify('Collection update failed. Please try again or use Backup.',true));
- }
- return work();
-}
-function editCount(id,action,checked){
- if(!records.has(id))return;
- return withCollectionLock(()=>{
-  const issue=refreshStored();
-  if(issue==='unreadable'||issue==='conflict'){render();notify(issue==='unreadable'?'Saved collection could not be read. Use the recovery options or Restore.':'Collection changed elsewhere. Back up your unsaved edits before reloading or restoring.',true);return;}
-  const n=count(id);
-  if(action==='check'&&!checked&&n>1&&!confirm('Remove all '+n+' copies of this card?')){render();return;}
-  const next=Math.max(0,Math.min(MAX,action==='check'?(checked?Math.max(n,1):0):n+(action==='plus'?1:-1)));
-  if(next)counts[id]=next;else delete counts[id];
-  const ok=save();render();if(!ok)notify('Collection changes are in memory only. Use Backup to download a copy.',true);
- });
-}
-function restoreCollection(next,startFresh=false){
- return withCollectionLock(()=>{
-  const issue=refreshStored();let raw;
-  try{raw=localStorage.getItem(STORAGE);}catch(e){if(recoveryRaw!==null){notify('Cannot safely replace unreadable data while storage is unavailable.',true);return;}raw=undefined;}
-  if(startFresh&&issue!=='unreadable'){render();return;}
-  const prompt=startFresh?'Start a new empty collection? The unreadable original will be preserved for recovery.':issue==='unreadable'?'Replace the unreadable saved collection with this backup? The original will be preserved for recovery.': 'Replace your current collection with this backup?';
-  if((startFresh||Object.keys(counts).length||issue==='conflict'||issue==='unreadable')&&!confirm(prompt)){render();return;}
-  if(raw!==undefined){
-   try{
-    if(localStorage.getItem(STORAGE)!==raw){refreshStored();render();notify('Saved data changed during recovery. Please try again.',true);return;}
-    if(issue==='unreadable'&&raw!==null){localStorage.setItem(STORAGE+'.recovery.'+Date.now(),raw);}
-   }catch(e){notify('Could not preserve the original saved data. Nothing was replaced.',true);return;}
-   lastRaw=raw;hasReadStorage=true;
-  }
-  counts=next;unsaved=true;const ok=save();render();
-  notify(ok?(startFresh?'New collection started. Original data preserved.':'Collection restored.'):'Collection restored in memory only. Use Backup to download a copy.',!ok);
- });
-}
+const storage=createCollectionStorage({
+ collection,getStorage:()=>localStorage,getLocks:()=>navigator.locks,
+ confirmAction:message=>confirm(message),onStatus:renderStorageStatus,onChange:render,onNotice:notify
+});
+const {refreshStored,editCount,restoreCollection}=storage;
 // Only a scrollable notification enters the keyboard tab order.
 const notice=$('notice');
 function updateNoticeScrollAccess(){if(!notice.hidden&&notice.scrollHeight>notice.clientHeight+1)notice.tabIndex=0;else notice.removeAttribute('tabindex');}
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(updateNoticeScrollAccess);observer.observe(notice);}else window.addEventListener('resize',updateNoticeScrollAccess);
 let noticeTimer;function notify(message,error=false){clearTimeout(noticeTimer);notice.hidden=!message;notice.textContent=message;notice.classList.toggle('error',error);updateNoticeScrollAccess();if(message&&!error)noticeTimer=setTimeout(()=>{notice.hidden=true;updateNoticeScrollAccess();},3500);}
-function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
 function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('progress-ring-circle').dataset.empty=String(s.owned===0);$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function stepperIcon(action){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');for(const [key,value] of Object.entries({width:'16',height:'16',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);path.setAttribute('d',action==='plus'?'M8 3v10M3 8h10':'M3 8h10');svg.append(path);return svg;}
@@ -122,8 +55,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-acti
 $('sets').addEventListener('change',e=>{const b=e.target;if(b.dataset.action==='check')editCount(b.dataset.card,'check',b.checked);});
 $('search').addEventListener('input',renderCatalogue);$('set-filter').addEventListener('change',renderCatalogue);$('status-filter').addEventListener('change',renderCatalogue);
 for(const b of document.querySelectorAll('[data-tab]')){b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});}
-$('backup').onclick=()=>{refreshStored();render();if(storageIssue==='unreadable'&&!unsaved){notify('Use Download original data in the recovery notice to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection');};
-$('download-recovery').onclick=()=>{if(recoveryRaw!==null)downloadText(recoveryRaw,'painters-arsenal-recovery-'+Date.now()+'.json');};
+$('backup').onclick=()=>{refreshStored();render();if(storage.issue==='unreadable'&&!storage.unsaved){notify('Use Download original data in the recovery notice to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection');};
+$('download-recovery').onclick=()=>{if(storage.recoveryRaw!==null)downloadText(storage.recoveryRaw,'painters-arsenal-recovery-'+Date.now()+'.json');};
 $('reset-recovery').onclick=()=>restoreCollection(Object.create(null),true);$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>restoreCollection(parseBackup(data)),'Restore failed: ');
 $('export-trade').onclick=()=>exportFile(tradeData(count),'trade');async function copyTradeMessage(){
  const t=$('share-text');
@@ -161,7 +94,7 @@ function syncSearchPlaceholder(){
 if(compactSearch.addEventListener)compactSearch.addEventListener('change',syncSearchPlaceholder);
 else if(compactSearch.addListener)compactSearch.addListener(syncSearchPlaceholder);
 syncSearchPlaceholder();
-load();window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){refreshStored();render();}});loadCollectorName();$('collector-name').addEventListener('input',saveCollectorName);$('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});switchTab('catalogue');render();
+refreshStored();window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){refreshStored();render();}});loadCollectorName();$('collector-name').addEventListener('input',saveCollectorName);$('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});switchTab('catalogue');render();
 
 // Consent is initialized after rendering; only the reload-safety predicate crosses the boundary.
-initAnalytics(()=>!unsaved&&!peer&&!$('other-trade-input')?.value?.trim());
+initAnalytics(()=>!storage.unsaved&&!peer&&!$('other-trade-input')?.value?.trim());
