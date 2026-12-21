@@ -159,6 +159,9 @@ async function renderEquivalence(ids){
   for(const frame of [app,peer]){click(frame,'#tab-compare');input(frame,'#other-trade-input',JSON.stringify(data));click(frame,'#btn-run-compare');}
   for(const width of [320,390,1280]){
    await resize(app,width,850);await resize(peer,width,850);
+   // MediaQueryList change events are asynchronous; compare only after both labels settle.
+   const expectedPlaceholder=width<=820?'Search cards':'Search cards or artists...';
+   await until(()=>[app,peer].every(frame=>w(frame).innerWidth===width&&$(frame,'#search').placeholder===expectedPlaceholder),'Responsive placeholder '+theme+' '+width);
    for(const view of ['catalogue','share','compare']){
     click(app,'#tab-'+view);click(peer,'#tab-'+view);await pause(50);
     const a=snapshot(app),b=snapshot(peer);
