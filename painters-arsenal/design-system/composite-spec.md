@@ -20,7 +20,7 @@ Shared layout: Catalogue and overview use responsive foundation grid and existin
 
 ## 2. Proposed common contract
 
-Do not change any approved typography **sizes**, colors, radii, elevation, button/field/badge/stepper geometry or state semantics. One intentional hierarchy change maps Trade Match headings from P3 13px Medium to the already approved H3 16px Semibold (Space Grotesk); existing state-owned foreground remains. No new size, radius, shadow or color primitive.
+Do not introduce a typography size outside the approved scale or change colors, radii, elevation, button/field/badge/stepper geometry or state semantics. One intentional hierarchy change maps Trade Match headings from P3 13px Medium to the already approved H3 16px Semibold (Space Grotesk); existing state-owned foreground remains. No new size, radius, shadow or color primitive.
 
 | Layout property | Proposed |
 | --- | --- |
@@ -34,8 +34,8 @@ Do not change any approved typography **sizes**, colors, radii, elevation, butto
 ### Component-specific refinements
 
 - Stat Card: top-align the label/value stacks in a shared grid row, vertically center the existing completion ring. Preserve the narrow ≤350 layout; allow large numeric values to wrap, never shrink.
-- Recipe Card: preserve 16px separation between header/footer, 4px title-to-artist, 8px header/footer control gap, the current 112px minimum (layout guardrail, not spacing scale), grid stretch and border state. Let the title block use an adaptive 12ch flex basis and wrap long/unbroken names. Badge keeps its full content. No whole-card click/pressed/focus.
-- Surface Panel: replace unexplained 53px minimum header with calculated Medium button height + 12px inset + 1px separator. Allow content to grow and action to wrap right-aligned; count remains neutral. Keep list max-height 520px (scroll-region constraint, not spacing primitive).
+- Recipe Card: preserve 16px separation between header/footer, 4px title-to-artist, 8px header/footer control gap, the current 112px minimum (layout guardrail, not spacing scale), grid stretch and border state. Let the title block use an adaptive 12ch flex basis and wrap long/unbroken names. Badge keeps its full content and right alignment when it wraps. No whole-card click/pressed/focus.
+- Surface Panel: replace unexplained 53px minimum header with calculated Medium button height + 12px inset + 1px separator. Allow content to grow and action to wrap right-aligned so heading and neutral count can remain together. Keep list max-height 520px (scroll-region constraint, not spacing primitive).
 - Compact Row: info grows from a content-based 12ch basis; stepper/Add never compress; wrap the action to the right of a second line when required. Short rows share minimum rhythm, long rows expand; exact alignment is not forced across unrelated content. No whole-row hover or click.
 - Trade Box: shared panel padding and gaps; retain existing control identities and labels. Action clusters may wrap; no invented busy state or sticky footer.
 - Trade Match: title 16px H3, 8px label/count gap, wrap long content; chips remain noninteractive and fit within panel width. Match count measures distinct titles, not quantities.
@@ -46,3 +46,8 @@ Do not change any approved typography **sizes**, colors, radii, elevation, butto
 Review typical, empty, complete and stress fixtures in both themes and at 320, 390, 540, 820 and 1280px in the visual review. Stress fixture uses 59/60 distinct owned titles at 999999 copies per owned title, exceptionally long title/artist, a 6-digit spare badge and stepper, long match names, counts 0 / 1 / 59 / 60. All quantities are illustrative, no user collection. Use the existing application controls and no fake runtime interactions in the review.
 
 After explicit approval: implement the scoped proposal as shared runtime CSS and aliases; consolidate redundant overrides; retain all IDs, semantics, focus recovery, native confirmation, read-only vs editable state, storage/trade logic. Update token documentation, visual style guide, audit, PR, and run actual-app QA with 320/360/390/540/820/1280px × themes × views, empty, populated, maximum values, long names, real focus, add/copy/restore/compare and no measured horizontal overflow. Physical-device regression remains before merge. No production changes or merge on this proposal alone.
+
+## 4. Proposal preview QA (not the runtime app)
+
+- [Verified interactive before/after preview](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html) uses pinned v0.9.0 stylesheet, fonts and semantic tokens. All four scenarios (typical, empty, complete, stress) × both themes × 320/390/540/820/1280px × current/proposed were measured: 80 specimens. All proposed cases had the expected width/theme/scenario, panel padding and 16px match heading; fonts loaded. No measured horizontal overflow in document or checked component bounds on either side. At 320px with the stress fixture, the first compact row was 233px high in current and 140px high proposed (40% reduction); the proposed action reflows beneath the long title/artist, and count stays with the panel heading when its Copy action wraps. Dark and light stress views inspected visually.
+- Preview is not an app regression or accessibility certification; action controls are illustrative. No source changes to runtime CSS/JS and no merge. Confirm before implementation and verify the actual app afterward.
