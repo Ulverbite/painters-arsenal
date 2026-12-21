@@ -1,6 +1,6 @@
 # Component & interaction-state audit — Painters Arsenal
 
-**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select, Textarea, Tabs, Filter Chips, Checkbox, Quantity Stepper, Badges & Progress Indicators changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 20 December 2026.
+**Status:** source inventory against production v0.5.0 plus the nickname patch. Button, Icon Button, Link, Input, Select, Textarea, Tabs, Filter Chips, Checkbox, Quantity Stepper, Badges & Progress Indicators and Composite Components changes are approved and implemented on the development branch. Other families remain under review. **Review date:** 21 December 2026.
 
 Sources: [application markup and render functions](../index.html), [shared CSS](../styles.css), [tokens](tokens.css), [analytics UI controller](../analytics.js), [existing style guide](style-guide.html), [Privacy notice](../privacy.html). Production tracker baseline: merge commit `1417ab3f46f8d51488feab2aed789a840ce4a958`. [Interactive component audit](component-audit.html) uses the same CSS and tokens with isolated, illustrative data; it does not read or write collection storage or send analytics.
 
@@ -58,6 +58,8 @@ States listed below are present in actual source or native controls; gaps are id
 
 ### Panel and trade patterns (5)
 
+**Approved and implemented:** [Composite Components v0.10.0](composite-spec.md). Shared 24/20/16px panel padding, 20/12px grid gap, 16px match headings and content-sized compact rows; this table records original baseline behavior. Runtime QA is documented in the specification.
+
 | ID | Component / source | Current variants and data states | Existing interactions | Audit gap / recommendation |
 | --- | --- | --- | --- | --- |
 | D1 | **Surface panel + header/list** — `.surface-panel`, `.panel-head`, `.compact-list` | Spares panel (count, Copy list), Missing panel (count); populated/empty/scrollable, max list height 520px | Scroll, copy action, focus recovery after row removal | Not interactive card; audit keyboard scrolling and last-row removal. |
@@ -108,7 +110,7 @@ Legacy/unrendered styles include the brand monogram, selected-navigation count b
 2. **Form controls:** unify focus-border/ring approach; document editable/read-only/filled/placeholder; review error/disabled patterns only for meaningful actual use. Review 16px mobile text and native selector/file behavior.
 3. **Selection and collection controls:** [v0.8.0 approved specification](selection-spec.md) · [before/after interactive review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html). Implemented: 40/44px tabs and filters, 20px native checkbox with 44px touch label and rounded 4px focus ring, 32/44px stepper; distinct Selected vs Pressed. See specification for implementation QA.
 4. **Badges & progress:** [v0.9.0 approved and implemented](badge-progress-spec.md).
-5. **Composite collection/trade components:** [v0.10.0 proposed specification](composite-spec.md) · [verified before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Covers card, stat, panel, compact row, trade box, match result and empty states. Awaiting approval; no runtime changes.
+5. **Composite collection/trade components:** [v0.10.0 approved specification](composite-spec.md) · [verified before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Covers card, stat, panel, compact row, trade box, match result and empty states. Implemented; 60 initial app geometry cases and 36 repeated cases after the compact-row correction. Actual functional QA documented in specification.
 6. **Feedback and privacy:** persistent error toast, storage recovery discoverability, analytics dialog coexistence/keyboard/focus; check secondary privacy page foundations separately.
 
 For each family record anatomy, variants, state behavior, dimensions, token mapping, keyboard contract, responsive examples and usage. Approve proposals before changing any runtime CSS or JavaScript. Review both themes and desktop/mobile (including 320px and physical touch devices). Preserve collection and trade logic, local persistence, analytics consent and native confirmations.
