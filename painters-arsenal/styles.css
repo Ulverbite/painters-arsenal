@@ -524,6 +524,7 @@ button {
 }
 
 .compact-row {
+  flex:0 0 auto; /* Never compress wrapped content inside the scrollable compact-list. */
   display: flex;
   align-items: center;
   justify-content: space-between;
