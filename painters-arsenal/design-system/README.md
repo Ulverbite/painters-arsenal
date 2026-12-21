@@ -6,6 +6,8 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 
 **Unreleased maintenance:** the unchecked checkbox shares the input field surface and inset shadow; its existing semantic border token remains stronger than the field edge for visibility at 20px. Native checked rendering, keyboard focus, touch targets and collection behavior are unchanged. See [selection spec](selection-spec.md).
 
+**Unreleased startup recovery:** before the first successful catalogue render, display a shared surface panel with a loading status, withholding collection statistics and controls. On a module-load failure or a 12-second initialization timeout, retry automatically once per tab/path when online and session storage is available; if unsuccessful, show a persistent retry action. The guard does not change collection data or preferences. The normal application layout is unchanged after readiness.
+
 ## Start here
 
 - [Visual style guide](style-guide.html) — theme-switchable examples using the same CSS as the application. Open via a local web server (not GitHub's file viewer).
