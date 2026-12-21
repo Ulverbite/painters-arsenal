@@ -39,8 +39,8 @@ painters-arsenal/
     app.js                  # composition, initialization and event bindings
     catalogue.js            # data, stable IDs, ordering, filtering (done)
     domain-utils.js         # shared limits/validation (done)
-    collection.js           # collection state and pure operations
-    storage.js              # persistence, transaction, recovery
+    collection.js           # collection state and pure operations (done)
+    storage.js              # persistence, transaction, recovery (done)
     trade.js                # trade format, parsing and matching (done)
     render.js               # DOM rendering and focus restoration
     browser-io.js           # downloads, file import, clipboard
@@ -57,7 +57,7 @@ Names are a proposed direction, not a requirement for a file per responsibility.
 
 1. **Extraction (done):** exact source equivalence and full current-checkout regression.
 2. **Pure domain modules (done):** catalogue, normalization, validation, trade calculations; add deterministic tests comparing baseline and newly extracted behavior. Preserve 60 catalogue IDs, order and backup alias mapping.
-3. **State and persistence:** isolate mutations, locking and storage recovery; re-run failure, cross-tab, and real backup/restore tests. No format/key change.
+3. **State and persistence (done):** isolate mutations, locking and storage recovery; re-run failure, cross-tab, and real backup/restore tests. No format/key change.
 4. **UI and browser adapters:** isolate rendering, events, feedback and import/export with explicit dependencies. Preserve accessibility, keyboard focus, native controls, and clipboard fallback.
 5. **Bootstrap and final QA:** verify both themes, mobile and desktop, native file picker/download/clipboard, cache behavior, privacy/consent. Review PR before merging. Do not promote the Design System version for a code-only refactor.
 
@@ -106,3 +106,54 @@ The comparator requires the exact trusted phase 1 blob SHA before evaluating the
 [Run the phase 2 browser QA](https://raw.githack.com/Ulverbite/painters-arsenal/90afe00e2ab52ce37f6ed507d9002211c59075cf/painters-arsenal/qa/regression.html) · [normal app preview](https://raw.githack.com/Ulverbite/painters-arsenal/90afe00e2ab52ce37f6ed507d9002211c59075cf/painters-arsenal/). The 25-group test includes the 24 prior groups and a new explicit reload-safety group. Long-error scroll stress uses the public Restore validation path, not a global notify function. Fixture substitutes browser storage, clipboard, downloads and confirmations; live analytics is blocked and no production data is used. Physical mobile QA, native file picker/download/clipboard, independent browser coverage, production module cache/MIME and performance verification remain final release gates.
 
 **Next:** phase 3 — isolate collection mutations and persistent storage/locking/recovery with explicit state APIs. PR #4 remains draft and production unchanged.
+
+## Phase 3 — Collection and Storage (completed on development branch)
+
+**Runtime tested:** `4e958eae6f764dc2b03c2fcac3b6aed8f4c5e208` (2026-12-21).
+
+### Boundaries
+
+- `js/collection.js` (40 lines): pure factory for private collection counts, validated backup v1 parsing (legacy aliases preserved), bounded edit operations, snapshot, statistics and spare quantities. Replacement validates and defensively copies all data; callers cannot mutate state via a snapshot. No DOM, localStorage or browser dependencies.
+- `js/storage.js` (115 lines): collection persistence, read/write/compare, conflict/unsaved state, Web Locks, Restore and preservation of unreadable originals. Injects collection, storage getter, lock provider, confirmation, clock and status/change/notice adapters; no DOM or direct browser-global dependencies. The same key `painters-arsenal.collection.v1`, backup type/version and raw serialization remain in use.
+- `js/app.js` (100 lines, down from 167 in phase 2 and 334 in phase 1): binds browser APIs, renders storage state, listens for storage events and connects the service to Backup/Restore and existing consent reload guard. Collector nickname and theme preference access remains in the controller for the later preferences phase. No change to trade, catalogue, style or privacy policy. Entry point bumped to `app.js?v=3`.
+- Explicitly retained synchronous fallback when Web Locks are unavailable, with reread and raw comparison. When a lock request is rejected or throws, fail closed with the existing error notice rather than writing without a lock. A fallback without Web Locks is **not** an atomic cross-tab transaction, and unrelated clients ignoring locks may still race.
+
+### Intentional safety hardening (not just extraction)
+
+1. **Restore race:** the original procedure classified data during refresh, then read the raw value again before confirmation. If the second read differed, the original code could use stale validation/confirmation decisions and overwrite new unreadable bytes. In a disposable-memory reproduction phase 2 overwrote that new raw value. Phase 3 records the classified raw value and aborts before confirmation if the second successful read differs (including first-read failure/second-read recovery). Existing post-confirmation and pre-save raw checks remain. The UI offers the newer recovery data when unreadable; retry is explicit.
+2. **Recovery key collision:** preservation must never replace a previously saved unreadable original. Existing timestamp keys are unchanged; when a key is already occupied use an unused `.1`, `.2` etc. suffix. Failure to preserve original aborts before collection replacement.
+3. **Lock errors:** synchronous exceptions as well as asynchronous lock rejection report failure without performing a collection mutation.
+
+Normal operation, all user-facing messages and formats otherwise remain equivalent; no migration of collection or trade data. Existing recovery records are not rewritten.
+
+### Phase 3 QA
+
+| Check | Result |
+| --- | --- |
+| New Collection/Storage tests (Node 24) | 30/30 PASS |
+| Existing Catalogue/Trade tests | 11/11 PASS |
+| Full unit suite | 41/41 PASS |
+| Phase 2 comparison: 24 collection patterns, 60 edits each, plus load/restore cancel/confirm/external refresh/unreadable recovery | 1,584 ordinary state transitions identical (snapshots, statistics, raw bytes, UI status, callbacks) |
+| Targeted phase 2 defect reproduction | old code overwrites new corrupt bytes; new code aborts and retains raw |
+| Current-checkout regression (cloud Chromium) | 30/30 groups PASS |
+| Responsive app, feedback and Privacy geometries | 108/108 PASS |
+| Additional browser groups | pre-confirmation read race/intermittent read, post-confirmation race, both recovery-write failure paths, simultaneous iframe edits, native localStorage/Web Locks |
+| Native browser storage and locks | real localStorage in random QA namespace, real Web Locks, 3 concurrent operations, exact saved quantities, readback; test keys cleaned |
+| Native Backup/Restore smoke (normal pinned preview, disposable 33/60 fixture) | actual JSON download: v1, 33 titles / 36 copies / 3 spares; add one copy to 37/4; actual file chooser import of downloaded backup, native confirmation, Restore success; reload 36/3; second native download verifies identical counts and type/version |
+| Source verification | all seven phase 3 runtime/test files match locally prepared text; visual and other domain files unchanged |
+
+Run from `painters-arsenal/` (Node 22+, tested with 24):
+
+```sh
+node --test qa/*.test.mjs
+git show 6801ad5d97a1b644d0640f04409c794034d76c1c:painters-arsenal/js/app.js > /tmp/pa-phase2-app.js
+node qa/compare-collection-baseline.mjs /tmp/pa-phase2-app.js
+```
+
+The comparator requires the exact trusted phase 2 blob SHA before evaluating original collection/storage code in an isolated VM. Test cases use generated data only. Browser regression uses synthetic shared state, explicit injected failure/race scenarios, substituted confirmations, clipboard and intercepted downloads. A separate real localStorage/Web Locks test uses disposable namespaced test keys. Native file picker and restoration were tested only on the known disposable preview fixture, never production.
+
+[Run phase 3 QA](https://raw.githack.com/Ulverbite/painters-arsenal/4e958eae6f764dc2b03c2fcac3b6aed8f4c5e208/painters-arsenal/qa/regression.html) · [normal preview](https://raw.githack.com/Ulverbite/painters-arsenal/4e958eae6f764dc2b03c2fcac3b6aed8f4c5e208/painters-arsenal/).
+
+**Remaining release gates:** actual clipboard on final candidate, physical mobile QA and independent browser coverage, functional/visual review of final UI adapter separation, production host module MIME/cache verification. Live analytics intentionally not tested. No claim of atomic behavior without Web Locks, no production data touched.
+
+**Next:** phase 4 — UI rendering, browser I/O, preferences, feedback, and interaction wiring. PR #4 remains draft; `main` and stable Design System tag are unchanged.
