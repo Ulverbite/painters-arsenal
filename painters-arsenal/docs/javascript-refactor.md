@@ -193,4 +193,55 @@ The render comparator initially detected unequal iframe viewports (320 vs 316 px
 
 [Run Phase 4 QA](https://raw.githack.com/Ulverbite/painters-arsenal/42f3686608dcd3bbd98d0e51556b855dee7657c0/painters-arsenal/qa/regression.html) · [normal preview](https://raw.githack.com/Ulverbite/painters-arsenal/42f3686608dcd3bbd98d0e51556b855dee7657c0/painters-arsenal/).
 
-**Remaining release gates (Phase 5):** physical mobile QA in Safari/Brave and independent browser coverage (Firefox/Safari where available), final integration review and static host module MIME/cache verification on deployment. No live analytics verification stated. PR #4 remains draft; no merge or change to production without explicit approval.
+**Next phase:** final integration review, physical mobile QA and preview/deployment host checks. No change to production without explicit approval.
+
+
+## Phase 5 — release candidate QA and integration review (2026-12-21)
+
+The Phase 4 runtime files, HTML, CSS, fonts, catalogue and contracts have **not changed** in Phase 5. Only test coverage and this documentation were updated. The final candidate is on `refactor/javascript`; `main` is still the approved Design System v1.0.0 baseline.
+
+### Architecture and dependency rules
+
+- Entry point: `index.html` loads `js/app.js?v=4` (39 lines). It composes 11 other runtime modules including separate `analytics.js`. No build step, framework, third-party library or package dependency is required to run the tracker.
+- `catalogue.js` and `domain-utils.js` are dependency-free. `collection.js` and `trade.js` depend on domain leaves. `storage.js` uses domain state and injected storage/lock/confirmation/callback adapters.
+- `render.js`, `browser-io.js`, `preferences.js`, `feedback.js` and `interactions.js` are presentation/browser adapters; services are injected by `app.js`. `analytics.js` maintains the opt-in boundary and injected reload guard.
+- `qa/architecture.test.mjs` enforces local versioned module references, reachability, no cycles, one version per imported module, allowed dependency directions and importability of non-entry modules in a DOM-free Node environment. The guard follows this project's static-import convention, not a general-purpose JavaScript parser.
+- When changing a module, increment its import URL version **in every importer**, propagate version changes recursively through all affected ancestor importers, and increment the entry URL in `index.html` if affected. All references to the same module must resolve to a single versioned URL. Deploy the complete application tree, not individual stale script files.
+
+### Final QA
+
+| Check | Result |
+| --- | --- |
+| Unit suite (Node 24) | 61/61 PASS (5 new architectural tests) |
+| Full regression on preview (Chromium) | 35/35 groups PASS |
+| Responsive app, feedback and Privacy geometries | 108/108 PASS |
+| Pinned Phase 3 vs final runtime render | 18/18 exact dynamic DOM, trade text, responsive labels, computed styles and component rectangles at 0.5 CSS px |
+| Compatibility fallback test | PASS: Web Locks absent (sequential edit/Backup/Restore/reload), legacy matchMedia addListener, resize-event notice scroll focus |
+| HTTP assets | 12/12 versioned module graph URLs served successfully with JavaScript MIME on GitHack preview |
+| Preview cache headers | `max-age=60, public, stale-while-revalidate=60, stale-if-error=604800` (preview only, not production) |
+| Native clipboard, file export/Restore | PASS in Phase 4; same runtime in Phase 5 |
+| Physical iPhone Safari & Brave | PASS — Andrej confirmed add/edit, Backup → Restore, Copy message, Compare and theme switching in both browsers |
+| Additional browser | Chromium automated; Safari physical cross-engine validation; Firefox not separately run |
+
+An initial visual regression run sampled a responsive placeholder before both asynchronous media-query updates had completed. The harness now explicitly waits for the viewport and both expected placeholder values before comparison. The app code was unchanged. Web Locks fallback does not guarantee atomic concurrent writes. Mobile browser results are user-reported manual QA, not an automated cross-browser run. Live analytics delivery is not verified; no telemetry is sent by regression fixtures.
+
+Run locally (Node 22+):
+```sh
+cd painters-arsenal
+node --test qa/*.test.mjs
+```
+
+[Final regression](https://raw.githack.com/Ulverbite/painters-arsenal/75ad178dbe70891c3adc01fc3ac2d3cdca9c4fe0/painters-arsenal/qa/regression.html) · [Final application preview](https://raw.githack.com/Ulverbite/painters-arsenal/75ad178dbe70891c3adc01fc3ac2d3cdca9c4fe0/painters-arsenal/)
+
+### Release gate and production smoke checklist
+
+- [x] Architecture and source review; no external runtime dependencies or circular module imports.
+- [x] Final unit, browser, responsive and compatibility regression.
+- [x] Native Backup/Restore and clipboard using disposable preview data; physical Safari and Brave QA.
+- [x] Preview host module HTTP/MIME/cache inspection.
+- [ ] Explicit approval to merge PR #4 into `main`.
+- [ ] After deployment, visit the production URL on a fresh page, confirm `app.js?v=4` and the full 12-module graph actually load with correct HTTP status and JavaScript MIME. Inspect production cache headers; do not infer them from GitHack. Check cold and warm reloads.
+- [ ] Production smoke: catalogue 60 cards, filters/tabs, light/dark, stats, copy/export/compare and privacy consent UI. Use a disposable/isolated browser profile if testing mutations; never restore over a live collector's data. Confirm existing collection/nickname/theme persist on same production origin with no migration.
+- [ ] If a module deployment/cache regression occurs, roll back the refactor commit/PR and refresh cached assets as appropriate; leave browser data intact. Backup v1 and trade v3 formats remain backward compatible.
+
+Ready for review. No production merge/deployment performed by the Phase 5 changes.
