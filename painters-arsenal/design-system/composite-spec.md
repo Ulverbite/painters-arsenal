@@ -2,6 +2,8 @@
 
 **Status:** approved and implemented on the development branch, 21 December 2026. Original v0.9.0 baseline: `3fc558b1e0b5e8abb0996aa99fff7dc1960dc990`. [Interactive before/after review](composite-review.html) uses the frozen baseline CSS and review-only overrides inside actual-width iframes; it never accesses collection storage. The fixtures are representative (lists show selected rows).
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 ## 1. Baseline effective inventory
 
 Values below are effective source-cascade values, not superseded declarations. All large surfaces already use `bg-surface`, 1px `line-card`, radius 8 and `shadow-surface` (owned recipe border is a semantic state); compact rows and match chips use radius 6 without elevation.
