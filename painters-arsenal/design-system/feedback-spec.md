@@ -1,8 +1,8 @@
-# Feedback & System Components — v0.11.0 proposal
+# Feedback & System Components — v0.11.0
 
-**Status:** proposed for review, 21 December 2026. Runtime remains approved v0.10.0. Baseline: `d0d76a00d84518c42edd62506c3f7fb40b682993`. [Interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html) uses the pinned baseline and isolated proposal overrides. It does not access collection storage, process consent choices, send analytics, or change privacy content.
+**Status:** approved and implemented in the development branch, 21 December 2026. Original v0.10.0 baseline: `d0d76a00d84518c42edd62506c3f7fb40b682993`. [Interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html) uses the pinned baseline and isolated proposal overrides. It does not access collection storage, process consent choices, send analytics, or change privacy content.
 
-## 1. Effective inventory
+## 1. Baseline effective inventory
 
 | Family | Current source and variants | Effective geometry / typography | Finding |
 | --- | --- | --- | --- |
@@ -14,9 +14,9 @@
 | Creator & partner | `.creator-section`, `.redgrass-section`, `.footer-meta`; logos, headings, links, disclaimer and privacy | 20×24px padding, mobile 16px; 16/12px image-to-copy gap, logos 144/112px, H2 18/600, P3 13, P4 12 footer, radius 8, surface shadow | Use shared panel padding and grid gap; preserve authentic logos, attribution and links. |
 | Privacy notice | `privacy.html`; standalone article, saved theme, links, header and footer | Separate inline palette, 15px body, 28–36px H1, 20px H2, 20–36px article padding and 4px focus offset | Adopt canonical tokens, heading/paragraph scale and shape/elevation; preserve notice and all legal copy byte-for-byte, destinations, font-loading fallback and saved-theme behavior. |
 
-## 2. Proposed common contract
+## 2. Approved common contract
 
-| Pattern | Proposed specification |
+| Pattern | Approved specification |
 | --- | --- |
 | Toast | Neutral information/success and existing red error; no artificial success colour, icon, close action or loading variant. P3 Medium 13px / 1.5, 12px vertical/16px horizontal, radius 6, existing overlay shadow. Bound width 390px; long text wraps. Keep existing 3500ms vs persistent behavior, polite status semantics and message text. |
 | Shared feedback region | Right/bottom 24px desktop, 12px mobile; 390px maximum width, 12px gap. Toast above Analytics when both visible. Respect viewport/safe-area insets, dynamic viewport height, independent overflow for short screens (ensure keyboard reachability); actual overlay cannot cover the other's controls. No scrim, no focus trap, no new shadow. Preserve hidden state and DOM focus behavior; ensure whole container does not intercept clicks outside visible panels. |
@@ -26,9 +26,9 @@
 | Creator/Partner | Existing 8px radius, surface shadow, authentic logos and external links. Shared panel padding 24/20/16px, panel gap 20/12px; image/content gap 16/12px, H2 18px and P3 13px; 8px heading-to-copy, 12px link-group separation; footer P4 12px. No new marketing copy. |
 | Privacy notice | Import the existing canonical token stylesheet; use shared foreground/background, heading and paragraph roles, 28px H1 Bold, 18px H2 Semibold, P1 16px/1.5 reading text, P3 13px metadata, 10px brand subtitle. Keep 820px document shell; responsive workspace gutters; shared 24/20/16px article padding, radius 8, surface shadow, heading spacing 24/8px, body gaps 12px, focus ring 2px/3px. No changes to the content, external destinations, privacy practices or legal claims. |
 
-No new size, radius, elevation or colour primitive. The visual proposal does not enact any runtime or consent change. The isolated examples contain illustrative application controls; real functionality remains in the existing app.
+No new size, radius, elevation or colour primitive. Implementation adds semantic aliases for existing warning/error colours and existing white error-toast text, and responsive feedback inset/gap aliases. The archived visual proposal does not enact any runtime or consent change. The isolated examples contain illustrative application controls; real functionality remains in the existing app.
 
-## 3. Proposal visual QA
+## 3. Archived proposal visual QA
 
 - [Pinned comparison](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html): responsive iframe widths 320/390/540/820/1280px, heights 720/480/360px, both themes, four selectable views and representative overlay/recovery states. Native confirmation is documented rather than rendered.
 - Measured 24 proposed specimens: four views × 320/390/1280px × light/dark at 720px height. No measured horizontal overflow or overlapping toast/consent among checked components; recovery appears above overview; fonts loaded. Privacy H1 28px, H2 18px, body 16px verified.
@@ -36,8 +36,17 @@ No new size, radius, elevation or colour primitive. The visual proposal does not
 - Visually inspected 390px overlapped/stacked state, 320px long state and recovery, mobile and desktop attribution and privacy measurements. Baseline toast is literally underneath consent in the overlap case.
 - Preview has no application interactions, no native picker/dialog and no real privacy/analytics/collection actions. It is not runtime QA or an accessibility certification.
 
-## 4. Implementation and regression plan after approval
+## 4. Approved implementation and regression plan
 
 1. Preserve all collection and analytics controller semantics. Consolidate only presentation/layout rules; change minimal markup and status visibility/placement where needed. Keep actual CSS cache references current; update token users, README, Style Guide and audit.
 2. Actual browser QA: toast information/error timing, simultaneous nonmodal consent and toast, keyboard navigation/scroll/focus, all storage issues and recovery with disposable fixtures, cancel/confirm safety and original-data download, Backup/Restore, consent Allow/Decline/reopen/withdraw/cross-tab/failed storage with analytics network behavior verified in a controlled environment, privacy deep link and theme, 320–1280 and short-height/coarse-pointer/zoom. Do not send live analytics from specimen.
 3. No production merge; physical-device verification and final release regression follow.
+
+
+## 5. Runtime implementation & QA — 21 December 2026
+
+- [Pinned actual runtime](https://raw.githack.com/Ulverbite/painters-arsenal/c734a779d3dd86e3fa1a9e01756bd0808ded52b8/painters-arsenal/index.html) · [reproducible isolated QA runner](https://raw.githack.com/Ulverbite/painters-arsenal/7efaa85541724cb3b56e5c03e569a29f146f2ab7/painters-arsenal/design-system/feedback-qa.html) (Run regression suite). Runtime CSS and markup implement the approved contract, including safe-area insets, dynamic viewport height, independent scroll areas, keyboard tab stop only for overflowing toast, and the same 3500ms/persistent timing. The single existing storage live status is retained in the footer; the visible warning is not a second live region. Recovery controls and native dialogue prompts are unchanged. Privacy body content and link destinations verified byte-for-byte identical; canonical tokens replace the separate palette and sizes.
+- A real Privacy notice deep-link check found the browser focused the footer anchor after the script focused the heading. Added a narrow pageshow/requestAnimationFrame focus correction in analytics.js (only when the opener is focused and panel is still open); no consent decision logic changed. Verified final actual link focuses analytics-title, Escape closes and restores privacy-settings.
+- **13 isolated actual-runtime test groups passed twice**, including final pinned runtime after the focus correction. Browser uses the actual app source and fonts inside a fixture iframe, with disposable in-memory Storage, simulated cross-window storage events and native confirm responses, captures blob bytes instead of downloading, and CSP prevents real analytics transmissions. Initial choice/Decline/reopen/escape, error/info timing, 10 simultaneous toast/consent geometry cases (320×360/480/720, 390×850, 1280×850 × themes) and long-message scroll/tab-stop, Backup bytes and Restore cancel/confirm, 36 partial-collection app view/width/theme combinations (320/360/390/540/820/1280 × both themes × three views), 8 Privacy page cases (320/390/820/1280 × both themes), unreadable/Start fresh and Restore preservation, read/write failure/conflict, failed consent/Allow/withdrawal with unsaved trade, cross-window simulated consent synchronization passed. No checked horizontal overflow or toast/consent collision; equal action heights ≥44px and 12px gap. All original fonts loaded.
+- **Direct browser** native Backup download and file-picker Restore of the same downloaded JSON after editing the disposable preview collection: 33/60 owned, 3 spare copies, 36 physical cards, 55% completion restored exactly. Direct Privacy page in saved light theme loaded correct 28/18/16px typography, navigated to privacy settings and final focus/escape fix passed.
+- Browser-based simulated viewport QA, no actual iPhone/Android/Safari/Brave or physical safe-area/zoom/touch verification. Storage failure and cross-window consent paths were instrumented in a disposable fixture rather than corrupting real browser storage or sending telemetry; no live analytics delivery verified. Local Playwright executable was absent; the isolated browser runner performed the regression instead. Native collection Backup/Restore was separately tested in the real preview. No production changes or merge.
