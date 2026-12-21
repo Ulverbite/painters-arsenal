@@ -36,4 +36,6 @@ interactions.bindStorageSync();
 preferences.bindCollector();
 interactions.switchTab('catalogue');
 renderer.render();
+// Reveal the actual collection only after the first successful render.
+document.dispatchEvent(new Event('painters-arsenal:ready'));
 initAnalytics(()=>!storage.unsaved&&!peer&&!document.getElementById('other-trade-input')?.value?.trim());
