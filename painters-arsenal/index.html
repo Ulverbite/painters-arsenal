@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-startup="loading">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +37,7 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="./design-system/tokens.css?v=12" />
-  <link rel="stylesheet" href="./styles.css?v=14" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -48,9 +48,8 @@
   if(finished)return;
   finished=true;clearTimeout(timer);
   if(!ready)root.classList.add('initial-font-fallback');
-  function reveal(){root.classList.remove('initial-render');}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});
-  else reveal();
+  // Do not wait for deferred module downloads before showing the startup status.
+  root.classList.remove('initial-render');
  }
  timer=setTimeout(()=>finish(false),1800);
  try{
@@ -80,7 +79,7 @@
         </span>
       </a></h1>
 
-      <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+      <nav class="nav-tabs" data-startup-hide hidden role="tablist" aria-label="Workspace views">
         <button class="nav-tab" role="tab" aria-selected="true" data-tab="catalogue" id="tab-catalogue" aria-controls="catalogue">
           Catalogue
         </button>
@@ -92,7 +91,7 @@
         </button>
       </nav>
 
-      <div class="header-actions">
+      <div class="header-actions" data-startup-hide hidden>
         <button class="btn btn-secondary" id="backup" type="button" title="Download a backup of your collection">
           <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2 10.5V13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2.5"/></svg>
           Backup
@@ -111,10 +110,18 @@
   </header>
 
   <main class="app-main">
+    <section class="surface-panel startup-panel" id="startup-panel" aria-labelledby="startup-title">
+      <div role="status" aria-live="polite">
+        <h2 class="type-heading-2" id="startup-title">Loading your collection…</h2>
+        <p class="type-paragraph-2" id="startup-message">The tracker is getting your cards ready.</p>
+      </div>
+      <button class="btn btn-primary btn-lg" id="startup-retry" type="button" hidden>Try again</button>
+      <noscript><p>JavaScript is required to load your collection. Enable JavaScript and refresh this page.</p></noscript>
+    </section>
     <div id="storage-warning" class="storage-warning" hidden></div>
     <div id="storage-recovery" class="storage-recovery" hidden><p>Saved data could not be read. Download the original data before starting fresh, or use Restore with a valid backup.</p><div class="trade-actions"><button class="btn btn-secondary" id="download-recovery" type="button">Download original data</button><button class="btn btn-secondary" id="reset-recovery" type="button">Start fresh</button></div></div>
     <!-- Live Collection Overview -->
-    <section class="overview-grid" aria-label="Collection summary">
+    <section class="overview-grid" data-startup-hide hidden aria-label="Collection summary">
       <div class="stat-card">
         <div class="stat-meta">
           <span class="stat-label">Collected</span>
@@ -151,7 +158,7 @@
     </section>
 
     <!-- TAB 1: CATALOGUE -->
-    <section class="tab-panel" id="catalogue" role="tabpanel" aria-labelledby="tab-catalogue">
+    <section class="tab-panel" id="catalogue" role="tabpanel" aria-labelledby="tab-catalogue" hidden>
       <div class="toolbar">
         <div class="toolbar-left">
           <div class="search-field field-wrap field-leading">
@@ -301,7 +308,7 @@
     </nav>
   </div>
 </section>
-<div class="footer-meta"><p>Independent collection tracker · <span id="save-state" role="status">Stored on this device</span> · <a class="link-inline" href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent collection tracker by Ulverbite Miniatures, published with permission from <a class="link-inline" href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Redgrass does not operate the tracker. The Redgrass logo is used with permission; original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a class="link-inline" href="./privacy.html">Privacy notice</a> · <button class="text-button" id="privacy-settings" type="button" aria-controls="analytics-panel" aria-expanded="false">Privacy settings</button>.</p><p class="creator-copyright">© 2026 <a class="link-inline" href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
+<div class="footer-meta"><p>Independent collection tracker · <span id="save-state" role="status">Collection not loaded yet</span> · <a class="link-inline" href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent collection tracker by Ulverbite Miniatures, published with permission from <a class="link-inline" href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Redgrass does not operate the tracker. The Redgrass logo is used with permission; original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a class="link-inline" href="./privacy.html">Privacy notice</a> · <button class="text-button" id="privacy-settings" type="button" disabled aria-controls="analytics-panel" aria-expanded="false">Privacy settings</button>.</p><p class="creator-copyright">© 2026 <a class="link-inline" href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
 
   <div class="feedback-stack">
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
@@ -316,6 +323,48 @@
   </div>
 </aside>
   </div>
-<script type="module" src="./js/app.js?v=4"></script>
+<script>
+/* Inline and independent of the module graph: never expose default zero stats
+   or interactive collection controls until the app has actually initialized. */
+(function(){
+ const root=document.documentElement,panel=document.getElementById('startup-panel');
+ const title=document.getElementById('startup-title'),message=document.getElementById('startup-message');
+ const retry=document.getElementById('startup-retry'),privacy=document.getElementById('privacy-settings');
+ const retryKey='painters-arsenal.startup-retry.v1:'+location.pathname;
+ const reload=()=>location.reload();
+ let ready=false,failed=false,timer;
+ const failureMessage='The tracker did not finish loading. Try again. Do not clear browser data or restore a backup.';
+ function complete(){
+  if(ready)return;
+  ready=true;clearTimeout(timer);
+  panel.hidden=true;delete root.dataset.startup;delete root.dataset.startupReason;
+  for(const element of document.querySelectorAll('[data-startup-hide]'))element.hidden=false;
+  privacy.disabled=false;
+  try{sessionStorage.removeItem(retryKey);}catch(e){}
+ }
+ function fail(reason){
+  if(ready||failed)return;
+  failed=true;clearTimeout(timer);
+  root.dataset.startup='error';root.dataset.startupReason=reason;
+  root.classList.remove('initial-render');
+  title.textContent='Unable to load the collection';message.textContent=failureMessage;retry.hidden=false;
+  console.warn('[Painters Arsenal] Startup did not finish:',reason);
+  // One bounded retry per tab/path. Do not touch localStorage or collection bytes.
+  // If sessionStorage is blocked or the browser is offline, offer manual retry only.
+  try{
+   if(navigator.onLine!==false&&!sessionStorage.getItem(retryKey)){
+    sessionStorage.setItem(retryKey,'1');
+    message.textContent='The tracker did not finish loading. Retrying once…';
+    reload();
+   }
+  }catch(e){message.textContent=failureMessage;}
+ }
+ document.addEventListener('painters-arsenal:ready',complete,{once:true});
+ window.addEventListener('error',event=>{if(event.target&&event.target.id==='app-module')fail('module-load');},true);
+ retry.addEventListener('click',reload);
+ timer=setTimeout(()=>fail('timeout'),12000);
+})();
+</script>
+<script id="app-module" type="module" src="./js/app.js?v=5"></script>
 </body>
 </html>
