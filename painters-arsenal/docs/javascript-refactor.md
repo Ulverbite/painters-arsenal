@@ -37,25 +37,26 @@ painters-arsenal/
   design-system/            # existing design tokens, specs and archived QA
   js/
     app.js                  # composition, initialization and event bindings
-    catalogue.js            # data, stable IDs, ordering
+    catalogue.js            # data, stable IDs, ordering, filtering (done)
+    domain-utils.js         # shared limits/validation (done)
     collection.js           # collection state and pure operations
     storage.js              # persistence, transaction, recovery
-    trade.js                # trade format, parsing and matching
+    trade.js                # trade format, parsing and matching (done)
     render.js               # DOM rendering and focus restoration
     browser-io.js           # downloads, file import, clipboard
     preferences.js          # nickname and theme
     feedback.js             # notifications and scroll focus
-  analytics.js              # separate consent behavior; unchanged
+  analytics.js              # separate consent module with explicit reload guard
   privacy.html
   qa/regression.html         # isolated current-checkout regression suite
 ```
 
-Names are a proposed direction, not a requirement for a file per responsibility. Prefer cohesive modules with explicit exports/imports; do not introduce a framework merely for separation. ES modules must be verified with the production static host and preview MIME/CORS, cache strategy, loading order and existing QA fixture (it calls `window.notify`; use a narrowly scoped test interaction instead of retaining globals solely for tests). Avoid import cycles; pure domain logic must not access the DOM, storage or clipboard directly.
+Names are a proposed direction, not a requirement for a file per responsibility. Prefer cohesive modules with explicit exports/imports; do not introduce a framework merely for separation. Native ES modules are now verified in the pinned preview with the updated fixture; production host/cache and physical mobile verification remain release gates. The fixture uses a real invalid-backup path for long notifications; no test-only production globals. Avoid import cycles; pure domain logic must not access the DOM, storage or clipboard directly.
 
 ## Sequencing
 
 1. **Extraction (done):** exact source equivalence and full current-checkout regression.
-2. **Pure domain modules:** catalogue, normalization, validation, trade calculations; add deterministic tests comparing baseline and newly extracted behavior. Preserve 60 catalogue IDs, order and backup alias mapping.
+2. **Pure domain modules (done):** catalogue, normalization, validation, trade calculations; add deterministic tests comparing baseline and newly extracted behavior. Preserve 60 catalogue IDs, order and backup alias mapping.
 3. **State and persistence:** isolate mutations, locking and storage recovery; re-run failure, cross-tab, and real backup/restore tests. No format/key change.
 4. **UI and browser adapters:** isolate rendering, events, feedback and import/export with explicit dependencies. Preserve accessibility, keyboard focus, native controls, and clipboard fallback.
 5. **Bootstrap and final QA:** verify both themes, mobile and desktop, native file picker/download/clipboard, cache behavior, privacy/consent. Review PR before merging. Do not promote the Design System version for a code-only refactor.
@@ -67,3 +68,41 @@ Names are a proposed direction, not a requirement for a file per responsibility.
 - Fixture isolates disposable collection state, substitutes confirmations/clipboard/storage, captures downloads and intentionally blocks live analytics. No production data was affected.
 - Local headless Chromium could not start because its executable was missing; the passing browser suite was run on the pinned remote preview instead. Native picker/download and actual clipboard on the new candidate, independent desktop Safari/Firefox/Android and owner mobile smoke verification are still pending. No pixel-identical screenshot comparison or live telemetry certification is claimed.
 - Production `main` and stable tag remain untouched.
+
+## Phase 2 — Catalogue and Trade (completed on development branch)
+
+**Runtime tested:** `90afe00e2ab52ce37f6ed507d9002211c59075cf` (2026-12-21).
+- `js/catalogue.js`: preserved 60 card definitions, 24 group definitions, stable IDs, alphabetical order, index mapping, legacy collection-ID aliases and labels. Exposes pure `filterCatalogue({query,selected,status,count})`.
+- `js/trade.js`: trade JSON v3 export, metadata reading, plain/quoted/fenced trade parsing, exact trade-message formatting and reciprocal matching. Takes collection count accessor as an explicit dependency; no DOM, file access or persistence.
+- `js/domain-utils.js`: shared maximum count, object validation and collector-name normalization; no browser dependencies. Avoids circular imports and duplicate validation rules.
+- `js/app.js` remains the controller/rendering layer for the next phase; reduced from 334 to 167 lines. The three modules provide explicit imports/exports rather than window globals. No new dependencies or build step; native module entry point `./js/app.js?v=2`.
+- `analytics.js` now exports `initAnalytics(canReload)`, initialized **after** app startup. The explicit callback preserves the previous unsaved-collection, loaded-peer and pending-trade-text guards. Consent UI, policy, keys, behavior, opt-in and withdrawal remain otherwise unchanged. The two early-paint scripts remain inline. Module imports use versioned URLs: when editing an imported module in future, bump its URL in every importer and propagate asset-version changes through the entry point; verify stale-cache and MIME on production before merge.
+- Rendering, CSS, Design System v1.0.0, localStorage keys, backup v1 and trade v3 formats remain unchanged. No catalogue data migration. No intentional UI changes. Previously archived QA remains pinned to earlier runtime.
+
+### Phase 2 QA
+
+| Check | Result |
+| --- | --- |
+| Pure domain tests (Node 24) | 11/11 PASS |
+| Original catalogue data, stable IDs, group slots and index mapping (SHA-256 fingerprint of original data) | exact match |
+| Baseline equivalence: 24 collection patterns × group/status/query combinations | 17,472 filter comparisons identical |
+| Baseline equivalence: trade exports, formatted messages, parsed plain/quoted messages and reciprocal matching | 216 assertions identical |
+| Current-checkout regression in cloud Chromium | 25/25 PASS |
+| Responsive app, feedback and Privacy geometries | 108/108 PASS |
+| Explicit consent guard | pending text, unsaved collection and loaded peer independently preserve data when analytics is withdrawn |
+| Normal pinned application smoke | module entry point loaded, 60 cards, expected search result, both directions of Compare, Clear; test collection 33/60 and 3 spares unchanged |
+| Source verification | GitHub files match the locally tested text |
+
+Run tests from `painters-arsenal/` using Node 22+ (tested with Node 24, no package install):
+
+```sh
+node --test qa/domain.test.mjs
+git show b5569748600b6aba6d5926c1ed149eb8480156b9:painters-arsenal/js/app.js > /tmp/pa-phase1-app.js
+node qa/compare-baseline.mjs /tmp/pa-phase1-app.js
+```
+
+The comparator requires the exact trusted phase 1 blob SHA before evaluating the extracted original domain logic. The catalogue fingerprint is intentionally tied to the stable catalogue and should be updated only for reviewed intentional catalogue changes.
+
+[Run the phase 2 browser QA](https://raw.githack.com/Ulverbite/painters-arsenal/90afe00e2ab52ce37f6ed507d9002211c59075cf/painters-arsenal/qa/regression.html) · [normal app preview](https://raw.githack.com/Ulverbite/painters-arsenal/90afe00e2ab52ce37f6ed507d9002211c59075cf/painters-arsenal/). The 25-group test includes the 24 prior groups and a new explicit reload-safety group. Long-error scroll stress uses the public Restore validation path, not a global notify function. Fixture substitutes browser storage, clipboard, downloads and confirmations; live analytics is blocked and no production data is used. Physical mobile QA, native file picker/download/clipboard, independent browser coverage, production module cache/MIME and performance verification remain final release gates.
+
+**Next:** phase 3 — isolate collection mutations and persistent storage/locking/recovery with explicit state APIs. PR #4 remains draft and production unchanged.
