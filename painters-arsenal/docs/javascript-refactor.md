@@ -157,3 +157,40 @@ The comparator requires the exact trusted phase 2 blob SHA before evaluating ori
 **Remaining release gates:** actual clipboard on final candidate, physical mobile QA and independent browser coverage, functional/visual review of final UI adapter separation, production host module MIME/cache verification. Live analytics intentionally not tested. No claim of atomic behavior without Web Locks, no production data touched.
 
 **Next:** phase 4 — UI rendering, browser I/O, preferences, feedback, and interaction wiring. PR #4 remains draft; `main` and stable Design System tag are unchanged.
+
+
+## Phase 4 — presentation and browser adapters (2026-12-21)
+
+The remaining controller is split into five small-purpose modules. `js/app.js` is now 39 lines (phase 1: 334; phase 2: 167; phase 3: 100). It composes services, keeps the transient peer comparison state and preserves initialization order plus the consent reload guard. Entry module version is `app.js?v=4`.
+
+| Module | Responsibility |
+| --- | --- |
+| `js/render.js` | Catalogue, statistics, Wanted & Spares, comparison, artist filter options and focus restoration |
+| `js/feedback.js` | Notifications and 3.5s informational timeout, persistent errors, scroll accessibility, storage status and recovery display |
+| `js/preferences.js` | Theme toggle labels/persistence and normalized optional nickname; early theme paint remains in index.html |
+| `js/browser-io.js` | Backup/export filenames, JSON Blob downloads, raw recovery export, file limits/import errors, clipboard API and fallback paths |
+| `js/interactions.js` | Event binding, tab keyboard navigation, card edits, filters, import/restore actions, media query and storage events |
+
+Injected dependencies preserve domain/browser boundaries. No new framework, dependency, collection schema, storage keys, catalogue IDs, trade v3 or backup v1 format changes. No styles or design tokens changed. Removed unused internal tab/group variables. Intentional defensive improvement: `readFile` awaits the supplied handler, so rejection from an asynchronous import/Restore handler is surfaced as the existing error notification rather than an unhandled rejection. Existing nickname write-failure behavior is preserved (in-memory, no added notice).
+
+### Phase 4 QA
+
+| Check | Result |
+| --- | --- |
+| Full Node unit suite | 56/56 PASS (15 new browser-adapter tests) |
+| JavaScript syntax | All 10 modules PASS |
+| Current-checkout regression (cloud Chromium) | 33/33 groups PASS |
+| Responsive app, feedback and Privacy geometries | 108/108 PASS |
+| Pinned Phase 3 vs Phase 4 render | 18/18: 320/390/1280 px × dark/light × three views; exact dynamic DOM, trade text, responsive labels, selected tab state, computed styles and component rectangles rounded to 0.5 CSS px |
+| Clipboard (simulated denial) | Both legacy-copy/focus restoration and manual-selection/section-switch fallback PASS |
+| Preference failures (simulated) | Theme/nickname remain active in memory; successful persistence retry survives reload |
+| Native clipboard | Both Copy message and quick-copy put the exact expected text on the browser clipboard; prior clipboard text restored |
+| Native JSON exports | Backup v1: 33 titles / 36 physical / 3 spares; trade v3: 27 wanted / 3 spares; nickname/type/version verified |
+| Native Restore | Add one spare to disposable fixture, real chooser of actual Backup, confirm, restores 33/60 and three spares, second native Backup exact counts/type/version |
+| GitHub source verification | All nine Phase 4 source/test files match prepared contents; main remains at v1.0.0 baseline |
+
+The render comparator initially detected unequal iframe viewports (320 vs 316 px from the browser's default iframe border). The test viewport was corrected; no application styling changed. Matching DOM, computed styles and geometry is not a pixel-by-pixel screenshot comparison. Test data are isolated; live analytics is blocked in regression. Native operations used the known disposable preview fixture, not production.
+
+[Run Phase 4 QA](https://raw.githack.com/Ulverbite/painters-arsenal/42f3686608dcd3bbd98d0e51556b855dee7657c0/painters-arsenal/qa/regression.html) · [normal preview](https://raw.githack.com/Ulverbite/painters-arsenal/42f3686608dcd3bbd98d0e51556b855dee7657c0/painters-arsenal/).
+
+**Remaining release gates (Phase 5):** physical mobile QA in Safari/Brave and independent browser coverage (Firefox/Safari where available), final integration review and static host module MIME/cache verification on deployment. No live analytics verification stated. PR #4 remains draft; no merge or change to production without explicit approval.
