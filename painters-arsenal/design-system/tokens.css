@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.10.0
+/* Painters Arsenal Design System v0.11.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -38,6 +38,11 @@
   --toast-bg: #182431;
   --toast-ink: #ffffff;
   --toast-error: #a61b3d;
+  --toast-error-ink: #ffffff;
+  --feedback-warning: var(--state-spare);
+  --feedback-warning-bg: var(--state-spare-bg);
+  --feedback-error: var(--state-missing);
+  --feedback-error-bg: var(--state-missing-bg);
 
   /* Collection status and progress */
   --state-owned: #007a52;
@@ -141,6 +146,8 @@
   --panel-content-gap: var(--space-16);
   --row-padding-block: var(--space-8);
   --row-padding-inline: var(--space-12);
+  --feedback-inset: var(--space-24);
+  --feedback-gap: var(--space-12);
 
   /* Legacy compatibility — do not use for new components */
   --bg-dark: #1d1d1b;
@@ -230,6 +237,7 @@
   :root {
     --workspace-gutter: var(--space-12);
     --panel-padding: var(--space-16);
+    --feedback-inset: var(--space-12);
     --control-padding: var(--space-12);
   }
 }
