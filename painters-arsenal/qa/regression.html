@@ -142,10 +142,12 @@ async function checkboxAppearanceRegression(){
   if(w(app).matchMedia('(forced-colors:active)').matches){pass('Checkbox surface check skipped in forced-colors mode (native appearance intended)');return;}
   for(const width of [320,390,1280]){
    await resize(app,width,850);
-   const win=w(app),cb=$(app,selector),field=win.getComputedStyle($(app,'#search')),s=win.getComputedStyle(cb),r=cb.getBoundingClientRect(),target=$(app,label).getBoundingClientRect();
+   const win=w(app),cb=$(app,selector);cb.blur();
+   const field=win.getComputedStyle($(app,'#search')),s=win.getComputedStyle(cb),r=cb.getBoundingClientRect(),target=$(app,label).getBoundingClientRect();
    const context=theme+' '+width;
    check(!cb.checked&&s.appearance==='none'&&s.backgroundColor===field.backgroundColor&&s.boxShadow===field.boxShadow,'Unchecked field surface '+context);
    check(s.borderTopWidth==='1px'&&s.borderTopStyle==='solid'&&s.borderRadius==='4px'&&[rgb(s.getPropertyValue('--checkbox-border')),rgb(s.getPropertyValue('--ink-secondary'))].includes(s.borderTopColor),'Unchecked edge '+context);
+   cb.focus();check(win.getComputedStyle(cb).borderTopColor===rgb(s.getPropertyValue('--focus-ring')),'Unchecked focused edge '+context);cb.blur();
    const minTarget=width<=820||win.matchMedia('(pointer:coarse)').matches?44:32;
    check(r.width===20&&r.height===20&&target.width>=minTarget&&target.height>=minTarget,'Checkbox size/target '+context);
    const g=geometry(app);check(g.doc<=g.client+1&&!g.overflow.length,'Checkbox layout '+context);
@@ -155,7 +157,7 @@ async function checkboxAppearanceRegression(){
    check(win.getComputedStyle($(app,selector)).appearance==='none','Unchecked style restores '+context);
   }
  }
- pass('Checkbox surface and native checked state: 6 theme/viewport combinations; label toggling, 20px indicator and 32/44px targets');
+ pass('Checkbox surface and native checked state: 6 theme/viewport combinations; label toggling, focus border, 20px indicator and 32/44px targets');
 }
 
 async function renderEquivalence(ids){
