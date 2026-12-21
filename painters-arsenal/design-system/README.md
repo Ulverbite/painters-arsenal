@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.10.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators; approved Composite Components.
+**Version:** 0.11.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators; approved Composite Components; approved Feedback & System Components. All 30 inventoried component families have been reviewed.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -14,7 +14,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Selection & Collection Controls — approved](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html); implemented on the development branch, rounded checkbox focus ring included.
 - [Badges & Progress Indicators — approved](badge-progress-spec.md) — status/count badges, status dots and responsive completion ring; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html); implemented on the development branch.
 - [Composite Components — v0.10.0 approved](composite-spec.md) — Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Implemented on the development branch; actual-app QA documented in specification.
-- [Feedback & System Components — v0.11.0 proposal](feedback-spec.md) — Toast, storage status and recovery, native confirmation, consent, attribution and Privacy notice; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html). Pending approval; no runtime changes.
+- [Feedback & System Components — v0.11.0 approved](feedback-spec.md) — Toast, storage status and recovery, native confirmation, consent, attribution and Privacy notice; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html). Implemented in the development branch; [isolated functional regression QA](https://raw.githack.com/Ulverbite/painters-arsenal/7efaa85541724cb3b56e5c03e569a29f146f2ab7/painters-arsenal/design-system/feedback-qa.html).
 - [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/9f8c3dc50d238b2edc5905a58b17da872752ef66/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
@@ -77,13 +77,13 @@ Text colours are semantic foreground roles. Use the role appropriate to the cont
 | Spare | `--state-spare` | `#865400` | `#fbbf24` | Spare quantity badge |
 | Brand / link hover | `--brand-mark` | `#007a52` | `#00e599` | Creator links on hover; emblem and theme icon |
 | Toast text | `--toast-ink` | `#ffffff` | `#f1f5f9` | Informational and success toasts |
-| Error toast text | Literal `#fff` | `#ffffff` | `#ffffff` | Explicit white foreground in .toast.error (both modes) |
+| Error toast text | `--toast-error-ink` | `#ffffff` | `#ffffff` | Explicit white foreground in .toast.error (both modes) |
 | Disabled foreground | `--disabled-ink` | `#9aa8b8` | `#526177` | Disabled stepper icon, not ordinary readable text |
 | Inverse foreground | `--inverse-ink` | `#ffffff` | `#0e1116` | Legacy brand monogram; retained compatibility |
 | Progress text alias | `--progress-text` | `#182431` | `#f1f5f9` | Alias of primary text; completion currently uses --ink-primary |
 | Selected tab badge | `--action-bg` | `#007a52` | `#00e599` | Legacy selected-navigation badge foreground; not present in current nav markup |
 
-The first four roles are intentionally separate even though secondary, muted and placeholder currently resolve to the same value in each theme. This permits future accessibility or hierarchy adjustments without renaming component styles. Error toast foreground is currently a hard-coded white value in `styles.css`, not a new token. The inverse foreground and selected tab badge are compatibility roles; the progress alias resolves to primary text. See the [interactive specimens](style-guide.html#text-colours-title) for both actual theme colours side by side.
+The first four roles are intentionally separate even though secondary, muted and placeholder currently resolve to the same value in each theme. This permits future accessibility or hierarchy adjustments without renaming component styles. Error toast text is now explicitly named `--toast-error-ink`, reusing the existing white foreground value. Feedback warning/error aliases resolve to existing spare/missing state foreground and background colours. The inverse foreground and selected tab badge are compatibility roles; the progress alias resolves to primary text. See the [interactive specimens](style-guide.html#text-colours-title) for both actual theme colours side by side.
 
 ### Typography
 
@@ -171,7 +171,7 @@ Use the shared numeric spacing primitives for padding, margins, gaps and layout 
 | `--space-48` | 48px | Page bottom padding and footer separation |
 | `--space-64` | 64px | Desktop page bottom padding |
 
-These categories are examples, not mandatory semantic roles. Use the existing responsive aliases `--workspace-gutter`, `--grid-gap`, `--card-padding`, `--section-gap` and `--control-padding` when layout should respond to viewport width. They resolve to the primitives; prefer an alias over a fixed step when the purpose matches. Workspace panels share `--panel-padding` (24/20/16px), `--panel-gap` (20/12px), `--panel-header-gap` (12px), `--panel-content-gap` (16px) and compact-row padding aliases (8px block / 12px inline). Wrapped rows grow with their content instead of shrinking. Use literal zero and auto where appropriate. Input icon allowances may combine primitives using `calc()`; the `-1px` screen-reader-only margin is not visual spacing. Do not change control heights, icon sizes, outlines or type metrics merely to fit the spacing scale.
+These categories are examples, not mandatory semantic roles. Use the existing responsive aliases `--workspace-gutter`, `--grid-gap`, `--card-padding`, `--section-gap` and `--control-padding` when layout should respond to viewport width. They resolve to the primitives; prefer an alias over a fixed step when the purpose matches. Workspace panels share `--panel-padding` (24/20/16px), `--panel-gap` (20/12px), `--panel-header-gap` (12px), `--panel-content-gap` (16px) and compact-row padding aliases (8px block / 12px inline). Wrapped rows grow with their content instead of shrinking. Feedback uses `--feedback-inset` (24px desktop / 12px mobile, additionally respecting safe area) and `--feedback-gap` (12px). Use literal zero and auto where appropriate. Input icon allowances may combine primitives using `calc()`; the `-1px` screen-reader-only margin is not visual spacing. Do not change control heights, icon sizes, outlines or type metrics merely to fit the spacing scale.
 
 See [the full source spacing audit](spacing-audit.md) for all 27 original positive values, the mapping and affected selectors. The [visual guide](style-guide.html#spacing-title) includes true-size specimens.
 
@@ -252,7 +252,7 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | 0–999999; 32px buttons desktop, 44px on narrow/coarse pointer |
 | Panels & lists | `.surface-panel`, `.panel-head`, `.compact-row`, `.empty-state` | Wanted, spares, empty, scrollable | Compact list rows align; preserve actionable empty states |
 | Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
-| Feedback | `.toast`, `.toast.error`, `.storage-recovery` | Success/info, error, recovery | Clear, actionable feedback without using colour alone |
+| Feedback | `.feedback-stack`, `.toast`, `.toast.error`, `.storage-warning`, `.storage-recovery`, `.analytics-panel` | Info/success, persistent error, unsaved/conflict, unreadable recovery, initial or saved consent | Shared 390px max overlay width, 12px separation, persistent storage feedback before overview; equal consent actions, no colour-only status |
 | Footer & privacy | `.creator-section`, `.redgrass-section`, `.analytics-panel` | Attribution, analytics allow/decline, settings | Keep independent-product disclosure and equal consent choices |
 
 The visual guide contains representative specimens, not a second application and not an exhaustive interaction test.
@@ -281,6 +281,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.11.0 (development)** — Approved and implemented Feedback & System Components, completing review of 30 families. Unified toast/consent layout; persistent storage warning/recovery near collection, safe-area/short-height scrolling, equal consent actions, shared attribution panel rhythm and Privacy notice tokens. 13 isolated runtime test groups passed twice (including 36 collection view, 10 simultaneous feedback and 8 Privacy geometry combinations). Actual Backup/Restore and privacy deep link verified separately. No collection algorithm or consent decision change; no live analytics sent; physical-device/release QA remains. See [feedback specification](feedback-spec.md).
 
 - **0.10.0 (development)** — Approved and implemented Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State. Unified responsive panel padding/gaps, 16px match headings and adaptive wrapping; corrected scrollable compact-row vertical overlap. 60 initial actual-app geometry checks and 36 repeated checks after correction; Backup/Restore, keyboard focus, Add, Copy and Compare checked with real app controls. Physical-device and release QA pending. See [composite specification](composite-spec.md).
 
