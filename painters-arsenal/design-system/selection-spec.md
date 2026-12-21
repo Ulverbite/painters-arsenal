@@ -56,3 +56,18 @@ Checkbox focus uses a pointer-events-none 30×30px rounded ring on the label, sh
 - Verified native 20px Checkbox, 44px mobile label, 30×30px focus ring with 4px corners and 2px themed stroke, in both themes. Focus is triggered by keyboard navigation only. Native appearance retained.
 - Owned/Spares filters returned the single owned/spare QA card; ArrowRight moved Catalogue → Wanted & Spares; checking and unchecking a missing card restored zero quantity and disabled minus. Removing the last spare moved focus to the spare list; re-adding the spare restored test quantities. The six-digit limit is verified in the prior isolated layout specimen, not by importing a MAX quantity into the live app.
 - [Actual application QA](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/button-qa.html). Physical iOS/Android, multi-copy confirmation, maximum through actual restore, backup/restore and final post-component regression remain pending. No production deploy.
+
+## Maintenance patch — unchecked checkbox surface (unreleased)
+
+The native unchecked paint appeared grey and inconsistent with the Input / Select / Textarea family. The actual native checkbox input and label remain intact; override only the unchecked, non-indeterminate visual state with field tokens in both themes.
+
+| State | Visual treatment |
+| --- | --- |
+| Default unchecked | `--input-bg`, 1px solid `--checkbox-border`, `--radius-4`, `--shadow-inset` |
+| Hover (unchecked, enabled) | `--ink-secondary` border |
+| Focus (unchecked) | `--focus-ring` border; existing rounded focus-visible outline stays |
+| Disabled unchecked (reserved) | `--ctrl-bg`, `--line-card`, no inset shadow |
+| Checked / indeterminate | Original native appearance; existing `--state-owned` accent |
+| Forced colors | Native appearance and system focus ring |
+
+Use the existing dedicated checkbox-border token rather than the more subdued field-border token (`--line-card`) so the 20px indicator stays distinguishable on card surfaces. No new colors, sizes, shadows or radii. Keep the 20px indicator, 32px desktop / 44px touch label and 30px rounded focus-visible ring. No HTML, JavaScript, storage or interaction changes to the runtime component.
