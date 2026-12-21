@@ -1,13 +1,13 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.11.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators; approved Composite Components; approved Feedback & System Components. All 30 inventoried component families have been reviewed.
+**Version:** 1.0.0 · **Visual direction:** Wet Palette Studio · **Status:** first approved stable baseline. Shared colour, typography, spacing, radius and elevation tokens; responsive layouts and all 30 reviewed component families implemented. Final regression passed; project owner confirmed mobile QA. Deployment is tracked in [PR #3](https://github.com/Ulverbite/painters-arsenal/pull/3).
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
 ## Start here
 
 - [Visual style guide](style-guide.html) — theme-switchable examples using the same CSS as the application. Open via a local web server (not GitHub's file viewer).
-- [Component & interaction-state audit](component-audit.md) — proposed detailed inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
+- [Component & interaction-state audit](component-audit.md) — documented inventory of 30 existing UI families, variants, interaction states, data states and follow-up opportunities.
 - [Interactive component review](component-audit.html) — isolated, theme-switchable examples using the current application styles; open via a local web server.
 - [Buttons, Icon Buttons & Links — component specification](button-spec.md) — approved 32 / 40 / 44px sizes, variants, states and migration plan; [interactive before/after review](button-review.html).
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
@@ -15,7 +15,7 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Badges & Progress Indicators — approved](badge-progress-spec.md) — status/count badges, status dots and responsive completion ring; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html); implemented on the development branch.
 - [Composite Components — v0.10.0 approved](composite-spec.md) — Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Implemented on the development branch; actual-app QA documented in specification.
 - [Feedback & System Components — v0.11.0 approved](feedback-spec.md) — Toast, storage status and recovery, native confirmation, consent, attribution and Privacy notice; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html). Implemented in the development branch; [isolated functional regression QA](https://raw.githack.com/Ulverbite/painters-arsenal/7efaa85541724cb3b56e5c03e569a29f146f2ab7/painters-arsenal/design-system/feedback-qa.html).
-- [Final release regression QA](release-qa.md) — **24/24 groups passed in Chromium, 108 responsive geometries**; [run the isolated full suite](https://raw.githack.com/Ulverbite/painters-arsenal/621843b73928491236baee98b06cdd440a4ebbe1/painters-arsenal/design-system/release-qa.html). Physical-device sign-off pending.
+- [Final release regression QA](release-qa.md) — **24/24 groups passed in Chromium, 108 responsive geometries**; [run the isolated full suite](https://raw.githack.com/Ulverbite/painters-arsenal/621843b73928491236baee98b06cdd440a4ebbe1/painters-arsenal/design-system/release-qa.html). Project-owner mobile QA confirmed; other unverified platforms and limitations are in the report.
 - [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/de94aeacaa9dcc6dbb48cf464ff19dc6a8a659bd/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
@@ -282,6 +282,10 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+The entries below record the milestones and QA status at the time of each change.
+
+- **1.0.0 — 21 December 2026** — First stable Design System baseline consolidating the approved foundations and all 30 component families in the tracker, Style Guide and component specifications. Final Chromium regression: 24/24 test groups and 108 responsive geometries; native Backup/Restore and share/Compare checks; project-owner mobile QA confirmed. No new runtime behaviour or design-token values introduced by the version promotion. See [release notes](release-notes-v1.0.0.md) and [final QA](release-qa.md). Production deployment is tracked in PR #3.
 
 - **0.11.0 (development)** — Approved and implemented Feedback & System Components, completing review of 30 families. Unified toast/consent layout; persistent storage warning/recovery near collection, safe-area/short-height scrolling, equal consent actions, shared attribution panel rhythm and Privacy notice tokens. 13 isolated runtime test groups passed twice (including 36 collection view, 10 simultaneous feedback and 8 Privacy geometry combinations). Actual Backup/Restore and privacy deep link verified separately. No collection algorithm or consent decision change; no live analytics sent; physical-device/release QA remains. See [feedback specification](feedback-spec.md).
 
