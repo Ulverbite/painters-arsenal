@@ -1,8 +1,8 @@
 # Design System — final release regression QA
 
-**Date:** 2026-12-21 · **Version:** 0.11.0 (development) · **Release candidate:** PR [#3](https://github.com/Ulverbite/painters-arsenal/pull/3), branch `design-system/component-audit`.
+**Date:** 2026-12-21 · **Version:** 1.0.0 · **Release candidate:** PR [#3](https://github.com/Ulverbite/painters-arsenal/pull/3), branch `design-system/component-audit`.
 
-**Result: PASS — 24/24 automated test groups in Chromium. Physical-device sign-off pending.** No production deployment or version promotion was performed.
+**Result: PASS — 24/24 automated test groups in Chromium, project-owner mobile QA confirmed on 21 December 2026.** The 1.0.0 promotion changes the documentation/version labels only. Production deployment is tracked in PR #3.
 
 ## Reproduce
 
@@ -44,14 +44,15 @@ On the disposable pinned preview, using a known test fixture (33/60 collected, 3
 - Copy message and Copy list each copied the exact generated trade message to the actual browser clipboard and showed success; prior clipboard restored.
 - Pasted synthetic peer JSON and obtained both expected matches: Purple Cloak (2 available), Alien Blue Armour (3 available). Clear removed comparison, not the collection.
 - Previous v0.11.0 run: actual Backup download and native file-picker Restore plus confirmation returned the modified test collection to the exact original counts (33/60, 3, 36). Privacy deep-link focus and Escape focus restoration also passed.
-- GitHub PR mergeable and remains draft; no combined commit status checks were reported for the pre-test head. This test is performed manually in a browser, not a CI gate.
+- At the time of automated QA, GitHub PR was mergeable and draft; no combined commit status checks were reported for the pre-test head. This test is performed manually in a browser, not a CI gate.
 
-## Release gate — manual verification before merge
+## Release gate — mobile sign-off and deployment
 
-- [ ] Physical iPhone Safari (320px equivalent if available/portrait, normal device width): first load; tabs; check and stepper; search/filter; nickname; copy and paste; Compare; Backup and Restore with disposable data; both themes; consent/Privacy settings; scroll and safe-area.
-- [ ] Physical iPhone Brave: same essential flows, in particular nickname with no spellcheck underline, file picker and clipboard.
-- [ ] Android Chrome/Brave or other representative Android browser, if available: essential flows, file picker, responsive layout and keyboard.
-- [ ] Desktop Safari/Firefox (if available): layout, keyboard/focus, copy and file handling.
-- [ ] Final production merge decision and v1.0.0 version promotion.
+- [x] Project-owner mobile QA: Andrej confirmed successful completion of the requested iPhone Brave/Safari checklist (tabs, search/filters, collection controls, nickname, copy/Compare, Backup/Restore, themes, Privacy settings) on 21 December 2026. This is owner-reported sign-off; separate per-browser/device logs were not supplied.
+- [x] Promote the Design System documentation and version labels to 1.0.0, with the tested runtime unchanged.
+- [ ] Merge PR #3 into `main` and verify the live app.
+- [ ] Tag/release the merged commit.
+
+**Additional coverage (not claimed as passed):** physical Android Chrome/Brave and desktop Safari/Firefox, if available, plus a dedicated accessibility audit. These are follow-up coverage, not results from the owner's reported mobile sign-off.
 
 Device/browser and OS-level differences, actual safe-area on hardware, live telemetry delivery, and actual storage fault/race reproduction are **not** certified by the isolated Chromium suite. Network analytics delivery is intentionally excluded. No production data was modified.
