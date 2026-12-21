@@ -2,6 +2,8 @@
 
 **Status:** approved; implemented in development PR #3, not deployed. **Scope:** component audit B1–B4. [Interactive before/after review](form-review.html) · [Pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/ced4fa861adcaa908deef882ebcde70e76d029a6/painters-arsenal/design-system/form-review.html).
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 ## 1. Previous production baseline
 
 All use 6px radius, input-bg, line-card border and shadow-inset; focused border uses focus-ring, and keyboard focus-visible has a 2px outline with 3px offset. Hover styling is not explicitly defined.
