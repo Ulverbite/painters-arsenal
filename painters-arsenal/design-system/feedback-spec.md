@@ -2,6 +2,8 @@
 
 **Status:** approved and implemented in the development branch, 21 December 2026. Original v0.10.0 baseline: `d0d76a00d84518c42edd62506c3f7fb40b682993`. [Interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/e97630cf5fff6563dbaf96295d4bb83cb25a343c/painters-arsenal/design-system/feedback-review.html) uses the pinned baseline and isolated proposal overrides. It does not access collection storage, process consent choices, send analytics, or change privacy content.
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 ## 1. Baseline effective inventory
 
 | Family | Current source and variants | Effective geometry / typography | Finding |
