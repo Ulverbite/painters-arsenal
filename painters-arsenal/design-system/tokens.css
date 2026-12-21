@@ -1,4 +1,4 @@
-/* Painters Arsenal Design System v0.9.0
+/* Painters Arsenal Design System v0.10.0
    Wet Palette Studio · semantic tokens shared by the tracker and style guide.
    Update the corresponding documentation and verify both themes when changing a token. */
 
@@ -134,6 +134,14 @@
   --status-dot-size:var(--space-8);
   --progress-ring-size:var(--space-48);
 
+  /* Composite surface and row layout — shared spacing primitives. */
+  --panel-padding: var(--space-24);
+  --panel-gap: var(--space-20);
+  --panel-header-gap: var(--space-12);
+  --panel-content-gap: var(--space-16);
+  --row-padding-block: var(--space-8);
+  --row-padding-inline: var(--space-12);
+
   /* Legacy compatibility — do not use for new components */
   --bg-dark: #1d1d1b;
   --bg-dark-elevated: #242422;
@@ -204,6 +212,7 @@
     --workspace-columns: 2;
     --workspace-gutter: var(--space-24);
     --card-padding: var(--space-16);
+    --panel-padding: var(--space-20);
   }
 }
 
@@ -213,12 +222,14 @@
     --grid-gap: var(--space-12);
     --card-padding: var(--space-16);
     --section-gap: var(--space-20);
+    --panel-gap: var(--space-12);
   }
 }
 
 @media (max-width: 540px) {
   :root {
     --workspace-gutter: var(--space-12);
+    --panel-padding: var(--space-16);
     --control-padding: var(--space-12);
   }
 }
