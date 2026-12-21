@@ -1,0 +1,48 @@
+# Composite Components — v0.10.0 proposal
+
+**Status:** proposed for review, 21 December 2026. Runtime CSS, tokens, markup and collection logic remain at approved v0.9.0. Baseline: `3fc558b1e0b5e8abb0996aa99fff7dc1960dc990`. [Interactive before/after review](composite-review.html) uses the frozen baseline CSS and review-only overrides inside actual-width iframes; it never accesses collection storage. The fixtures are representative (lists show selected rows).
+
+## 1. Effective inventory
+
+Values below are effective source-cascade values, not superseded declarations. All large surfaces already use `bg-surface`, 1px `line-card`, radius 8 and `shadow-surface` (owned recipe border is a semantic state); compact rows and match chips use radius 6 without elevation.
+
+| Component | Current anatomy / effective sizing | Variants / interactions |
+| --- | --- | --- |
+| Stat Card (.stat-card) | Label P3 Medium 13; value H1 Bold 28 / compact 24 at ≤540; denominator 16; physical total P5 11; 6px metadata gap; card-padding 20/16/12 (desktop / ≤1100 / ≤360), outer content gap 16 / 4 at ≤540; ring 48/40/28; rows vertically centered | Collected, missing, spares, completion. 0 / intermediate / full; read-only. Missing value uses missing colour; other values primary. At ≤350 completion reflows in three rows. |
+| Recipe Card (.recipe-card) | Title H4 Semibold 14, artist P4 Regular 12, 4px gap; 24px badge; header/footer gap 16, controls gap 8; card-padding 20/16/12; minimum 112px; title block min-width 90px; top and footer wrap | Missing (0); Owned (1); Spare (2+); owned border for both owned variants. Missing border strengthens on hover, owned border does not change. Only checkbox and stepper are interactive. |
+| Surface Panel (.surface-panel) | 20px vertical / 24px horizontal; 16px all sides ≤540; header H3 Semibold 16 + status dot/count; optional 40px action; 12px header gap and divider inset, 16px to content; min header 53px; list gap 8 and max-height 520px, scrollable | Wanted / Spares; optional copy action; 0 / one / many rows. Not clickable. |
+| Compact Row (.compact-row) | Title P3 Medium 13 / artist P4 Regular 12; 8px vertical / 12px horizontal padding; 12px horizontal gap; min-height 60px; page surface; Add button or stepper | Wanted with Add, Spare with stepper and spare amount. Only nested controls interactive; rerender restores existing focus. Stepper outer height is 38/50px so row minima can differ on touch. |
+| Trade Box (.trade-box) | 20px all sides, 16px ≤540; H2 Semibold 18; content stack 16px gap; field subgroups 6px; actions wrap with 8px gap | Share (nickname/read-only textarea/Copy/Export), Compare (identity/editable input/Compare/Import/Clear). Existing native and control states. No panel hover. |
+| Trade Match (.match-card / .match-chip) | 20px all sides, 16px ≤540; green P3 Medium 13 match label + neutral count; 12px to content; list gap 8px; chips P3 13, 6×12 padding, 6 radius; empty P2 14 | Receive / give; no trader yet, imported no matches, one/many matches. Passive labels/chips with name and quantity; no selected or hover variant. |
+| Empty State (.empty-state / .match-empty) | 14px secondary. Catalogue/list: centered, 32px vertical / 16px horizontal; match: inline, no extra padding | No matching recipe cards / no spare copies / no missing cards / not loaded / loaded no matches. Context-specific text; no action unless already provided by surrounding controls. |
+
+Shared layout: Catalogue and overview use responsive foundation grid and existing gutter. Split, trade and match grids have 20px gaps; trade workspace alone changes to 12px ≤540. Split/trade/match stack at ≤820px.
+
+## 2. Proposed common contract
+
+Do not change any approved typography **sizes**, colors, radii, elevation, button/field/badge/stepper geometry or state semantics. One intentional hierarchy change maps Trade Match headings from P3 13px Medium to the already approved H3 16px Semibold (Space Grotesk); existing state-owned foreground remains. No new size, radius, shadow or color primitive.
+
+| Layout property | Proposed |
+| --- | --- |
+| Collection cards (Stat / Recipe) | Retain foundation card-padding: 20px >1100, 16px 361–1100, 12px ≤360; shared radius 8 / border / surface elevation. |
+| Workspace panels (Surface / Trade Box / Match) | Consistent all-side 24px >1100, 20px 541–1100, 16px ≤540. Alias `--panel-padding` selects existing space tokens. |
+| Split, trade and match grids | 20px gap >820, 12px ≤820; equal minmax(0,1fr) columns then stack at ≤820. Alias `--panel-gap`. No extra outer container background or padding. |
+| Panel anatomy | Optional header, content region, optional actions. H3 for list and match heading (16px), H2 for trade task title (18px); heading semantics follow existing DOM. Title/count/action can wrap rather than clip. Header divider remains only on collection lists. 12px header gap/inset, 16px content separation, trade content stack 16px, match header-to-chips 12px. |
+| Compact Row | Radius 6, page surface, 8px block / 12px inline, 12px gap, grow with content; minimum 60px desktop, 66px small/coarse to fit 50px outer stepper + 16px padding. Derive minimum using existing button/stepper sizing and padding; 1px border remains geometry, not spacing token. |
+| Empty State | P2 Regular 14, line-height 1.5, secondary colour. Centered block 32×16px or inline match variant (0 additional padding). No new illustration, card, action or message. |
+
+### Component-specific refinements
+
+- Stat Card: top-align the label/value stacks in a shared grid row, vertically center the existing completion ring. Preserve the narrow ≤350 layout; allow large numeric values to wrap, never shrink.
+- Recipe Card: preserve 16px separation between header/footer, 4px title-to-artist, 8px header/footer control gap, the current 112px minimum (layout guardrail, not spacing scale), grid stretch and border state. Let the title block use an adaptive 12ch flex basis and wrap long/unbroken names. Badge keeps its full content. No whole-card click/pressed/focus.
+- Surface Panel: replace unexplained 53px minimum header with calculated Medium button height + 12px inset + 1px separator. Allow content to grow and action to wrap right-aligned; count remains neutral. Keep list max-height 520px (scroll-region constraint, not spacing primitive).
+- Compact Row: info grows from a content-based 12ch basis; stepper/Add never compress; wrap the action to the right of a second line when required. Short rows share minimum rhythm, long rows expand; exact alignment is not forced across unrelated content. No whole-row hover or click.
+- Trade Box: shared panel padding and gaps; retain existing control identities and labels. Action clusters may wrap; no invented busy state or sticky footer.
+- Trade Match: title 16px H3, 8px label/count gap, wrap long content; chips remain noninteractive and fit within panel width. Match count measures distinct titles, not quantities.
+- Empty State: existing exact messages remain intact, contextual distinction between before import and loaded-but-no-matches, center only in Catalogue/Wanted & Spares. No artificial success or error variant.
+
+## 3. Responsive and interaction checks
+
+Review typical, empty, complete and stress fixtures in both themes and at 320, 390, 540, 820 and 1280px in the visual review. Stress fixture uses 59/60 distinct owned titles at 999999 copies per owned title, exceptionally long title/artist, a 6-digit spare badge and stepper, long match names, counts 0 / 1 / 59 / 60. All quantities are illustrative, no user collection. Use the existing application controls and no fake runtime interactions in the review.
+
+After explicit approval: implement the scoped proposal as shared runtime CSS and aliases; consolidate redundant overrides; retain all IDs, semantics, focus recovery, native confirmation, read-only vs editable state, storage/trade logic. Update token documentation, visual style guide, audit, PR, and run actual-app QA with 320/360/390/540/820/1280px × themes × views, empty, populated, maximum values, long names, real focus, add/copy/restore/compare and no measured horizontal overflow. Physical-device regression remains before merge. No production changes or merge on this proposal alone.
