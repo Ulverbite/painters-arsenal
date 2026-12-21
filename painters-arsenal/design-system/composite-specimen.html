@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-variant="current">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Composite component specimens</title>
+<link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/3fc558b1e0b5e8abb0996aa99fff7dc1960dc990/painters-arsenal/fonts/fonts.css?v=2"><link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/3fc558b1e0b5e8abb0996aa99fff7dc1960dc990/painters-arsenal/design-system/tokens.css"><link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/3fc558b1e0b5e8abb0996aa99fff7dc1960dc990/painters-arsenal/styles.css">
+<style>
+/* Candidate only, scoped to proposed specimen. Not loaded by the application. */
+:root[data-variant="proposed"] {
+  --panel-padding:var(--space-24);
+  --panel-gap:var(--space-20);
+  --panel-header-gap:var(--space-12);
+  --panel-content-gap:var(--space-16);
+  --row-padding-block:var(--space-8);
+  --row-padding-inline:var(--space-12);
+}
+@media(max-width:1100px){:root[data-variant="proposed"]{--panel-padding:var(--space-20)}}
+@media(max-width:820px){:root[data-variant="proposed"]{--panel-gap:var(--space-12)}}
+@media(max-width:540px){:root[data-variant="proposed"]{--panel-padding:var(--space-16)}}
+[data-variant="proposed"] .stat-card{align-items:flex-start}
+[data-variant="proposed"] .stat-card .progress-ring-wrap{align-self:center}
+@media(max-width:350px){[data-variant="proposed"] .stat-card--completion{align-items:center}}
+[data-variant="proposed"] .stat-meta{gap:var(--space-6)}
+[data-variant="proposed"] .recipe-info{flex:1 1 12ch;min-width:0;overflow-wrap:anywhere}
+[data-variant="proposed"] .recipe-artist{overflow:visible}
+[data-variant="proposed"] .recipe-card-bottom{gap:var(--space-8)}
+[data-variant="proposed"] .surface-panel,
+[data-variant="proposed"] .trade-box,
+[data-variant="proposed"] .match-card{padding:var(--panel-padding);min-width:0}
+[data-variant="proposed"] .split-grid,
+[data-variant="proposed"] .trade-workspace,
+[data-variant="proposed"] .match-grid{gap:var(--panel-gap)}
+[data-variant="proposed"] .split-grid,
+[data-variant="proposed"] .trade-workspace,
+[data-variant="proposed"] .match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:820px){[data-variant="proposed"] .split-grid,[data-variant="proposed"] .trade-workspace,[data-variant="proposed"] .match-grid{grid-template-columns:minmax(0,1fr)}}
+[data-variant="proposed"] .panel-head{flex-wrap:wrap;gap:var(--panel-header-gap);padding-bottom:var(--space-12);margin-bottom:var(--panel-content-gap)}
+[data-variant="proposed"] .split-grid .panel-head{min-height:calc(var(--button-height-md) + var(--space-12) + 1px)}
+[data-variant="proposed"] .panel-title{flex:1 1 12ch;line-height:1.35;overflow-wrap:anywhere}
+[data-variant="proposed"] .panel-head .btn{flex-shrink:0;margin-inline-start:auto}
+[data-variant="proposed"] .compact-row{flex-wrap:wrap;gap:var(--space-12);padding:var(--row-padding-block) var(--row-padding-inline)}
+[data-variant="proposed"] .split-grid .compact-row{min-height:calc(max(var(--button-height-lg), var(--stepper-target) + 2 * var(--space-2) + 2px) + 2 * var(--row-padding-block))}
+[data-variant="proposed"] .compact-row-info{flex:1 1 12ch;min-width:0;overflow-wrap:anywhere}
+[data-variant="proposed"] .compact-row .stepper,[data-variant="proposed"] .compact-row .btn{margin-inline-start:auto;flex-shrink:0}
+[data-variant="proposed"] .trade-box{gap:var(--panel-content-gap)}
+[data-variant="proposed"] .trade-box-title{line-height:1.35;overflow-wrap:anywhere}
+[data-variant="proposed"] .match-label{font:var(--type-weight-semibold) var(--type-heading-3-size)/1.35 var(--font-display);letter-spacing:-.015em;gap:var(--space-8);flex-wrap:wrap;overflow-wrap:anywhere}
+[data-variant="proposed"] .match-label .count-badge{margin-inline-start:auto}
+[data-variant="proposed"] .match-chip{max-width:100%;overflow-wrap:anywhere}
+[data-variant="proposed"] .empty-state,[data-variant="proposed"] .match-empty{font:var(--type-weight-regular) var(--type-paragraph-2-size)/1.5 var(--font-sans);color:var(--ink-secondary);overflow-wrap:anywhere}
+
+/* Specimen shell only. The child viewport is the chosen real CSS width. */
+body{min-height:100vh}
+.specimen-main{padding-block:var(--space-16) var(--space-24)}
+.specimen-main .overview-grid{margin-bottom:var(--section-gap)}
+.sample-section{margin-bottom:var(--space-24)}
+.sample-section>h2{font:var(--type-weight-semibold) var(--type-heading-3-size)/1.35 var(--font-display);margin-bottom:var(--space-12);color:var(--ink-secondary)}
+.sample-section:last-child{margin-bottom:0}
+.specimen-main .stat-card,.specimen-main .recipe-card,.specimen-main .compact-row,.specimen-main .trade-box,.specimen-main .match-card{cursor:default}
+.specimen-main .static-control{pointer-events:none}
+.specimen-main .card-index input{pointer-events:none}
+.specimen-main .compact-list{scrollbar-gutter:auto}
+.specimen-main textarea{resize:none}
+@media(max-width:540px){.specimen-main{padding-block:var(--space-12) var(--space-20)}}
+</style></head>
+<body><main id="root" class="app-main specimen-main"></main>
+<script>
+const params=new URLSearchParams(location.search);
+const variant=params.get('variant')==='proposed'?'proposed':'current';
+const theme=params.get('theme')==='light'?'light':'dark';
+const scenario=['typical','empty','complete','stress'].includes(params.get('scenario'))?params.get('scenario'):'typical';
+const view=['all','catalogue','share','compare'].includes(params.get('view'))?params.get('view'):'all';
+document.documentElement.dataset.variant=variant;document.documentElement.dataset.theme=theme;
+const stress=scenario==='stress',empty=scenario==='empty',complete=scenario==='complete';
+const icon=(plus)=>'<svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="'+(plus?'M8 3v10M3 8h10':'M3 8h10')+'"/></svg>';
+const btn=(label,primary=false,leading='')=>'<span class="btn '+(primary?'btn-primary':'btn-secondary')+' static-control">'+leading+label+'</span>';
+const count=n=>'<span class="count-badge">'+n+'</span>';
+const badge=n=>'<span class="status-pill '+(n>1?'spare':n?'owned':'missing')+'">'+(n>1?'+'+(n-1)+' '+(n===2?'spare':'spares'):n?'Owned':'Missing')+'</span>';
+const stepper=n=>'<div class="stepper static-control" aria-label="Quantity '+n+'"><button class="stepper-btn" type="button" tabindex="-1" '+(n===0?'disabled':'')+' aria-label="Remove one copy">'+icon(false)+'</button><output class="stepper-val">'+n+'</output><button class="stepper-btn" type="button" tabindex="-1" '+(n===999999?'disabled':'')+' aria-label="Add one copy">'+icon(true)+'</button></div>';
+const rec=(name,artist,n,i)=>'<article class="recipe-card'+(n>0?' is-owned':'')+'"><div class="recipe-card-top"><div class="recipe-info"><h3 class="recipe-title">'+name+'</h3><p class="recipe-artist">'+artist+'</p></div>'+badge(n)+'</div><div class="recipe-card-bottom"><label class="card-index static-control"><input type="checkbox" tabindex="-1" aria-label="Own '+name+'" '+(n?'checked':'')+'><span>#'+String(i).padStart(2,'0')+'</span></label>'+stepper(n)+'</div></article>';
+const row=(name,artist,n)=>'<div class="compact-row"><div class="compact-row-info"><div class="compact-row-title">'+name+'</div><div class="compact-row-artist">'+artist+(n>1?' · '+(n-1)+' '+(n===2?'spare':'spares'):'')+'</div></div>'+(n>1?stepper(n):btn('Add',false,icon(true)))+'</div>';
+const emptyState=(s,match=false)=>'<div class="'+(match?'match-empty':'empty-state')+'">'+s+'</div>';
+const stat=(label,value,extra='',cls='')=>'<div class="stat-card"><div class="stat-meta"><span class="stat-label">'+label+'</span><span class="stat-value '+cls+'">'+value+'</span>'+extra+'</div></div>';
+const stats={typical:{owned:33,missing:27,spares:3,physical:36,pct:55},empty:{owned:0,missing:60,spares:0,physical:0,pct:0},complete:{owned:60,missing:0,spares:0,physical:60,pct:100},stress:{owned:59,missing:1,spares:58999882,physical:58999941,pct:98}}[scenario];
+const svg='<div class="progress-ring-wrap" aria-hidden="true"><svg class="progress-ring" viewBox="0 0 56 56"><circle class="progress-ring-bg" cx="28" cy="28" r="22"/><circle class="progress-ring-fill" data-empty="'+(stats.owned===0)+'" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="'+(2*Math.PI*22*(1-stats.owned/60)).toFixed(2)+'"/></svg></div>';
+const overview='<div class="overview-grid">'+stat('Collected',stats.owned+' <span class="stat-denom">/ 60</span>')+stat('Missing',stats.missing,'','is-missing')+stat('Spare copies',stats.spares,'','is-spare')+'<div class="stat-card stat-card--completion"><div class="stat-meta"><span class="stat-label">Completion</span><span class="stat-value is-progress">'+stats.pct+'%</span><span class="physical-total">'+stats.physical+' physical cards</span></div>'+svg+'</div></div>';
+const long=stress?'NMM Golden Armour — exceptionally long recipe name':'NMM Golden Armour';
+const artist=stress?'FlameonminiaturesWithAnUnbrokenLongNickname':'Flameonminiatures';
+const catalogue='<div class="catalogue-result">'+(empty?'0 cards shown':stress?'4 cards shown':'4 cards shown')+'</div><div class="card-grid">'+(empty?'<div class="empty-state" style="grid-column:1/-1">No matching recipe cards.</div>':rec('Basic Fur','Trained to Paint',complete?1:0,5)+rec('Blue Cloak','Nrmpaint',stress?999999:1,8)+rec(long,artist,stress?999999:complete?1:4,31)+rec('Stone Floor (3D Rocks)','Mb_shizune',stress?999999:1,45))+'</div>';
+const panel=(title,dot,n,action,content)=>'<section class="surface-panel"><div class="panel-head"><h2 class="panel-title"><span class="dot dot-'+dot+'" aria-hidden="true"></span>'+title+count(n)+'</h2>'+action+'</div><div class="compact-list">'+content+'</div></section>';
+const spares=empty||complete?emptyState('No spare copies yet.'):row(long,artist,stress?999999:4)+(stress?row('Stone Floor (3D Rocks)','Mb_shizune',999999):'');
+const wanted=complete?emptyState('No missing cards.'):empty?row('Basic Fur','Trained to Paint',0)+row('Alien Blue Armour','javilozano_miniatures',0):row('Basic Fur','Trained to Paint',0)+(stress?'':row('Alien Blue Armour','javilozano_miniatures',0)+row('Yellow Skin','Durgin Paint Forge',0));
+const share='<div class="split-grid">'+panel('Spares to trade','spare',empty||complete?0:stress?59:1,btn('Copy list'),spares)+panel('Still missing','missing',stats.missing,'',wanted)+'</div>';
+const match=(title,n,items)=>'<section class="match-card"><div class="match-label"><span>'+title+'</span>'+count(n)+'</div><div class="match-list">'+(items.length?items.map(s=>'<span class="match-chip">'+s+'</span>').join(''):emptyState(empty?'No matching cards yet.':'No matching cards.',true))+'</div></section>';
+const compare='<div class="trade-workspace"><section class="trade-box"><h2 class="trade-box-title">Share your trade list</h2><div class="collector-field"><label>Collector nickname (optional)</label><input class="field field-lg static-control" value="ExamplePainter" tabindex="-1" aria-label="Example collector nickname" spellcheck="false"><p class="collector-help">Remembered on this device. Included in exported files and copied trade messages.</p></div><div class="field-group"><span class="field-label">Your trade message (read-only)</span><textarea class="field field-area static-control" readonly tabindex="-1" aria-label="Example trade message">Painters Arsenal - looking to trade!&#10;WANTED: Basic Fur&#10;DUPLICATES: '+(empty||complete?'None':long+' ×'+(stress?'999998':'3'))+'</textarea></div><div class="trade-actions">'+btn('Copy message',true)+btn('Export trade JSON')+'</div></section><section class="trade-box"><h2 class="trade-box-title">Compare with another collector</h2><div class="collector-field"><span class="collector-field-label">Trader nickname</span><div class="peer-identity '+(empty?'is-empty':'')+'"><span>'+(empty?'No trader loaded':'ExampleTrader')+'</span></div><p class="collector-help">'+(empty?'Import JSON or paste a trade message to identify the trader.':'Imported from a trade message')+'</p></div><textarea class="field field-area static-control" tabindex="-1" aria-label="Example pasted trade list" placeholder="Paste a trade message or JSON here...">'+(empty?'':'Looking to trade!&#10;WANTED: '+long+'&#10;DUPLICATES: Basic Fur')+'</textarea><div class="trade-actions">'+btn('Compare',true)+btn('Import trade JSON')+(empty?'':btn('Clear'))+'</div></section><div class="trade-info">'+(empty?'No trade list loaded.':'Trade list loaded · Matches update as you edit your collection.')+'</div><div class="match-grid">'+match('They have, I need',empty||complete?0:1,empty||complete?[]:['Basic Fur · 1 available'])+match('I have, they need',empty||complete?0:stress?2:1,empty||complete?[]:stress?[long+' · 999998 available','Stone Floor (3D Rocks) · 999998 available']:[long+' · 3 available'])+'</div></div>';
+const section=(title,body)=>'<section class="sample-section"><h2>'+title+'</h2>'+body+'</section>';
+document.getElementById('root').innerHTML=section('Stat Cards',overview)+(view==='all'||view==='catalogue'?section('Recipe Cards · catalogue',catalogue):'')+(view==='all'||view==='share'?section('Panels & Compact Rows',share):'')+(view==='all'||view==='compare'?section('Trade Boxes & Match Panels',compare):'');
+</script></body></html>
