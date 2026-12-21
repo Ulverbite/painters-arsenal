@@ -179,6 +179,19 @@ button {
   flex: 1;
 }
 
+/* Application startup — same surfaces/type/space as existing panels.
+   Even a partially initialized module must not expose editable data. */
+html[data-startup] .overview-grid,
+html[data-startup] .app-main .tab-panel,
+html[data-startup] #storage-warning,
+html[data-startup] #storage-recovery,
+html[data-startup] .feedback-stack{display:none!important}
+.startup-panel{margin-bottom:var(--section-gap);overflow-wrap:anywhere}
+.startup-panel h2{margin:0 0 var(--space-8)}
+.startup-panel p{margin:0;color:var(--ink-secondary)}
+.startup-panel .btn{margin-top:var(--space-16)}
+.startup-panel noscript p{margin-top:var(--space-8)}
+
 /* Overview Strip */
 .overview-grid {
   display: grid;
@@ -424,6 +437,30 @@ button {
 .card-index input{
   width:var(--checkbox-size);height:var(--checkbox-size);flex:0 0 var(--checkbox-size);
   accent-color:var(--state-owned);border-color:var(--checkbox-border);cursor:pointer;
+}
+/* Only the unchecked indicator is styled: share field surface and elevation.
+   A stronger semantic checkbox edge keeps the small control distinguishable.
+   Checked and indeterminate indicators keep the native platform checkmark. */
+.card-index input:where(:not(:checked):not(:indeterminate)){
+  -webkit-appearance:none;appearance:none;
+  background:var(--input-bg);border:1px solid var(--checkbox-border);
+  border-radius:var(--radius-4);box-shadow:var(--shadow-inset);
+}
+.card-index input:where(:not(:checked):not(:indeterminate):not(:disabled):hover:not(:focus)){
+  border-color:var(--ink-secondary);
+}
+.card-index input:where(:not(:checked):not(:indeterminate):focus){
+  border-color:var(--focus-ring);
+}
+.card-index input:where(:not(:checked):not(:indeterminate):disabled){
+  background:var(--ctrl-bg);border-color:var(--line-card);box-shadow:none;
+}
+/* Defer to the platform checkbox in forced-colors mode. */
+@media(forced-colors:active){
+  .card-index input:where(:not(:checked):not(:indeterminate)){
+    -webkit-appearance:auto;appearance:auto;background:revert;border:revert;
+    border-radius:revert;box-shadow:none;
+  }
 }
 .card-index input:checked{border-color:var(--state-owned)}
 .card-index input:disabled,.card-index:has(input:disabled){cursor:default}
