@@ -1,5 +1,5 @@
 /* Optional Cloudflare Web Analytics. No external request before explicit opt-in. */
-(function(){
+export function initAnalytics(canReload){
  'use strict';
  const KEY='painters-arsenal.analytics-consent.v1';
  const $=id=>document.getElementById(id);
@@ -25,7 +25,7 @@
   document.head.append(policy);blocked=true;beacon.remove();
  }
  function safeReload(){
-  return !(typeof unsaved!=='undefined'&&unsaved)&&!(typeof peer!=='undefined'&&peer)&&!$('other-trade-input')?.value?.trim();
+  return canReload();
  }
  function finishWithdrawal(saved){
   stop();
@@ -70,4 +70,4 @@
     if(!panel.hidden&&document.activeElement===settings)title.focus({preventScroll:true});
   }),{once:true});
  }
-})();
+}
