@@ -2,6 +2,8 @@
 
 **Status:** v0.9.0 approved and implemented on the development branch, 20 December 2026. Scope: component audit C2, C4, C5, with C1 summary context and D5 match counts. [Interactive before/after review](badge-progress-review.html) · [Verified pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html).
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 ## 1. Effective v0.8.0 baseline
 
 | Component | Effective geometry | Typography and colour | Semantics / states |
