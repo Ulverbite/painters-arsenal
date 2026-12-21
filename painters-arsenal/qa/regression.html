@@ -16,6 +16,10 @@ window.qaFixture=function(id,w){
  const broadcast=(key,oldValue,newValue)=>{for(const [other,win] of f.frames){if(other!==id){try{win.dispatchEvent(new win.StorageEvent('storage',{key,oldValue,newValue}));}catch(e){f.errors.push(String(e));}}}};
  const storage={get length(){return f.data.size;},key:i=>Array.from(f.data.keys())[i]??null,getItem(k){if(k===S&&opts.readPlan?.length){const step=opts.readPlan.shift();if(step?.replace!==undefined)f.data.set(S,step.replace);if(step?.fail)throw new w.DOMException('QA intermittent read failure','SecurityError');}if(k===S&&opts.failRead)throw new w.DOMException('QA read unavailable','SecurityError');return f.data.get(String(k))??null;},setItem(k,v){k=String(k);v=String(v);if((k===S&&opts.failCollection)||(k===C&&opts.failConsent)||(k===T&&opts.failTheme)||(k===N&&opts.failNickname)||(k.startsWith(S+'.recovery.')&&opts.failRecovery))throw new w.DOMException('QA storage unavailable','QuotaExceededError');const oldValue=f.data.get(k)??null;f.data.set(k,v);if(oldValue!==v)broadcast(k,oldValue,v);},removeItem(k){k=String(k);const oldValue=f.data.get(k)??null;f.data.delete(k);if(oldValue!==null)broadcast(k,oldValue,null);},clear(){f.data.clear();broadcast(null,null,null);}};
  Object.defineProperty(w,'localStorage',{configurable:true,value:storage});
+ if(opts.noLocks)Object.defineProperty(w.navigator,'locks',{configurable:true,value:undefined});
+ if(opts.legacyResize)Object.defineProperty(w,'ResizeObserver',{configurable:true,value:undefined});
+ if(opts.legacyMedia){const matchMedia=w.matchMedia.bind(w);w.matchMedia=query=>{const m=matchMedia(query);Object.defineProperty(m,'addEventListener',{configurable:true,value:undefined});return m;};}
+
  Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async value=>{if(opts.failClipboard)throw Error('QA clipboard denied');f.clipboard=value;}}});
  w.document.execCommand=command=>{if(command==='copy'&&opts.legacyCopy){f.clipboard=w.document.activeElement.value;return true;}return false;};
  w.confirm=message=>{f.prompts.push(message);if(opts.confirmReplace!==undefined){f.data.set(S,opts.confirmReplace);delete opts.confirmReplace;}return opts.confirm!==false;};
@@ -167,6 +171,45 @@ async function renderEquivalence(ids){
  pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles');
 }
 
+
+async function compatibilityRegression(){
+ // Sequential operations remain supported where Web Locks are absent; this is not a concurrency guarantee.
+ fresh({[C]:'decline',[T]:'dark'});Object.assign(fixture.options.app,{noLocks:true,legacyResize:true,legacyMedia:true});
+ size(app,1280,850);await load(app);check(!w(app).navigator.locks,'No-locks fixture');
+ click(app,'#sets button[data-action="plus"]');await until(()=>stat(app,'owned')==='1','No locks add');
+ click(app,'#sets button[data-action="plus"]');await until(()=>stat(app,'spare')==='1','No locks spare');
+ click(app,'#backup');const backup=JSON.parse(await fixture.downloads.at(-1).text());check(Object.values(backup.counts)[0]===2,'No locks backup');
+ click(app,'#sets button[data-action="plus"]');await until(()=>stat(app,'spare')==='2','No locks edit');
+ file(app,backup);await until(()=>stat(app,'spare')==='1','No locks restore');await load(app);
+ check(stat(app,'owned')==='1'&&stat(app,'spare')==='1','No locks persisted');
+ check($(app,'#search').placeholder==='Search cards or artists...','Legacy media wide');
+ await resize(app,320,720);await until(()=>$(app,'#search').placeholder==='Search cards','Legacy matchMedia addListener');
+ click(app,'#tab-compare');input(app,'#other-trade-input','invalid trade');click(app,'#btn-run-compare');check(text(app,'#notice').startsWith('Import failed:'),'Legacy resize/notice');
+ click(app,'#privacy-settings');file(app,{type:'painters-arsenal-collection',version:1,counts:{[('QA unknown card '.repeat(50)).trim()]:1}});
+ await until(()=>text(app,'#notice').startsWith('Restore failed: Unknown card ID:'),'Legacy notice long error');
+ await resize(app,320,360);await until(()=>$(app,'#notice').tabIndex===0,'Legacy resize fallback focus');
+ const g=geometry(app);check(g.toast&&g.consent&&g.toast.bottom<=g.consent.top-11.9&&g.doc<=g.client+1,'Legacy resize fallback geometry');
+ pass('Compatibility fallbacks: no Web Locks sequential edit/Backup/Restore/reload; legacy matchMedia and resize/scroll focus');
+}
+
+async function moduleAssetRegression(){
+ // Confirm every exact versioned URL requested by the unbundled module graph is served as JavaScript.
+ const html=await fetchSource('index.html');
+ const entry=html.match(/<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)["'][^>]*>/i);check(entry,'Module entry absent');
+ const seen=new Set(),cachePolicies=new Set();
+ async function visit(url){
+  if(seen.has(url))return;seen.add(url);check(url.startsWith(base),'Unexpected module origin/path '+url);
+  const r=await fetch(url,{cache:'no-store'});check(r.ok,'Module HTTP '+r.status+' '+url);
+  const mime=(r.headers.get('content-type')||'').split(';')[0].trim();
+  check(['application/javascript','text/javascript','application/ecmascript','text/ecmascript','application/x-javascript'].includes(mime),'Incorrect JS MIME '+mime+' '+url);
+  cachePolicies.add(r.headers.get('cache-control')||'(not supplied)');
+  const code=await r.text();for(const m of code.matchAll(/^\s*import\s+[^;\n]*?\sfrom\s+['"]([^'"]+)['"]\s*;?/gm))await visit(new URL(m[1],url).href);
+ }
+ await visit(new URL(entry[1],base).href);
+ check(seen.size===12,'Expected 12 runtime modules, got '+seen.size);
+ pass(seen.size+' versioned module URLs: successful HTTP and JavaScript MIME on this preview host; cache-control: '+[...cachePolicies].join(' | '));
+}
+
 async function run(){
  if(busy)return;busy=true;for(const b of document.querySelectorAll('.qa-controls button'))b.disabled=true;results=[];allErrors=[];output.textContent='';status.textContent='Running…';
  try{
@@ -199,20 +242,22 @@ async function run(){
  // Exercise real browser localStorage and Web Locks using an isolated, random QA namespace.
  const {createCollection}=await import(new URL('js/collection.js?v=1',base).href),{createCollectionStorage,STORAGE}=await import(new URL('js/storage.js?v=1',base).href);
  const prefix='pa-qa-'+crypto.randomUUID()+'.',testKeys=new Set(),isolatedStorage={getItem:k=>localStorage.getItem(prefix+k),setItem(k,v){const full=prefix+k;testKeys.add(full);localStorage.setItem(full,v);}};
- check(!!navigator.locks&&typeof navigator.locks.request==='function','Native Web Locks unavailable');
- const isolatedLocks={request:(key,work)=>navigator.locks.request(prefix+key,work)};
+ const hasNativeLocks=!!navigator.locks&&typeof navigator.locks.request==='function';
+ const isolatedLocks=hasNativeLocks?{request:(key,work)=>navigator.locks.request(prefix+key,work)}:undefined;
  try{
   check(localStorage.getItem(prefix+STORAGE)===null,'Random QA namespace already occupied');
   const a=createCollection(),b=createCollection(),make=collection=>createCollectionStorage({collection,getStorage:()=>isolatedStorage,getLocks:()=>isolatedLocks});
-  const sa=make(a),sb=make(b);await Promise.all([sa.editCount(ids[0],'plus'),sb.editCount(ids[1],'plus'),sa.editCount(ids[0],'plus')]);
+  const sa=make(a),sb=make(b);if(hasNativeLocks)await Promise.all([sa.editCount(ids[0],'plus'),sb.editCount(ids[1],'plus'),sa.editCount(ids[0],'plus')]);else{await sa.editCount(ids[0],'plus');await sb.editCount(ids[1],'plus');await sa.editCount(ids[0],'plus');}
   const reloaded=createCollection(),sr=make(reloaded);sr.refreshStored();
   const nativeCounts=JSON.parse(localStorage.getItem(prefix+STORAGE)).counts;
-  check(nativeCounts[ids[0]]===2&&nativeCounts[ids[1]]===1&&reloaded.count(ids[0])===2&&reloaded.count(ids[1])===1,'Native Web Locks/storage lost counts');
+  check(nativeCounts[ids[0]]===2&&nativeCounts[ids[1]]===1&&reloaded.count(ids[0])===2&&reloaded.count(ids[1])===1,'Native storage lost counts');
  }finally{for(const key of testKeys)localStorage.removeItem(key);}
- check(localStorage.getItem(prefix+STORAGE)===null,'QA namespace not cleaned up');pass('Real browser localStorage and Web Locks: concurrent operations, exact persisted counts, readback, isolated QA namespace cleaned');
+ check(localStorage.getItem(prefix+STORAGE)===null,'QA namespace not cleaned up');pass(hasNativeLocks?'Real browser localStorage and Web Locks: concurrent operations, exact persisted counts, readback, isolated QA namespace cleaned':'Real browser localStorage: sequential edits, exact persisted counts, readback, isolated QA namespace cleaned (native Web Locks unavailable; concurrency not tested)');
  await coreRegression();
  await adapterRegression();
+ await compatibilityRegression();
  await renderEquivalence(ids);
+ await moduleAssetRegression();
  check(!allErrors.length,'Fixture JS errors: '+allErrors.join('; '));status.textContent='PASS — '+results.length+' test groups. See results below.';await reviewLong();
  }catch(e){results.push('FAIL — '+e.message);output.textContent=results.join('\n');status.textContent='FAIL — '+e.message;console.error(e);}finally{busy=false;for(const b of document.querySelectorAll('.qa-controls button'))b.disabled=false;}
 }
