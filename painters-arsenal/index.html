@@ -36,8 +36,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./design-system/tokens.css?v=11" />
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./design-system/tokens.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -111,6 +111,8 @@
   </header>
 
   <main class="app-main">
+    <div id="storage-warning" class="storage-warning" hidden></div>
+    <div id="storage-recovery" class="storage-recovery" hidden><p>Saved data could not be read. Download the original data before starting fresh, or use Restore with a valid backup.</p><div class="trade-actions"><button class="btn btn-secondary" id="download-recovery" type="button">Download original data</button><button class="btn btn-secondary" id="reset-recovery" type="button">Start fresh</button></div></div>
     <!-- Live Collection Overview -->
     <section class="overview-grid" aria-label="Collection summary">
       <div class="stat-card">
@@ -299,9 +301,21 @@
     </nav>
   </div>
 </section>
-<div class="footer-meta"><div id="storage-recovery" class="storage-recovery" hidden><p>Saved data could not be read. Download the original data before starting fresh, or use Restore with a valid backup.</p><div class="trade-actions"><button class="btn btn-secondary" id="download-recovery" type="button">Download original data</button><button class="btn btn-secondary" id="reset-recovery" type="button">Start fresh</button></div></div><p>Independent collection tracker · <span id="save-state" role="status">Stored on this device</span> · <a class="link-inline" href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent collection tracker by Ulverbite Miniatures, published with permission from <a class="link-inline" href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Redgrass does not operate the tracker. The Redgrass logo is used with permission; original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a class="link-inline" href="./privacy.html">Privacy notice</a> · <button class="text-button" id="privacy-settings" type="button" aria-controls="analytics-panel" aria-expanded="false">Privacy settings</button>.</p><p class="creator-copyright">© 2026 <a class="link-inline" href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
+<div class="footer-meta"><p>Independent collection tracker · <span id="save-state" role="status">Stored on this device</span> · <a class="link-inline" href="https://www.redgrasscreative.com/painters-arsenal/" target="_blank" rel="noopener">Official catalogue reference</a></p><p class="creator-disclaimer">An independent collection tracker by Ulverbite Miniatures, published with permission from <a class="link-inline" href="https://www.redgrasscreative.com/" target="_blank" rel="noopener noreferrer">Redgrass Creative</a>. Redgrass does not operate the tracker. The Redgrass logo is used with permission; original tutorial cards and artwork remain the property of their respective rights holders.</p><p class="creator-privacy"><strong>Privacy:</strong> No account is required. Your collection, optional nickname and preferences stay in your browser. Clearing browser site data may erase your collection. Use Backup to download a copy and Restore to recover it when needed. <a class="link-inline" href="./privacy.html">Privacy notice</a> · <button class="text-button" id="privacy-settings" type="button" aria-controls="analytics-panel" aria-expanded="false">Privacy settings</button>.</p><p class="creator-copyright">© 2026 <a class="link-inline" href="https://ulverbiteminiatures.com/" target="_blank" rel="noopener noreferrer">Ulverbite Miniatures</a>. Collection tracker only. All rights reserved.</p></div></footer></main>
 
+  <div class="feedback-stack">
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
+  <aside id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title" tabindex="-1">Optional usage analytics</h2>
+  <p>Allow Cloudflare Web Analytics to measure visits and page performance without analytics cookies. It receives page, referrer, browser and device information. Your collection and nickname are not included.</p>
+  <p>Both choices give you full access. Change your choice anytime in Privacy settings. <a class="link-inline" href="./privacy.html">Privacy notice</a>.</p>
+  <p id="analytics-status" class="analytics-status" role="status" hidden></p>
+  <div class="analytics-actions">
+    <button class="btn btn-secondary btn-lg" id="analytics-decline" type="button">Decline</button>
+    <button class="btn btn-secondary btn-lg" id="analytics-allow" type="button">Allow analytics</button>
+  </div>
+</aside>
+  </div>
 <script>
 'use strict';
 // Titles are deliberately preserved verbatim from the collector's notes.
@@ -437,7 +451,10 @@ function snapshot(){return {type:'painters-arsenal-collection',version:1,counts:
 let lastRaw=null,hasReadStorage=false,unsaved=false,storageIssue='',recoveryRaw=null;
 function storageStatus(issue){
  storageIssue=issue;
- $('save-state').textContent=issue==='unreadable'?'Unreadable saved collection — use recovery options below':issue==='conflict'?'Collection changed in another tab — Backup your unsaved edits before reloading or restoring':issue==='unavailable'||unsaved?'Not saved — use Backup':'Stored on this device';
+ const message=issue==='unreadable'?'Unreadable saved collection — use recovery notice above':issue==='conflict'?'Collection changed in another tab — Backup your unsaved edits before reloading or restoring':issue==='unavailable'||unsaved?'Not saved — use Backup':'Stored on this device';
+ $('save-state').textContent=message;
+ const warning=$('storage-warning');warning.hidden=issue==='unreadable'||!(issue==='conflict'||issue==='unavailable'||unsaved);
+ warning.textContent=warning.hidden?'':message;
  $('storage-recovery').hidden=recoveryRaw===null;
 }
 function refreshStored(){
@@ -497,7 +514,11 @@ function restoreCollection(next,startFresh=false){
   notify(ok?(startFresh?'New collection started. Original data preserved.':'Collection restored.'):'Collection restored in memory only. Use Backup to download a copy.',!ok);
  });
 }
-let noticeTimer;function notify(message,error=false){const el=$('notice');clearTimeout(noticeTimer);el.hidden=!message;el.textContent=message;el.classList.toggle('error',error);if(message&&!error)noticeTimer=setTimeout(()=>{el.hidden=true;},3500);}
+// Only a scrollable notification enters the keyboard tab order.
+const notice=$('notice');
+function updateNoticeScrollAccess(){if(!notice.hidden&&notice.scrollHeight>notice.clientHeight+1)notice.tabIndex=0;else notice.removeAttribute('tabindex');}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(updateNoticeScrollAccess);observer.observe(notice);}else window.addEventListener('resize',updateNoticeScrollAccess);
+let noticeTimer;function notify(message,error=false){clearTimeout(noticeTimer);notice.hidden=!message;notice.textContent=message;notice.classList.toggle('error',error);updateNoticeScrollAccess();if(message&&!error)noticeTimer=setTimeout(()=>{notice.hidden=true;updateNoticeScrollAccess();},3500);}
 function stats(){const owned=cards.filter(c=>count(c.id)>0).length;return {owned,missing:cards.length-owned,spares:cards.reduce((s,c)=>s+spare(c.id),0),total:cards.reduce((s,c)=>s+count(c.id),0)};}
 function renderStats(){const s=stats(),pct=Math.round(s.owned/cards.length*100);$('owned-stat').textContent=s.owned;$('stat-denom').textContent='/ '+cards.length;$('missing-stat').textContent=s.missing;$('spare-stat').textContent=s.spares;$('spare-stat').classList.toggle('is-spare',s.spares>0);$('stat-percent').textContent=pct+'%';$('total-stat').textContent=s.total+' physical cards';$('progress-ring-circle').dataset.empty=String(s.owned===0);$('progress-ring-circle').style.strokeDashoffset=(2*Math.PI*22*(1-s.owned/cards.length)).toFixed(2);for(const opt of $('set-filter').options){if(opt.value==='all')continue;const g=groups.find(g=>g.id===opt.value);if(g){const ids=g.slots.flat(),owned=ids.filter(id=>count(id)>0).length;opt.textContent=g.name+' · '+owned+'/'+ids.length;}}}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -590,7 +611,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-acti
 $('sets').addEventListener('change',e=>{const b=e.target;if(b.dataset.action==='check')editCount(b.dataset.card,'check',b.checked);});
 $('search').addEventListener('input',renderCatalogue);$('set-filter').addEventListener('change',renderCatalogue);$('status-filter').addEventListener('change',renderCatalogue);
 for(const b of document.querySelectorAll('[data-tab]')){b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});}
-$('backup').onclick=()=>{refreshStored();render();if(storageIssue==='unreadable'&&!unsaved){notify('Use Download original data below the tracker to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection');};
+$('backup').onclick=()=>{refreshStored();render();if(storageIssue==='unreadable'&&!unsaved){notify('Use Download original data in the recovery notice to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection');};
 $('download-recovery').onclick=()=>{if(recoveryRaw!==null)downloadText(recoveryRaw,'painters-arsenal-recovery-'+Date.now()+'.json');};
 $('reset-recovery').onclick=()=>restoreCollection(Object.create(null),true);$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>restoreCollection(parseBackup(data)),'Restore failed: ');
 $('export-trade').onclick=()=>exportFile(tradeData(),'trade');async function copyTradeMessage(){
@@ -631,16 +652,6 @@ else if(compactSearch.addListener)compactSearch.addListener(syncSearchPlaceholde
 syncSearchPlaceholder();
 load();window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){refreshStored();render();}});loadCollectorName();$('collector-name').addEventListener('input',saveCollectorName);$('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});switchTab('catalogue');render();
 </script>
-<aside id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
-  <h2 id="analytics-title" tabindex="-1">Optional usage analytics</h2>
-  <p>Allow Cloudflare Web Analytics to measure visits and page performance without analytics cookies. It receives page, referrer, browser and device information. Your collection and nickname are not included.</p>
-  <p>Both choices give you full access. Change your choice anytime in Privacy settings. <a class="link-inline" href="./privacy.html">Privacy notice</a>.</p>
-  <p id="analytics-status" class="analytics-status" role="status" hidden></p>
-  <div class="analytics-actions">
-    <button class="btn btn-secondary btn-lg" id="analytics-decline" type="button">Decline</button>
-    <button class="btn btn-secondary btn-lg" id="analytics-allow" type="button">Allow analytics</button>
-  </div>
-</aside>
 <script src="./analytics.js"></script>
 </body>
 </html>
