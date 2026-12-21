@@ -652,6 +652,6 @@ else if(compactSearch.addListener)compactSearch.addListener(syncSearchPlaceholde
 syncSearchPlaceholder();
 load();window.addEventListener('storage',e=>{if(e.key===STORAGE||e.key===null){refreshStored();render();}});loadCollectorName();$('collector-name').addEventListener('input',saveCollectorName);$('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});switchTab('catalogue');render();
 </script>
-<script src="./analytics.js"></script>
+<script src="./analytics.js?v=2"></script>
 </body>
 </html>
