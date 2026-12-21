@@ -1,6 +1,6 @@
 # Painters Arsenal — Design System
 
-**Version:** 0.9.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators.
+**Version:** 0.10.0 (development) · **Visual direction:** Wet Palette Studio · **Status:** approved foundation scales for colour, typography, spacing, radius and elevation; narrow-screen layout refinement; approved Button, Icon Button and Link component system; approved native Input, Select and Textarea field system; approved Tabs, Filter Chips, Checkbox and Quantity Stepper system; approved Badges & Progress Indicators; approved Composite Components.
 
 The design system is the living UI reference for the [Painters Arsenal Collection Tracker](https://tools.ulverbiteminiatures.com/painters-arsenal/). It documents the existing product and deliberate design-system refinements; it is not a wholesale redesign. It belongs to the independent tracker by Ulverbite Miniatures; it is not an official Redgrass Creative design system.
 
@@ -13,8 +13,8 @@ The design system is the living UI reference for the [Painters Arsenal Collectio
 - [Input, Select & Textarea — component specification](form-spec.md) — approved shared field size, variants, typography and state contract; [archived before/after review](form-review.html). Implemented on the development branch.
 - [Selection & Collection Controls — approved](selection-spec.md) — Tabs, Filter Chips, Checkbox and Stepper, [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html); implemented on the development branch, rounded checkbox focus ring included.
 - [Badges & Progress Indicators — approved](badge-progress-spec.md) — status/count badges, status dots and responsive completion ring; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/2601ec692338aca8235407f31014f3f63ad3cab3/painters-arsenal/design-system/badge-progress-review.html); implemented on the development branch.
-- [Composite Components — v0.10.0 proposal](composite-spec.md) — Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Pending approval; no runtime changes.
-- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/6e4d92275c8343046315d7eaca4c56452643da54/painters-arsenal/design-system/button-qa.html).
+- [Composite Components — v0.10.0 approved](composite-spec.md) — Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State; [interactive before/after review](https://raw.githack.com/Ulverbite/painters-arsenal/5f9e9d32b2168aa192d720778935cf24426ab890/painters-arsenal/design-system/composite-review.html). Implemented on the development branch; actual-app QA documented in specification.
+- [Actual app viewport QA](button-qa.html) — isolated responsive harness using development app source; [pinned verified preview](https://raw.githack.com/Ulverbite/painters-arsenal/9f8c3dc50d238b2edc5905a58b17da872752ef66/painters-arsenal/design-system/button-qa.html).
 - [tokens.css](tokens.css) — canonical, runtime CSS variables for light and dark themes, typography, shape, effects and responsive layout.
 - [styles.css](../styles.css) — application component styles, shared by the visual guide.
 - [Application](../index.html) — behaviour, HTML and rendered component markup; the source for exact interaction contracts.
@@ -97,7 +97,7 @@ The type system uses two variable font families, with **four heading styles** an
 | --- | --- | ---: | ---: | --- | --- | --- |
 | Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics; 24px for stat values at ≤540px |
 | Heading 2 | `.type-heading-2` | 18px | 600 | 1.35 | −0.015em | Brand (700), creator/partner, trade and analytics headings |
-| Heading 3 | `.type-heading-3` | 16px | 600 | 1.35 | −0.015em | Panel headings; stat denominator (400); mobile brand |
+| Heading 3 | `.type-heading-3` | 16px | 600 | 1.35 | −0.015em | Panel and trade-match headings; stat denominator (400); mobile brand |
 | Heading 4 | `.type-heading-4` | 14px | 600 | 1.35 | −0.01em | Recipe titles; compact brand at ≤360px |
 
 #### Paragraph — Plus Jakarta Sans
@@ -170,7 +170,7 @@ Use the shared numeric spacing primitives for padding, margins, gaps and layout 
 | `--space-48` | 48px | Page bottom padding and footer separation |
 | `--space-64` | 64px | Desktop page bottom padding |
 
-These categories are examples, not mandatory semantic roles. Use the existing responsive aliases `--workspace-gutter`, `--grid-gap`, `--card-padding`, `--section-gap` and `--control-padding` when layout should respond to viewport width. They resolve to the primitives; prefer an alias over a fixed step when the purpose matches. Use literal zero and auto where appropriate. Input icon allowances may combine primitives using `calc()`; the `-1px` screen-reader-only margin is not visual spacing. Do not change control heights, icon sizes, outlines or type metrics merely to fit the spacing scale.
+These categories are examples, not mandatory semantic roles. Use the existing responsive aliases `--workspace-gutter`, `--grid-gap`, `--card-padding`, `--section-gap` and `--control-padding` when layout should respond to viewport width. They resolve to the primitives; prefer an alias over a fixed step when the purpose matches. Workspace panels share `--panel-padding` (24/20/16px), `--panel-gap` (20/12px), `--panel-header-gap` (12px), `--panel-content-gap` (16px) and compact-row padding aliases (8px block / 12px inline). Wrapped rows grow with their content instead of shrinking. Use literal zero and auto where appropriate. Input icon allowances may combine primitives using `calc()`; the `-1px` screen-reader-only margin is not visual spacing. Do not change control heights, icon sizes, outlines or type metrics merely to fit the spacing scale.
 
 See [the full source spacing audit](spacing-audit.md) for all 27 original positive values, the mapping and affected selectors. The [visual guide](style-guide.html#spacing-title) includes true-size specimens.
 
@@ -280,6 +280,8 @@ Review both theme modes and all three views at desktop (1440px), intermediate (1
 5. Update the version and changelog for meaningful changes. When production CSS conflicts with this documentation, reconcile the difference before relying on it; never duplicate values in app-only overrides without recording the reason.
 
 ## Changelog
+
+- **0.10.0 (development)** — Approved and implemented Stat Card, Recipe Card, Surface Panel, Compact Row, Trade Box, Trade Match and Empty State. Unified responsive panel padding/gaps, 16px match headings and adaptive wrapping; corrected scrollable compact-row vertical overlap. 60 initial actual-app geometry checks and 36 repeated checks after correction; Backup/Restore, keyboard focus, Add, Copy and Compare checked with real app controls. Physical-device and release QA pending. See [composite specification](composite-spec.md).
 
 - **0.9.0 (development)** — Approved and implemented status/count badges (24px, 12px Semibold, radius 4px), 8px status dots and responsive 48/40/28px completion ring. Actual app verified in 36 partial-collection combinations and 18 maximum-quantity combinations, plus empty Restore. No measured horizontal overflow. Full physical-device/release QA pending.
 - **0.8.0 (development)** — Approved and implemented Tabs, Filter Chips, Checkbox and Quantity Stepper. Tabs/filters 40/44px, native checkbox 20px with 44px touch target and rounded 4px focus ring, stepper 32/44px. Shared selection sizing aliases, pressed/selected-hover treatment, consolidated obsolete component rules; retained colors, type, status semantics and runtime JS. Verified 36 actual-app simulated width/theme/view combinations plus filter, keyboard, checkbox and last-spare behavior. Final physical-device and release QA pending.
