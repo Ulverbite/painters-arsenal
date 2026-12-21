@@ -21,6 +21,7 @@
 [data-variant="proposed"] .stat-meta{gap:var(--space-6)}
 [data-variant="proposed"] .recipe-info{flex:1 1 12ch;min-width:0;overflow-wrap:anywhere}
 [data-variant="proposed"] .recipe-artist{overflow:visible}
+[data-variant="proposed"] .recipe-card-top .status-pill{margin-inline-start:auto}
 [data-variant="proposed"] .recipe-card-bottom{gap:var(--space-8)}
 [data-variant="proposed"] .surface-panel,
 [data-variant="proposed"] .trade-box,
@@ -34,7 +35,7 @@
 @media(max-width:820px){[data-variant="proposed"] .split-grid,[data-variant="proposed"] .trade-workspace,[data-variant="proposed"] .match-grid{grid-template-columns:minmax(0,1fr)}}
 [data-variant="proposed"] .panel-head{flex-wrap:wrap;gap:var(--panel-header-gap);padding-bottom:var(--space-12);margin-bottom:var(--panel-content-gap)}
 [data-variant="proposed"] .split-grid .panel-head{min-height:calc(var(--button-height-md) + var(--space-12) + 1px)}
-[data-variant="proposed"] .panel-title{flex:1 1 12ch;line-height:1.35;overflow-wrap:anywhere}
+[data-variant="proposed"] .panel-title{flex:1 1 auto;max-width:100%;line-height:1.35;overflow-wrap:anywhere}
 [data-variant="proposed"] .panel-head .btn{flex-shrink:0;margin-inline-start:auto}
 [data-variant="proposed"] .compact-row{flex-wrap:wrap;gap:var(--space-12);padding:var(--row-padding-block) var(--row-padding-inline)}
 [data-variant="proposed"] .split-grid .compact-row{min-height:calc(max(var(--button-height-lg), var(--stepper-target) + 2 * var(--space-2) + 2px) + 2 * var(--row-padding-block))}
