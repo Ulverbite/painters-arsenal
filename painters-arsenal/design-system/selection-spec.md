@@ -2,6 +2,8 @@
 
 **Status:** approved and implemented on development branch (v0.8.0); not deployed. Scope: component audit A2 and B5–B7. [Interactive before/after review](selection-review.html) · [verified pinned preview](https://raw.githack.com/Ulverbite/painters-arsenal/a1f432d070a5510476d4876738ec444e8c350e66/painters-arsenal/design-system/selection-review.html).
 
+*Historical milestone specification; current v1.0.0 release status and final validation are recorded in [release QA](release-qa.md).*
+
 ## 1. Effective v0.7.0 baseline
 
 | Family | Desktop | Narrow/mobile | Other effective values |
