@@ -193,12 +193,12 @@ button {
   background: var(--bg-surface);
   border: 1px solid var(--line-card);
   
-  padding: var(--space-20) var(--space-20);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-16);
 }
+.stat-card .progress-ring-wrap{align-self:center}
 
 .stat-meta {
   display: flex;
@@ -363,9 +363,8 @@ button {
 
 .recipe-card {
   background: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
-  
-  padding: var(--space-16) var(--space-16);
+  border: 1px solid var(--line-card);
+  min-height:112px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -373,24 +372,22 @@ button {
   transition: border-color 180ms ease;
 }
 
-.recipe-card:hover {
-  border-color: var(--ctrl-border);
-  
-}
-
-.recipe-card.is-owned {
-  border-color: rgba(31, 122, 77, 0.28);
-}
+.recipe-card:hover{border-color:var(--border-strong)}
+.recipe-card.is-owned,.recipe-card.is-owned:hover{border-color:var(--owned-border)}
 
 .recipe-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap:wrap;
   gap: var(--space-8);
 }
+.recipe-card-top .status-pill{margin-inline-start:auto}
 
 .recipe-info {
-  min-width: 0;
+  flex:1 1 12ch;
+  min-width:0;
+  overflow-wrap:anywhere;
 }
 
 .recipe-title {
@@ -406,9 +403,8 @@ button {
   font-size: var(--type-paragraph-4-size);
   line-height: 1.4;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space:normal;
+  overflow-wrap:anywhere;
 }
 
 .status-pill{padding:0 var(--space-8);gap:var(--space-4)}
@@ -478,32 +474,38 @@ button {
   display: block;
 }
 
-/* Wanted & Spares Split View */
-.split-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-20);
+/* Composite workspace panels — same surface and responsive layout across views. */
+.split-grid,.trade-workspace,.match-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--panel-gap);
 }
-
-.surface-panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-card);
-  
-  padding: var(--space-20) var(--space-24);
+.surface-panel,.trade-box,.match-card{
+  min-width:0;
+  background:var(--bg-surface);
+  border:1px solid var(--line-card);
+  color:var(--ink-primary);
+  padding:var(--panel-padding);
 }
 
 .panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-12);
-  margin-bottom: var(--space-16);
-  padding-bottom: var(--space-12);
-  border-bottom: 1px solid var(--line-subtle);
+  flex-wrap:wrap;
+  gap:var(--panel-header-gap);
+  margin-bottom:var(--panel-content-gap);
+  padding-bottom:var(--space-12);
+  border-bottom:1px solid var(--line-subtle);
 }
 
 .panel-title {
-  min-width:0;flex-wrap:wrap;
+  flex:1 1 auto;
+  min-width:0;
+  max-width:100%;
+  flex-wrap:wrap;
+  overflow-wrap:anywhere;
+  line-height:1.35;
   font-size: var(--type-heading-3-size);
   font-weight: var(--type-weight-semibold);
   letter-spacing: -0.015em;
@@ -511,6 +513,7 @@ button {
   align-items: center;
   gap: var(--space-8);
 }
+.panel-head .btn{flex-shrink:0;margin-inline-start:auto}
 
 .compact-list {
   display: flex;
@@ -524,19 +527,22 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-12);
-  padding: var(--space-8) var(--space-12);
-  
-  background: var(--bg-page);
+  flex-wrap:wrap;
+  gap:var(--space-12);
+  padding:var(--row-padding-block) var(--row-padding-inline);
+  background:var(--bg-page);
 }
 
-/* Keep the two collection lists on the same vertical rhythm. */
-.split-grid .panel-head{min-height:53px}
-.split-grid .compact-row{min-height:60px}
-.split-grid .compact-row .btn{flex-shrink:0}
+/* Align short rows, while letting long content and actions reflow.
+   Stepper outer height includes its 2px padding and 1px border on both sides. */
+.split-grid .panel-head{min-height:calc(var(--button-height-md) + var(--space-12) + 1px)}
+.split-grid .compact-row{min-height:calc(max(var(--button-height-lg), var(--stepper-target) + 2 * var(--space-2) + 2px) + 2 * var(--row-padding-block))}
+.compact-row .stepper,.compact-row .btn{margin-inline-start:auto;flex-shrink:0}
 
 .compact-row-info {
-  min-width: 0;
+  flex:1 1 12ch;
+  min-width:0;
+  overflow-wrap:anywhere;
 }
 
 .compact-row-title {
@@ -550,39 +556,23 @@ button {
   color: var(--ink-muted);
 }
 
-.empty-state {
-  padding: var(--space-32) var(--space-16);
-  text-align: center;
-  color: var(--ink-secondary);
-  font-size: var(--type-paragraph-2-size);
+.empty-state,.match-empty{
+  font:var(--type-weight-regular) var(--type-paragraph-2-size)/1.5 var(--font-sans);
+  color:var(--ink-secondary);
+  overflow-wrap:anywhere;
 }
+.empty-state{padding:var(--space-32) var(--space-16);text-align:center}
 
-/* Trade Desk (Dark Charcoal Surface from Style System) */
-.trade-workspace {
-  background: var(--bg-dark);
-  color: var(--ink-on-dark);
-  
-  padding: var(--space-24);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-24);
-}
-
-.trade-box {
-  background: var(--bg-dark-elevated);
-  border: 1px solid var(--line-dark);
-  
-  padding: var(--space-20);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-}
-
-.trade-box-title {
-  font-size: var(--type-heading-2-size);
-  font-weight: var(--type-weight-medium);
-  letter-spacing: -0.015em;
-  color: var(--ink-on-dark);
+/* Trade workspace — no additional outer surface or padding. */
+.trade-workspace{background:var(--bg-page);color:var(--ink-primary);padding:0}
+.trade-box{display:flex;flex-direction:column;gap:var(--panel-content-gap)}
+.trade-box-title{
+  font-size:var(--type-heading-2-size);
+  font-weight:var(--type-weight-semibold);
+  letter-spacing:-.015em;
+  line-height:1.35;
+  color:var(--ink-primary);
+  overflow-wrap:anywhere;
 }
 
 .trade-actions {
@@ -592,29 +582,20 @@ button {
   flex-wrap: wrap;
 }
 
-.match-grid {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-20);
-  padding-top: var(--space-8);
+.match-grid{grid-column:1/-1}
+.match-label{
+  font:var(--type-weight-semibold) var(--type-heading-3-size)/1.35 var(--font-display);
+  letter-spacing:-.015em;
+  color:var(--state-owned);
+  margin-bottom:var(--space-12);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-8);
+  flex-wrap:wrap;
+  overflow-wrap:anywhere;
 }
-
-.match-card {
-  background: var(--bg-dark-card);
-  
-  padding: var(--space-20) var(--space-20);
-}
-
-.match-label {
-  font-size: var(--type-paragraph-3-size);
-  font-weight: var(--type-weight-medium);
-  color: #4ade80;
-  margin-bottom: var(--space-12);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.match-label .count-badge{margin-inline-start:auto}
 
 .match-list {
   display: flex;
@@ -622,17 +603,13 @@ button {
   gap: var(--space-8);
 }
 
-.match-chip {
-  padding: var(--space-6) var(--space-12);
-  
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--ink-on-dark);
-  font-size: var(--type-paragraph-3-size);
-}
-
-.match-empty {
-  font-size: var(--type-paragraph-2-size);
-  color: var(--ink-on-dark-muted);
+.match-chip{
+  max-width:100%;
+  padding:var(--space-6) var(--space-12);
+  background:var(--ctrl-bg);
+  color:var(--ink-primary);
+  font-size:var(--type-paragraph-3-size);
+  overflow-wrap:anywhere;
 }
 
 /* Toast */
@@ -705,10 +682,8 @@ button {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .split-grid,
-  .trade-workspace,
-  .match-grid {
-    grid-template-columns: 1fr;
+  .split-grid,.trade-workspace,.match-grid{
+    grid-template-columns:minmax(0,1fr);
   }
 }
 
@@ -739,10 +714,6 @@ button {
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7356d8;outline-offset:3px}
 .physical-total{overflow-wrap:anywhere;font-size:var(--type-paragraph-5-size);color:var(--ink-secondary);font-weight:var(--type-weight-regular)}
 .catalogue-result{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);margin:0 0 var(--space-12)}
-.recipe-card{min-width:0;min-height:112px}
-.recipe-artist{white-space:normal;overflow-wrap:anywhere}
-.recipe-card-top{flex-wrap:wrap;gap:var(--space-8)}
-.recipe-info{flex:1;min-width:90px}
 .app-footer{margin-top:var(--space-32);font-size:var(--type-paragraph-4-size);color:var(--ink-secondary);line-height:1.6}
 .app-footer details{margin-bottom:var(--space-8)}
 .app-footer details p{margin:var(--space-8) 0}
@@ -753,14 +724,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .trade-info{grid-column:1/-1;color:var(--ink-on-dark-muted);font-size:var(--type-paragraph-3-size)}
 .toast.error{background:#a12626}
 .toast:not([hidden]){opacity:1;transform:translateY(0);pointer-events:none}
-.match-chip{overflow-wrap:anywhere}
-.match-label{color:#86efac}
-.match-card{min-width:0}
-.compact-row-info{overflow-wrap:anywhere}
 @media(max-width:540px){
   .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
-  .stat-card{padding:var(--space-12);gap:var(--space-4);min-width:0}
-  .stat-value{font-size:var(--type-heading-1-compact-size)}
   .app-header-inner{padding:0 var(--space-12);gap:var(--space-8)}
   .header-actions{gap:var(--space-4)}
   .header-actions .btn{font-size:var(--type-paragraph-4-size)}
@@ -769,23 +734,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .brand-emblem{width:28px;height:28px;flex-basis:28px}
   .nav-tab{font-size:var(--type-paragraph-5-size);padding:var(--space-4) var(--space-6);gap:var(--space-4);white-space:normal}
   .app-main{padding:var(--space-16) var(--space-12) var(--space-40)}
-  .trade-workspace{padding:var(--space-12);gap:var(--space-12)}
-  .trade-box,.surface-panel{padding:var(--space-16)}
-  .match-card{padding:var(--space-16)}
   .toolbar-left{min-width:0}
   .select-wrap{max-width:100%}
   .toast{left:var(--space-12);right:var(--space-12);bottom:var(--space-12)}
 }
-@media(max-width:360px){.header-actions .btn:not(.btn-icon) .icon{display:none}.stat-card{padding:var(--space-8)}.nav-tab{font-size:var(--type-paragraph-5-size)}}
+@media(max-width:360px){.header-actions .btn:not(.btn-icon) .icon{display:none}.nav-tab{font-size:var(--type-paragraph-5-size)}}
 
 /* Global appearance: the same semantic surfaces in every workspace. */
 
 
 .brand-monogram{color:var(--inverse-ink)}
-.recipe-card.is-owned{border-color:var(--owned-border)}
-.trade-workspace{background:var(--bg-page);color:var(--ink-primary);padding:0;gap:var(--space-20)}
-.trade-box,.match-card{background:var(--bg-surface);border:1px solid var(--line-card);color:var(--ink-primary)}
-.trade-box-title{color:var(--ink-primary)}
 .collector-field{display:flex;flex-direction:column;gap:var(--space-6);min-width:0}
 .collector-field label,.collector-field-label{font-size:var(--type-paragraph-3-size);font-weight:var(--type-weight-medium);color:var(--ink-primary)}
 .peer-identity{display:flex;align-items:center;gap:var(--space-8);min-height:42px;padding:var(--space-8) 0;color:var(--ink-primary);font-size:var(--type-paragraph-1-size);line-height:20px;overflow-wrap:anywhere;min-width:0}
@@ -794,10 +752,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .peer-identity.is-empty span{color:var(--ink-placeholder);font-weight:var(--type-weight-regular)}
 .collector-help{font-size:var(--type-paragraph-4-size);line-height:1.45;color:var(--ink-secondary)}
 .trade-info{overflow-wrap:anywhere}
-.trade-info,.match-empty{color:var(--ink-secondary)}
-.match-label{color:var(--state-owned)}
-.match-chip{background:var(--ctrl-bg);color:var(--ink-primary)}
-.match-grid{padding-top:0}
+.trade-info{color:var(--ink-secondary)}
 .toast{background:var(--toast-bg);color:var(--toast-ink)}
 .toast.error{background:var(--toast-error);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--focus-ring)}
@@ -805,7 +760,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 :root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
 :root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
 @media(max-width:540px){
-  .trade-workspace{padding:0;gap:var(--space-12)}
   .header-actions .theme-toggle .theme-moon{display:block}
   :root[data-theme="dark"] .header-actions .theme-toggle .theme-moon{display:none}
   :root[data-theme="dark"] .header-actions .theme-toggle .theme-sun{display:block}
@@ -884,9 +838,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand-name{font-weight:var(--type-weight-bold);letter-spacing:-.03em}
 .stat-value{font-weight:var(--type-weight-bold);letter-spacing:-.02em}
 .recipe-title,.panel-title,.trade-box-title{font-weight:var(--type-weight-semibold)}
-.recipe-card{border-color:var(--line-card)}
-.recipe-card:hover{border-color:var(--border-strong);}
-.recipe-card.is-owned,.recipe-card.is-owned:hover{border-color:var(--owned-border);}
 @media(max-width:540px){.brand-name{font-size:var(--type-heading-3-size)}.nav-tabs{gap:var(--space-2)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
