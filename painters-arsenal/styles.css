@@ -179,6 +179,19 @@ button {
   flex: 1;
 }
 
+/* Application startup — same surfaces/type/space as existing panels.
+   Even a partially initialized module must not expose editable data. */
+html[data-startup] .overview-grid,
+html[data-startup] .app-main .tab-panel,
+html[data-startup] #storage-warning,
+html[data-startup] #storage-recovery,
+html[data-startup] .feedback-stack{display:none!important}
+.startup-panel{margin-bottom:var(--section-gap);overflow-wrap:anywhere}
+.startup-panel h2{margin:0 0 var(--space-8)}
+.startup-panel p{margin:0;color:var(--ink-secondary)}
+.startup-panel .btn{margin-top:var(--space-16)}
+.startup-panel noscript p{margin-top:var(--space-8)}
+
 /* Overview Strip */
 .overview-grid {
   display: grid;
