@@ -1,0 +1,44 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painters Arsenal — Feedback &amp; system components review</title>
+<link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/d0d76a00d84518c42edd62506c3f7fb40b682993/painters-arsenal/fonts/fonts.css?v=2"><link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/d0d76a00d84518c42edd62506c3f7fb40b682993/painters-arsenal/design-system/tokens.css"><link rel="stylesheet" href="https://raw.githack.com/Ulverbite/painters-arsenal/d0d76a00d84518c42edd62506c3f7fb40b682993/painters-arsenal/styles.css">
+<style>
+.review{max-width:1440px;width:100%;margin:auto;padding:var(--space-24) var(--workspace-gutter) var(--space-48);font:400 var(--type-paragraph-3-size)/1.5 var(--font-sans)}
+.review-header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-16);flex-wrap:wrap}
+.review-header h1{font:700 var(--type-heading-1-size)/1.15 var(--font-display)}
+.review-header p{margin-top:var(--space-8);color:var(--ink-secondary);max-width:65ch}
+.review-controls{display:flex;flex-wrap:wrap;gap:var(--space-16);align-items:flex-end;margin-top:var(--space-24);padding:var(--space-16);background:var(--bg-surface);border:1px solid var(--line-card);border-radius:var(--radius-8)}
+.control-group{min-width:0;display:grid;gap:var(--space-6)}
+.control-group>span,.control-group label{color:var(--ink-secondary);font-size:var(--type-paragraph-4-size);font-weight:600}
+.control-group .buttons{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.control-group .field{min-width:155px}
+.review-controls .btn[aria-pressed=true]{background:var(--action-bg);color:var(--action-ink);border-color:var(--action-bg)}
+.summary{margin:var(--space-20) 0;color:var(--ink-secondary);max-width:92ch}
+.summary strong{color:var(--ink-primary)}
+.frame-pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-16)}
+.frame-shell{width:var(--specimen-width);max-width:100%;min-width:0;flex:0 1 var(--specimen-width)}
+.frame-label{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);margin-bottom:var(--space-8)}
+.frame-label h2{font:600 var(--type-heading-2-size)/1.35 var(--font-display)}
+.frame-label span{font-size:var(--type-paragraph-4-size);color:var(--ink-secondary)}
+.frame-scroll{overflow:auto;max-width:100%;box-shadow:0 0 0 1px var(--line-card);border-radius:var(--radius-8)}
+iframe{display:block;width:var(--specimen-width);height:720px;border:0;background:var(--bg-page)}
+.note{margin-top:var(--space-16);font-size:var(--type-paragraph-4-size);color:var(--ink-secondary)}
+@media(max-width:540px){.review{padding-block:var(--space-16) var(--space-32)}.review-controls{padding:var(--space-12)}}
+</style></head><body><main class="review">
+<header class="review-header"><div><h1>Feedback &amp; system components</h1><p>v0.11.0 proposal · Compare current and proposed feedback, storage recovery, consent, attribution and privacy layouts. These are isolated visual specimens: no data, analytics requests or consent choices are processed.</p></div><button id="theme" class="btn btn-secondary" aria-pressed="true" type="button">Dark theme</button></header>
+<div class="review-controls">
+<div class="control-group"><span id="width-label">Viewport width</span><div class="buttons" role="group" aria-labelledby="width-label"><button class="btn btn-secondary btn-sm" aria-pressed="false" data-width="320">320</button><button class="btn btn-secondary btn-sm" aria-pressed="true" data-width="390">390</button><button class="btn btn-secondary btn-sm" aria-pressed="false" data-width="540">540</button><button class="btn btn-secondary btn-sm" aria-pressed="false" data-width="820">820</button><button class="btn btn-secondary btn-sm" aria-pressed="false" data-width="1280">1280</button></div></div>
+<div class="control-group"><label for="view">View</label><select class="field field-md" id="view"><option value="overlay" selected>Toast &amp; analytics</option><option value="storage">Storage &amp; recovery</option><option value="attribution">Creator &amp; partner</option><option value="privacy">Privacy notice</option></select></div>
+<div class="control-group"><label for="scenario">Scenario</label><select class="field field-md" id="scenario"></select></div>
+</div>
+<p class="summary"><strong>Proposal:</strong> a shared responsive feedback stack (toast above consent), recovery warnings near the collection, existing panel rhythm for attribution, and shared design tokens for the privacy notice. Native confirmation remains browser/OS UI; no simulated custom modal.</p>
+<div class="frame-pair" id="frames" style="--specimen-width:390px"><section class="frame-shell"><div class="frame-label"><h2>Current</h2><span>v0.10.0</span></div><div class="frame-scroll"><iframe title="Current composite components" id="current"></iframe></div></section><section class="frame-shell"><div class="frame-label"><h2>Proposed</h2><span>v0.11.0</span></div><div class="frame-scroll"><iframe title="Proposed composite components" id="proposed"></iframe></div></section></div>
+<p class="note">Each pane uses the selected CSS viewport width. Wider panes stack or scroll within their frame; choose 320/390px for a side-by-side mobile review. Scroll within each pane to inspect the footer or full Privacy notice. Buttons and links inside specimens are illustrative only. No runtime changes.</p>
+</main><script>
+let width=390,theme='dark';const frames=document.getElementById('frames'),view=document.getElementById('view'),scenario=document.getElementById('scenario');
+const themeButton=document.getElementById('theme');
+function render(){frames.style.setProperty('--specimen-width',width+'px');for(const variant of ['current','proposed']){const iframe=document.getElementById(variant);const params=new URLSearchParams({variant,theme,scenario:scenario.value,view:view.value});iframe.src='feedback-specimen.html?'+params;}}
+for(const b of document.querySelectorAll('[data-width]'))b.onclick=()=>{width=Number(b.dataset.width);for(const x of document.querySelectorAll('[data-width]'))x.setAttribute('aria-pressed',String(x===b));frames.style.setProperty('--specimen-width',width+'px');};
+themeButton.onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;themeButton.textContent=theme==='dark'?'Dark theme':'Light theme';themeButton.setAttribute('aria-pressed',String(theme==='dark'));render();};
+const scenarios={overlay:[['both','Error and initial consent'],['consent','Initial consent only'],['success','Information / success toast'],['error','Persistent error toast'],['settings','Saved preference'],['long','Long message and consent status']],storage:[['unreadable','Unreadable saved collection'],['conflict','Unsaved changes / conflict']],attribution:[['typical','Creator and partner']],privacy:[['typical','Complete Privacy notice']]};
+function selectView(){scenario.replaceChildren(...scenarios[view.value].map(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o;}));scenario.disabled=scenarios[view.value].length===1;render();}
+view.onchange=selectView;scenario.onchange=render;selectView();
+</script></body></html>
