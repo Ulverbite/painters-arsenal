@@ -63,6 +63,18 @@ test('text generated from a collection round-trips with nickname and exact spare
  const p=parseTradeInput(message);
  assert.deepEqual([...p.wanted],data.wanted);assert.deepEqual(Object.fromEntries(p.duplicates),data.duplicates);assert.equal(p.collectorName,'QA Žiga');assert.equal(p.source,'message');
 });
+test('singular trade headings round-trip and legacy plurals still import',()=>{
+ const data=tradeData(id=>id===first?0:id===second?2:1);
+ const message=formatTradeMessage(data,'');
+ assert(message.includes('DUPLICATES (1 spare copy)'));
+ assert(message.includes('WANTED (1 card)'));
+ const legacy=message.replace('1 spare copy','1 spare copies').replace('1 card)','1 cards)');
+ for(const input of [message,legacy]){
+  const result=parseTradeInput(input);
+  assert.deepEqual([...result.wanted],[first]);
+  assert.deepEqual(Object.fromEntries(result.duplicates),{[second]:1});
+ }
+});
 test('quoted, fenced text, JSON and fenced JSON trade messages parse equivalently',()=>{
  const data=tradeData(countFrom({[first]:2,[second]:1})),message=formatTradeMessage(data,'');
  const expected=normalize(parseTradeInput(message));

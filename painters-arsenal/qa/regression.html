@@ -68,7 +68,7 @@ async function coreRegression(){
  const listIds=()=>rows().map(e=>e.querySelector('[data-action="check"]').dataset.card);
  const coll=counts=>({type:'painters-arsenal-collection',version:1,counts});
  const counts=()=>JSON.parse(fixture.data.get(S)||'{"counts":{}}').counts;
- const totals=(owned,missing,spares,physical,pct)=>check(stat(app,'owned')===String(owned)&&stat(app,'missing')===String(missing)&&stat(app,'spare')===String(spares)&&text(app,'#total-stat')===physical+' physical cards'&&text(app,'#stat-percent')===pct+'%','Statistics mismatch: '+[owned,missing,spares,physical,pct].join('/'));
+ const totals=(owned,missing,spares,physical,pct)=>check(stat(app,'owned')===String(owned)&&stat(app,'missing')===String(missing)&&stat(app,'spare')===String(spares)&&text(app,'#total-stat')===physical+(physical===1?' physical card':' physical cards')&&text(app,'#stat-percent')===pct+'%','Statistics mismatch: '+[owned,missing,spares,physical,pct].join('/'));
  const change=(s,value)=>{let e=$(app,s);e.value=value;e.dispatchEvent(new (w(app).Event)('change',{bubbles:true}));};
  const key=(s,key)=>{let e=$(app,s);e.focus();e.dispatchEvent(new (w(app).KeyboardEvent)('keydown',{key,bubbles:true,cancelable:true}));};
  const upload=(s,value)=>{const win=w(app),dt=new win.DataTransfer();dt.items.add(new win.File([typeof value==='string'?value:JSON.stringify(value)],'qa.json',{type:'application/json'}));const e=$(app,s);e.files=dt.files;e.dispatchEvent(new win.Event('change',{bubbles:true}));};
@@ -80,6 +80,39 @@ async function coreRegression(){
  check(ids.length===60&&new Set(ids).size===60,'Catalogue unique IDs');let names=rows().map(e=>e.querySelector('.recipe-title').textContent);
  check(names.every((x,i)=>i===0||names[i-1].localeCompare(x,'en')<=0),'Catalogue alphabetical ordering');
  check(names.includes('Blue Armor')&&names.includes('Basic Fur'),'Collector-confirmed additions');totals(0,60,0,0,0);check($(app,'#progress-ring-circle').dataset.empty==='true','Zero ring');check($(app,sel(a,'minus')).disabled,'Zero minus');pass('Catalogue: 60 unique alphabetic entries, confirmed additions, empty stats and disabled minimum');
+ const checkWarnings=expected=>{
+  for(const id of ['#trade-length-warning','#quick-trade-length-warning']){
+   check($(app,id).hidden===!expected&&(!expected||text(app,id).includes('Discord')),'Discord warning '+id);
+  }
+ };
+ check($(app,'#share-text').value.length>2000,'Long message preserved');checkWarnings(true);
+ click(app,'.chip[data-status="missing"]');
+ for(const [id,next] of [[a,b],[ids.at(-1),ids.at(-2)]]){
+  const box=$(app,sel(id,'check'));box.focus();box.click();
+  await until(()=>!$(app,sel(id,'check')),'Filtered row removed');
+  check(d(app).activeElement===$(app,sel(next,'check')),'Focus nearest remaining checkbox');
+ }
+ checkWarnings(false);
+ const nicknameLength=2000-$(app,'#share-text').value.length-3; // space and parentheses
+ for(const extra of [0,1,0]){
+  input(app,'#collector-name','a'.repeat(nicknameLength+extra));
+  check($(app,'#share-text').value.length===2000+extra,'Trade message at limit');
+  checkWarnings(extra===1);
+ }
+ input(app,'#search',names[1]);check(rows().length===1,'Single filtered result');
+ const last=$(app,sel(b,'check'));last.focus();last.click();
+ await until(()=>rows().length===0,'Last row removed');
+ check(d(app).activeElement===$(app,'#search'),'Focus search after final result');
+ fresh();size(app,390,760);await load(app);
+ check(visible(app,'#analytics-panel'),'First visit consent panel');
+ click(app,'.chip[data-status="missing"]');
+ const plus=$(app,sel(a,'plus'));plus.focus();plus.click();
+ await until(()=>!$(app,sel(a,'plus')),'Mobile filtered row removed');
+ const target=$(app,sel(b,'plus')),rect=target.getBoundingClientRect();
+ check(d(app).activeElement===target&&rect.top>=$(app,'.app-header').getBoundingClientRect().bottom&&
+  rect.bottom<=$(app,'#analytics-panel').getBoundingClientRect().top,'Successor visible between header and consent');
+ pass('Trade length warnings and visible filtered catalogue focus');
+ fresh({[C]:'decline'});size(app,1280,850);await load(app);
  click(app,sel(a,'check'));await until(()=>stat(app,'owned')==='1','Check card');totals(1,59,0,1,2);check($(app,sel(a,'check')).checked,'Checked ownership');
  click(app,sel(a,'plus'));await until(()=>stat(app,'spare')==='1','Add spare');click(app,sel(b,'plus'));await until(()=>stat(app,'owned')==='2','Second card');totals(2,58,1,3,3);
  fixture.options.app.confirm=false;click(app,sel(a,'check'));await until(()=>$(app,sel(a,'check')).checked,'Cancel remove all');totals(2,58,1,3,3);
@@ -103,7 +136,9 @@ async function coreRegression(){
  click(app,'#tab-share');click(app,'#btn-copy-quick-trade');await until(()=>fixture.clipboard!==undefined,'Quick Copy capture');check(fixture.clipboard===$(app,'#share-text').value,'Quick copy payload');pass('Nickname cleanup/persistence, spellcheck off, trade JSON metadata, both copy paths (clipboard stub)');
  const mine=counts(),missing=ids[3],peerData={type:'painters-arsenal-trade',version:3,collectorName:'QA Peer',exportedAt:'2026-12-21T07:00:00Z',wanted:[a],duplicates:{[missing]:2}};
  click(app,'#tab-compare');input(app,'#other-trade-input',JSON.stringify(peerData));click(app,'#btn-run-compare');check(loaded()&&text(app,'#peer-name')==='QA Peer','Paste JSON');matches(1,1);stable(mine);check(text(app,'#receive-list').includes('2 available')&&text(app,'#give-list').includes('1 available'),'Trade quantities');
- click(app,'#clear-trade');check(!loaded()&&$(app,'#other-trade-input').value===''&&!visible(app,'#clear-trade'),'Clear');matches(0,0);
+ $(app,'#clear-trade').focus();click(app,'#clear-trade');
+ check(d(app).activeElement===$(app,'#other-trade-input'),'Clear restores input focus');
+ check(!loaded()&&$(app,'#other-trade-input').value===''&&!visible(app,'#clear-trade'),'Clear');matches(0,0);
  upload('#trade-file',peerData);await until(loaded,'File import');matches(1,1);stable(mine);
  click(app,'#tab-catalogue');click(app,sel(missing,'plus'));await until(()=>stat(app,'owned')==='4','Acquire peer duplicate');click(app,'#tab-compare');matches(0,1);
  click(app,'#tab-catalogue');click(app,sel(a,'minus'));await until(()=>stat(app,'spare')==='0','Trade away spare');click(app,'#tab-compare');matches(0,0);pass('Trade JSON paste and file import, bidirectional matches & quantities, Clear and live recompute after edits');
