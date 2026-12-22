@@ -48,7 +48,7 @@ The initial checklist was assembled from collector records, with artist credits 
 
 The catalogue distinguishes **Quick Purple Skin** by Angel Giraldez from **Purple Skin** by Durgin Paint Forge. **Quick Pale Skin** corresponds to the Angel Giraldez tutorial listed as Pale Skin in the official reference. Corrected titles retain stable card identifiers, and supported legacy collection aliases are merged without double-counting.
 
-On 19 December 2026, collector-provided physical card photographs confirmed two additional cards not listed on the official website: **Basic Fur** by Trained to Paint and **Blue Armor** by Lillegend Studio. The catalogue reflects the currently verified set (60 cards) and may need further updates as missing cards are identified or new cards become available. For corrections, include the card title, artist and a reliable reference.
+On 19 December 2026, we verified two additional cards with help from collectors. Neither appeared in the official online catalogue at the time: **Basic Fur** by Trained to Paint and **Blue Armor** by Lillegend Studio. The catalogue reflects the currently verified set (60 cards) and may need further updates as missing cards are identified or new cards become available. For corrections, include the card title, artist and a reliable reference.
 
 ## Project structure
 
