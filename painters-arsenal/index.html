@@ -37,7 +37,7 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="./design-system/tokens.css?v=12" />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -138,7 +138,7 @@
 
       <div class="stat-card">
         <div class="stat-meta">
-          <span class="stat-label">Spare copies</span>
+          <span class="stat-label" id="spare-label">Spare copies</span>
           <span class="stat-value" id="spare-stat">0</span>
         </div>
       </div>
@@ -201,8 +201,9 @@
               Spares to trade
               <span class="count-badge" id="spares-heading">0</span>
             </h2>
-            <button class="btn btn-secondary" id="btn-copy-quick-trade" type="button">Copy list</button>
+            <button class="btn btn-secondary" id="btn-copy-quick-trade" aria-describedby="quick-trade-length-warning" type="button">Copy list</button>
           </div>
+          <p class="collector-help" id="quick-trade-length-warning" role="status" hidden></p>
           <div class="compact-list" id="spares-list" tabindex="-1" aria-label="Spares to trade"></div>
         </div>
 
@@ -230,14 +231,15 @@
           </div>
           <div class="field-group">
             <label class="field-label" for="share-text">Your trade message (read-only)</label>
-            <textarea id="share-text" class="field field-area" readonly></textarea>
+            <textarea id="share-text" aria-describedby="trade-length-warning" class="field field-area" readonly></textarea>
           </div>
           <div class="trade-actions">
-            <button class="btn btn-primary" id="copy-share" type="button">
+            <button class="btn btn-primary" id="copy-share" aria-describedby="trade-length-warning" type="button">
               <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="8" height="8" rx="1.5"/><path d="M3.5 10H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v.5"/></svg>
               Copy message
             </button>
             <button class="btn btn-secondary" id="export-trade" type="button">Export trade JSON</button>
+            <p class="collector-help" id="trade-length-warning" role="status" hidden></p>
           </div>
         </div>
 
@@ -366,6 +368,6 @@
  timer=setTimeout(()=>fail('timeout'),12000);
 })();
 </script>
-<script id="app-module" type="module" src="./js/app.js?v=5"></script>
+<script id="app-module" type="module" src="./js/app.js?v=6"></script>
 </body>
 </html>

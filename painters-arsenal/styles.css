@@ -633,6 +633,9 @@ html[data-startup] .feedback-stack{display:none!important}
   overflow-wrap:anywhere;
 }
 
+#quick-trade-length-warning { margin-bottom: var(--space-12); }
+#trade-length-warning { flex-basis: 100%; }
+
 .trade-actions {
   display: flex;
   align-items: center;

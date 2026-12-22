@@ -7,7 +7,7 @@ function tradeData(count){return {type:'painters-arsenal-trade',version:3,wanted
 function formatTradeMessage(data,collectorName){
  const wanted=data.wanted.map(id=>({card:records.get(id)})),dupes=cards.filter(c=>data.duplicates[c.id]).map(c=>({card:c,amount:'×'+data.duplicates[c.id]}));
  const spares=Object.values(data.duplicates).reduce((s,n)=>s+n,0);
- return ['Painters Arsenal - looking to trade!'+(collectorName?' ('+collectorName+')':''),'','DUPLICATES ('+spares+' spare copies)',...(dupes.length?dupes.map(({card,amount})=>'- '+tradeLabel(card)+' '+amount):['- None']),'','WANTED ('+wanted.length+' cards)',...(wanted.length?wanted.map(({card})=>'- '+tradeLabel(card)):['- None']),'','Let me know if you have a match.'].join('\n');
+ return ['Painters Arsenal - looking to trade!'+(collectorName?' ('+collectorName+')':''),'','DUPLICATES ('+spares+(spares===1?' spare copy)':' spare copies)'),...(dupes.length?dupes.map(({card,amount})=>'- '+tradeLabel(card)+' '+amount):['- None']),'','WANTED ('+wanted.length+(wanted.length===1?' card)':' cards)'),...(wanted.length?wanted.map(({card})=>'- '+tradeLabel(card)):['- None']),'','Let me know if you have a match.'].join('\n');
 }
 function matchTrade(peer,count){
  const receive=cards.filter(c=>count(c.id)===0&&peer.duplicates.has(c.id)).map(c=>({card:c,amount:peer.duplicates.get(c.id)+' available'}));

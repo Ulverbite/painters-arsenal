@@ -1,4 +1,4 @@
-import {tradeData,parseTrade,parseTradeInput} from './trade.js?v=1';
+import {tradeData,parseTrade,parseTradeInput} from './trade.js?v=2';
 import {parseBackup} from './collection.js?v=1';
 import {STORAGE} from './storage.js?v=1';
 
@@ -20,7 +20,7 @@ function createInteractions({document,window,collection,storage,renderer,feedbac
   $('reset-recovery').onclick=()=>restoreCollection(Object.create(null),true);$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>restoreCollection(parseBackup(data)),'Restore failed: ');
   $('export-trade').onclick=()=>exportFile(tradeData(count),'trade',preferences.collectorName);function copyTradeMessage(){return io.copyField($('share-text'),()=>switchTab('compare'));}
   $('copy-share').onclick=copyTradeMessage;
-  $('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{setPeer(parseTrade(data));$('other-trade-input').value=JSON.stringify(data,null,2);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{setPeer(null);$('other-trade-input').value='';renderCompare();notify('Comparison cleared.');};
+  $('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{setPeer(parseTrade(data));$('other-trade-input').value=JSON.stringify(data,null,2);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{setPeer(null);$('other-trade-input').value='';renderCompare();$('other-trade-input').focus();notify('Comparison cleared.');};
   for(const chip of document.querySelectorAll('.chip[data-status]')){chip.setAttribute('aria-pressed',String(chip.dataset.status==='all'));chip.addEventListener('click',()=>{$('status-filter').value=chip.dataset.status;for(const c of document.querySelectorAll('.chip[data-status]')){const active=c===chip;c.classList.toggle('is-active',active);c.setAttribute('aria-pressed',String(active));}renderCatalogue();});}
   $('btn-copy-quick-trade').onclick=copyTradeMessage;
   $('other-trade-input').addEventListener('input',()=>{if(getPeer()){setPeer(null);renderCompare();}});
