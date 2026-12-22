@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painters Arsenal — Full application regression QA</title><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../design-system/tokens.css"><link rel="stylesheet" href="../styles.css"><style>
 body{display:block}.qa{max-width:1320px;padding:24px 12px;margin:auto}.qa h1{font:700 28px/1.15 var(--font-display)}.qa p{margin:8px 0 12px;font-size:13px;color:var(--ink-secondary)}.qa-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.qa pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:16px;background:var(--bg-surface);border:1px solid var(--line-card);border-radius:8px;font-size:12px;max-height:300px;overflow:auto}.qa-frame{margin-top:16px;overflow:auto;border:1px solid var(--line-card);border-radius:8px}.qa-frame iframe{display:block;border:0;background:var(--bg-page)}#peer{position:absolute;left:-3000px;top:0;border:0}
-</style></head><body><main class="qa"><h1>Full application regression QA</h1><p>Tests the current checkout's application source in an isolated iframe (serve this directory over HTTP/HTTPS; do not open as file://). The fixture emulates storage and confirmation decisions, captures download and clipboard payloads, and blocks analytics scripts with Content Security Policy. No real collection data or consent preference is read or changed. No telemetry is sent.</p><div class="qa-controls"><button class="btn btn-primary" id="run">Run regression suite</button><button class="btn btn-secondary" id="review">Review long feedback (320px)</button><button class="btn btn-secondary" id="equivalence">Compare Phase 3 render</button><button class="btn btn-secondary" id="privacy">Review Privacy notice</button><button class="btn btn-secondary" id="startup-review">Review startup failure (320px)</button><button class="btn btn-secondary" id="checkbox-review">Review checkboxes (390px)</button></div><p id="status" role="status">Ready</p><pre id="results" aria-label="Test results"></pre><div class="qa-frame"><iframe id="app" title="Isolated actual application" width="1280" height="850"></iframe></div><iframe id="peer" title="Secondary test application" hidden></iframe></main><script>
+</style></head><body><main class="qa"><h1>Full application regression QA</h1><p>Tests the current checkout's application source in an isolated iframe (serve this directory over HTTP/HTTPS; do not open as file://). The fixture emulates storage and confirmation decisions, captures download and clipboard payloads, and blocks analytics scripts with Content Security Policy. No real collection data or consent preference is read or changed. No telemetry is sent.</p><div class="qa-controls"><button class="btn btn-primary" id="run">Run regression suite</button><button class="btn btn-secondary" id="review">Review long feedback (320px)</button><button class="btn btn-secondary" id="equivalence">Compare Phase 3 render</button><button class="btn btn-secondary" id="privacy">Review Privacy notice</button><button class="btn btn-secondary" id="startup-review">Review startup failure (320px)</button><button class="btn btn-secondary" id="checkbox-review">Review checkboxes (390px)</button><button class="btn btn-secondary" id="match-review">Review match counts (390px)</button><button class="btn btn-secondary" id="match-review-desktop">Review match counts (1280px)</button></div><p id="status" role="status">Ready</p><pre id="results" aria-label="Test results"></pre><div class="qa-frame"><iframe id="app" title="Isolated actual application" width="1280" height="850"></iframe></div><iframe id="peer" title="Secondary test application" hidden></iframe></main><script>
 'use strict';
 const base=new URL('../',location.href).href,S='painters-arsenal.collection.v1',C='painters-arsenal.analytics-consent.v1',T='painters-arsenal.theme.v1';
 const N='painters-arsenal.collector-name.v1';
@@ -226,6 +226,34 @@ async function checkboxAppearanceRegression(){
  pass('Checkbox: standardized checked/unchecked and reserved mixed/disabled states, six theme/viewport combinations; label toggling, 20px/4px geometry, themed glyph, focus border and 32/44px targets');
 }
 
+async function tradeMatchCountRegression(ids){
+ const scenarios=[
+  {counts:{[ids[0]]:2},wanted:[ids[0]],duplicates:{[ids[1]]:2},expected:[1,1]},
+  {counts:{},wanted:[],duplicates:Object.fromEntries(ids.map(id=>[id,1])),expected:[ids.length,0]},
+  {counts:Object.fromEntries(ids.map(id=>[id,2])),wanted:ids,duplicates:{},expected:[0,ids.length]}
+ ];
+ for(const theme of ['dark','light'])for(const scenario of scenarios){
+  fresh({[C]:'decline',[T]:theme,[S]:JSON.stringify({type:'painters-arsenal-collection',version:1,counts:scenario.counts})});size(app,1280,850);await load(app);click(app,'#tab-compare');
+  const selectors=['#match-they-count','#match-i-count'];
+  const verify=(width,expected)=>{
+   const win=w(app),style=win.getComputedStyle($(app,'#owned-stat').parentElement);
+   selectors.forEach((selector,i)=>{
+    const el=$(app,selector),cs=win.getComputedStyle(el),r=el.getBoundingClientRect(),label=el.parentElement.getBoundingClientRect();
+    check(el.textContent===String(expected[i])&&el.classList.contains('stat-value'),'Trade count content/style '+theme+' '+width+' '+selector);
+    for(const prop of ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','fontVariantNumeric','color'])check(cs[prop]===style[prop],'Trade count typography '+prop+' '+theme+' '+width);
+    check(cs.fontSize===(width<=540?'24px':'28px')&&cs.fontWeight==='700'&&cs.backgroundColor==='rgba(0, 0, 0, 0)'&&r.width>0&&r.right<=label.right+1&&r.left>=label.left-1&&r.bottom<=label.bottom+1,'Trade count sizing/position '+theme+' '+width);
+   });
+   const g=geometry(app);check(g.doc<=g.client+1&&!g.overflow.length,'Trade count overflow '+theme+' '+width);
+  };
+  for(const width of [320,390,1280]){await resize(app,width,850);verify(width,[0,0]);}
+  input(app,'#other-trade-input',JSON.stringify({type:'painters-arsenal-trade',version:3,collectorName:'QA peer',wanted:scenario.wanted,duplicates:scenario.duplicates}));click(app,'#btn-run-compare');
+  check(text(app,'#trade-info').startsWith('Trade list loaded'),'Match count fixture import');
+  for(const width of [320,390,1280]){await resize(app,width,850);verify(width,scenario.expected);}
+  click(app,'#tab-share');check($(app,'#wanted-heading').classList.contains('count-badge')&&$(app,'#spares-heading').classList.contains('count-badge'),'Wanted & Spares badges unchanged');
+ }
+ pass('Compare match counts: 36 theme/viewport/data cases (zero, one, all titles in either direction); exact responsive Collected typography, neutral primary ink, no badge surface, no overflow; Wanted & Spares unchanged');
+}
+
 async function renderEquivalence(ids){
  // Pinned Phase 3 runtime. GitHack preview paths share an origin; skip only on other hosts.
  if(location.hostname!=='raw.githack.com'){pass('Pinned baseline comparison not run (requires raw.githack.com preview)');return;}
@@ -257,14 +285,19 @@ async function renderEquivalence(ids){
    await until(()=>[app,peer].every(frame=>w(frame).innerWidth===width&&$(frame,'#search').placeholder===expectedPlaceholder),'Responsive placeholder '+theme+' '+width);
    for(const view of ['catalogue','share','compare']){
     click(app,'#tab-'+view);click(peer,'#tab-'+view);await pause(50);
+    // Normalize only the two intentionally restyled counters to the historical badge
+    // for the baseline snapshot; actual current styling is checked separately above.
+    const normalized=view==='compare'?[...d(app).querySelectorAll('.match-label .stat-value')]:[];
+    for(const el of normalized)el.className='count-badge';
     const a=snapshot(app),b=snapshot(peer);
+    for(const el of normalized)el.className='stat-value';
     for(const k of Object.keys(a)){if(JSON.stringify(a[k])!==JSON.stringify(b[k])){const detail=k==='boxes'?JSON.stringify({candidateSize:[w(app).innerWidth,w(app).innerHeight],baselineSize:[w(peer).innerWidth,w(peer).innerHeight],candidateCount:a.boxes.length,baselineCount:b.boxes.length,first:a.boxes.map((x,i)=>({i,a:x,b:b.boxes[i]})).filter(x=>JSON.stringify(x.a)!==JSON.stringify(x.b)).slice(0,2)}):'';throw Error('Phase 3 render mismatch: '+theme+' '+width+' '+view+' '+k+' '+detail);}}
     n++;
    }
   }
   peer.hidden=true;
  }
- pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional checkbox surface/radius/shadow excluded; verified separately)');
+ pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional checkbox surface/radius/shadow excluded and Compare count typography normalized to historical badges; verified separately)');
 }
 
 
@@ -354,12 +387,16 @@ async function run(){
  await compatibilityRegression();
  await startupRegression(ids);
  await checkboxAppearanceRegression();
+ await tradeMatchCountRegression(ids);
  await renderEquivalence(ids);
  await moduleAssetRegression();
  check(!allErrors.length,'Fixture JS errors: '+allErrors.join('; '));status.textContent='PASS — '+results.length+' test groups. See results below.';await reviewLong();
  }catch(e){results.push('FAIL — '+e.message);output.textContent=results.join('\n');status.textContent='FAIL — '+e.message;console.error(e);}finally{busy=false;for(const b of document.querySelectorAll('.qa-controls button'))b.disabled=false;}
 }
 async function reviewLong(){fresh({[C]:'decline'});size(app,1280,850);await load(app);click(app,'#tab-compare');input(app,'#other-trade-input','invalid');click(app,'#btn-run-compare');click(app,'#privacy-settings');file(app,{type:'painters-arsenal-collection',version:1,counts:{[('QA unknown card '.repeat(50)).trim()]:1}});await until(()=>text(app,'#notice').startsWith('Restore failed: Unknown card ID:'),'review validation notice');size(app,320,720);w(app).scrollTo(0,0);}
+async function reviewMatchCounts(width){if(busy)return;busy=true;try{fresh({[C]:'decline',[T]:'dark'});size(app,width,850);await load(app);const ids=Array.from(d(app).querySelectorAll('#sets button[data-action="plus"]')).map(e=>e.dataset.card);fresh({[C]:'decline',[T]:'dark',[S]:JSON.stringify({type:'painters-arsenal-collection',version:1,counts:{[ids[0]]:2}})});await load(app);click(app,'#tab-compare');input(app,'#other-trade-input',JSON.stringify({type:'painters-arsenal-trade',version:3,collectorName:'QA peer',wanted:[ids[0]],duplicates:{[ids[1]]:2}}));click(app,'#btn-run-compare');status.textContent='Review: isolated '+width+'px Compare with one matching title in each direction. Toggle theme in app.';$(app,'#compare-results').scrollIntoView({block:'end'});}catch(e){status.textContent='FAIL — '+e.message;}finally{busy=false;}}
+document.getElementById('match-review').onclick=()=>reviewMatchCounts(390);
+document.getElementById('match-review-desktop').onclick=()=>reviewMatchCounts(1280);
 document.getElementById('checkbox-review').onclick=async()=>{if(busy)return;busy=true;try{fresh({[C]:'decline',[T]:'dark'});size(app,390,800);await load(app);const ids=Array.from(d(app).querySelectorAll('#sets button[data-action="plus"]')).map(e=>e.dataset.card);fresh({[C]:'decline',[T]:'dark',[S]:JSON.stringify({type:'painters-arsenal-collection',version:1,counts:{[ids[0]]:1,[ids[2]]:1}})});await load(app);status.textContent='Review: isolated 390px catalogue with checked and unchecked cards. Use the app theme toggle to compare.';}catch(e){status.textContent='FAIL — '+e.message;}finally{busy=false;}};
 document.getElementById('startup-review').onclick=async()=>{if(busy)return;fresh({[C]:'decline',[T]:'dark'});fixture.options.app.failSessionStorage=true;size(app,320,720);await load(app,'index.html',base,{startupFailure:'module-load'});};
 document.getElementById('run').onclick=run;document.getElementById('equivalence').onclick=async()=>{if(busy)return;busy=true;status.textContent='Running comparison…';results=[];output.textContent='';try{fresh({[C]:'decline'});size(app,1280,850);await load(app);const ids=Array.from(d(app).querySelectorAll('#sets button[data-action="plus"]')).map(e=>e.dataset.card);await renderEquivalence(ids);status.textContent='PASS — '+results.length+' visual comparison group.';}catch(e){status.textContent='FAIL — '+e.message;output.textContent=e.stack;}finally{busy=false;}};document.getElementById('review').onclick=()=>reviewLong();document.getElementById('privacy').onclick=async()=>{fresh({[T]:'light'});size(app,390,850);await load(app,'privacy.html');};
