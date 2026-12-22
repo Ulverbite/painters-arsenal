@@ -1,9 +1,11 @@
-# JavaScript refactoring — architecture and phase 1
+# JavaScript refactoring — architecture and phases 1–5
 
 **Baseline:** Design System v1.0.0, merge commit `a52a1a4c621b97bee8d01637d83b7e1f288822ef`.  
 **Development branch:** `refactor/javascript`.  
 **Date:** 2026-12-21.  
 **Goal:** maintainable vanilla JavaScript; no intentional UI, catalogue, storage, privacy, or trade behavior changes. No new framework, build process or runtime dependencies.
+
+**Released 21 December 2026** via [PR #4](https://github.com/Ulverbite/painters-arsenal/pull/4). Earlier phase notes describe the checks outstanding at each handoff. See the [final release record](#release-gate-and-production-smoke-checklist) for their outcomes. Asset versions below refer to the refactor release.
 
 ## Inventory and dependency map
 
@@ -198,7 +200,7 @@ The render comparator initially detected unequal iframe viewports (320 vs 316 px
 
 ## Phase 5 — release candidate QA and integration review (2026-12-21)
 
-The Phase 4 runtime files, HTML, CSS, fonts, catalogue and contracts have **not changed** in Phase 5. Only test coverage and this documentation were updated. The final candidate is on `refactor/javascript`; `main` is still the approved Design System v1.0.0 baseline.
+The Phase 4 runtime files, HTML, CSS, fonts, catalogue and contracts have **not changed** in Phase 5. Only test coverage and this documentation were updated. The final candidate was tested on `refactor/javascript` against the Design System v1.0.0 baseline before merging.
 
 ### Architecture and dependency rules
 
@@ -239,9 +241,16 @@ node --test qa/*.test.mjs
 - [x] Final unit, browser, responsive and compatibility regression.
 - [x] Native Backup/Restore and clipboard using disposable preview data; physical Safari and Brave QA.
 - [x] Preview host module HTTP/MIME/cache inspection.
-- [ ] Explicit approval to merge PR #4 into `main`.
-- [ ] After deployment, visit the production URL on a fresh page, confirm `app.js?v=4` and the full 12-module graph actually load with correct HTTP status and JavaScript MIME. Inspect production cache headers; do not infer them from GitHack. Check cold and warm reloads.
-- [ ] Production smoke: catalogue 60 cards, filters/tabs, light/dark, stats, copy/export/compare and privacy consent UI. Use a disposable/isolated browser profile if testing mutations; never restore over a live collector's data. Confirm existing collection/nickname/theme persist on same production origin with no migration.
-- [ ] If a module deployment/cache regression occurs, roll back the refactor commit/PR and refresh cached assets as appropriate; leave browser data intact. Backup v1 and trade v3 formats remain backward compatible.
+- [x] **Merge and deployment.** [PR #4](https://github.com/Ulverbite/painters-arsenal/pull/4) merged into `main` on 21 December 2026 at [966bd23](https://github.com/Ulverbite/painters-arsenal/commit/966bd23a4ad49e3c3a4ca2490e83f801c76951c7). Production served `app.js?v=4`.
+- [x] **Production modules.** All 12 versioned module URLs responded successfully with JavaScript MIME types and `Cache-Control: max-age=600`.
+- [x] **Production regression.** All 34 executed groups passed. The pinned visual comparison ran on preview only. Isolated fixtures covered catalogue filters, invalid imports, Restore, data recovery, consent and responsive layouts.
+- [x] **Production smoke.** Verified search, Wanted & Spares, clipboard copy, one match in each trade direction, theme switching and native downloads of Backup v1 and trade JSON v3.
+- [x] **Collection continuity.** A disposable collection on the same production origin retained 2 of 60 cards, 58 missing, one spare and three physical copies across deployment. The exported backup preserved the exact card IDs and quantities without migration.
 
-Ready for review. No production merge/deployment performed by the Phase 5 changes.
+### Verification limits
+
+The release record does not separately confirm cold versus warm reloads or nickname and theme persistence across deployment. The native Restore file picker was tested on the identical preview runtime. Firefox, live analytics delivery and dedicated performance measurements were not independently verified for this release.
+
+### Rollback contingency
+
+If a deployment or cache issue prevents modules from loading, identify the affected release and revert the responsible change if needed. Refresh cached assets while preserving browser collection data. Keep Backup v1 and trade JSON v3 compatible. For later startup recovery work, see [PR #5](https://github.com/Ulverbite/painters-arsenal/pull/5).
