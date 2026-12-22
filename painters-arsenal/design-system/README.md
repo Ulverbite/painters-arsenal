@@ -101,7 +101,7 @@ The type system uses two variable font families, with **four heading styles** an
 
 | Style | CSS utility | Size | Default weight | Line height | Tracking | Example uses |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics; 24px for stat values at ≤540px |
+| Heading 1 | `.type-heading-1` | 28px | 700 | 1.15 | −0.02em | Statistics and trade match counts; 24px for stat values at ≤540px |
 | Heading 2 | `.type-heading-2` | 18px | 600 | 1.35 | −0.015em | Brand (700), creator/partner, trade and analytics headings |
 | Heading 3 | `.type-heading-3` | 16px | 600 | 1.35 | −0.015em | Panel and trade-match headings; stat denominator (400); mobile brand |
 | Heading 4 | `.type-heading-4` | 14px | 600 | 1.35 | −0.01em | Recipe titles; compact brand at ≤360px |
@@ -134,7 +134,7 @@ The utilities and production components share the numeric size tokens in [tokens
 
 Use the general styles for new content. Existing components retain their established line heights, letter spacing, case and contextual weights where they have a functional reason; their font sizes are bound to the shared scale.
 
-- Heading 1: 28px. The existing statistic value alone uses a 24px responsive exception at ≤540px; the generic Heading 1 utility stays 28px.
+- Heading 1: 28px. The statistic value (including Compare match counts) uses a 24px responsive exception at ≤540px; the generic Heading 1 utility stays 28px.
 - Heading 2: 18px. Creator, partner, trade and analytics titles share this size.
 - Existing brand name: Heading 2 / Bold (18px) → Heading 3 (16px) at ≤540px → Heading 4 (14px) at ≤360px. The subtitle is Paragraph 6 / Bold (10px) with uppercase and 0.08em tracking.
 - Search, select, nickname and textarea controls: 14px Regular on desktop and a 16px Paragraph 1 override on ≤820px or coarse pointers to prevent automatic mobile zoom. Single-line fields use 44px on mobile/coarse pointers.
@@ -251,12 +251,12 @@ The summary below is the approved foundation baseline. See the [detailed compone
 | Checkbox | `.card-index input` + adjacent label text | Input-style unchecked, standardized checked, hover, focus-visible, disabled/indeterminate reserved | 20px native control; 4px radius in both states; unchecked: `--input-bg`, `--checkbox-border`, `--shadow-inset`; checked: `--state-owned` fill/edge and 2px `--action-ink` checkmark; 32/44px label, rounded focus ring; native forced-colors fallback |
 | Recipe card | `.recipe-card`, `.recipe-card.is-owned` | Missing, owned, spare; hover | Title, artist, catalogue index, status badge, checkbox and stepper |
 | Status badge | `.status-pill` | `.missing`, `.owned`, `.spare` | 24px min height, 12px Semibold, 8px inline padding, 4px radius; distinguish card quantity from spare quantity |
-| Count badge | `.count-badge` | Neutral 0 / N | 24px min height/width, 12px Semibold, 6px inline padding, 4px radius; panel and Compare headings |
+| Count badge | `.count-badge` | Neutral 0 / N | 24px min height/width, 12px Semibold, 6px inline padding, 4px radius; Wanted & Spares panel headings |
 | Status dot | `.dot` | Owned, Missing, Spares | 8px circle, paired with text |
 | Progress ring | `.progress-ring` | Empty, partial, complete | 48/40/28px; track only at zero, no glow |
 | Quantity stepper | `.stepper`, `.stepper-btn`, `.stepper-val` | Minus/plus; disabled minus at zero; hover/focus | 0–999999; 32px buttons desktop, 44px on narrow/coarse pointer |
 | Panels & lists | `.surface-panel`, `.panel-head`, `.compact-row`, `.empty-state` | Wanted, spares, empty, scrollable | Compact list rows align; preserve actionable empty states |
-| Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results |
+| Trade desk | `.trade-box`, `.field-area`, `.collector-field`, `.peer-identity`, `.match-card` | No trader, imported trader, no matches, matches | Share, import/compare and two directional match results; counts use `.stat-value` (28px Bold / 24px ≤540px, primary foreground, no badge surface) |
 | Feedback | `.feedback-stack`, `.toast`, `.toast.error`, `.storage-warning`, `.storage-recovery`, `.analytics-panel` | Info/success, persistent error, unsaved/conflict, unreadable recovery, initial or saved consent | Shared 390px max overlay width, 12px separation, persistent storage feedback before overview; equal consent actions, no colour-only status |
 | Footer & privacy | `.creator-section`, `.redgrass-section`, `.analytics-panel` | Attribution, analytics allow/decline, settings | Keep independent-product disclosure and equal consent choices |
 
