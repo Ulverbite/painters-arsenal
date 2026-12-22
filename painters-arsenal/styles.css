@@ -653,7 +653,7 @@ html[data-startup] .feedback-stack{display:none!important}
   flex-wrap:wrap;
   overflow-wrap:anywhere;
 }
-.match-label .count-badge{margin-inline-start:auto}
+.match-label .count-badge,.match-label .stat-value{margin-inline-start:auto;flex-shrink:0}
 
 .match-list {
   display: flex;
