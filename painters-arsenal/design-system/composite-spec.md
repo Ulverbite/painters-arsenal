@@ -66,3 +66,10 @@ Implemented in shared runtime token and component CSS on the development branch.
 ### Follow-up — Compare match count hierarchy (22 December 2026)
 
 Both directional match counts now reuse `.stat-value` from Collected: Space Grotesk Bold, 28px / 24px at ≤540px, line-height 1.15, −0.02em tracking, tabular figures and primary ink, without a badge background. Preserve right alignment, 16px green labels, 8px header gap and distinct-title count semantics. Allow the label and count to wrap at narrow widths. This supersedes the neutral-badge treatment for match counts only; Wanted & Spares retains count badges. No calculation, data or trade-format changes.
+
+
+### 2026-12-22 — Trade panel alignment
+
+- Share and Compare use matching nickname and message field groups; remove the redundant nickname helper. The trader import hint/export date stays dynamic and uses the same P3 13px Medium primary `.field-label` style as the read-only trade message label.
+- At widths above 820px, CSS subgrid synchronizes six rows: heading, nickname label, nickname control, message label, textarea and actions. The trader identity has a 44px minimum height (field-lg token). Long labels/names and wrapped actions can grow without moving corresponding rows out of alignment. Browsers without subgrid use a flex fallback.
+- At 820px and below, panels stack and size independently. Existing button sizes, field states, textarea resizing, trade data and storage behavior remain unchanged.
