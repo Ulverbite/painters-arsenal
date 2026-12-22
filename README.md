@@ -74,7 +74,7 @@ The application uses native HTML, CSS and JavaScript. No build step, backend or 
 
 Created by Andrej, the miniature painter behind Ulverbite Miniatures.
 
-For feedback, catalogue corrections or collaboration and licensing enquiries, visit [Ulverbite Miniatures](https://ulverbiteminiatures.com/) or [Instagram](https://www.instagram.com/ulverbiteminiatures/). Please do not share private collection files publicly unless you intend to do so.
+For feedback, catalogue corrections or collaboration and licensing enquiries, visit [Ulverbite Miniatures](https://ulverbiteminiatures.com/) or [Instagram](https://www.instagram.com/ulverbiteminiatures/). Keep your collection backups private. Use the trade message or trade export feature when sharing your wanted cards and spares with other collectors.
 
 ## Rights and independence
 
