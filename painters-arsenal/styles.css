@@ -841,6 +841,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .peer-identity svg{width:16px;height:16px;flex-shrink:0;color:var(--ink-secondary)}
 .peer-identity span{min-width:0;font-weight:var(--type-weight-semibold)}
 .peer-identity.is-empty span{color:var(--ink-placeholder);font-weight:var(--type-weight-regular)}
+/* Align the two trade panels without reserving space from a neighbouring panel on mobile. */
+.trade-workspace--aligned .peer-identity{min-height:var(--field-height-lg)}
+.trade-workspace--aligned .field-label{overflow-wrap:anywhere}
+@media(min-width:821px){
+  @supports(grid-template-rows:subgrid){
+    .trade-workspace--aligned > .trade-box{
+      display:grid;
+      grid-template-rows:subgrid;
+      grid-row:span 6;
+      row-gap:var(--panel-content-gap);
+    }
+    .trade-workspace--aligned > .trade-box > :is(.collector-field,.field-group){
+      display:grid;
+      grid-template-rows:subgrid;
+      grid-row:span 2;
+      row-gap:var(--space-6);
+    }
+    .trade-workspace--aligned .trade-actions{align-items:flex-start;align-content:flex-start}
+  }
+  @supports not (grid-template-rows:subgrid){
+    .trade-workspace--aligned > .trade-box > .field-group{flex:1}
+    .trade-workspace--aligned .field-group > .field-area{flex:1}
+  }
+}
 .collector-help{font-size:var(--type-paragraph-4-size);line-height:1.45;color:var(--ink-secondary)}
 .trade-info{overflow-wrap:anywhere}
 .trade-info{color:var(--ink-secondary)}
