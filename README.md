@@ -26,17 +26,30 @@ Track your collection, organise spare copies, find missing cards and compare tra
 2. In **Catalogue**, mark cards you own and adjust their quantities. Extra copies are counted as spares.
 3. In **Wanted & Spares**, review missing cards and duplicates, or use **Copy list** to share your trade message.
 4. In **Compare trades**, paste a complete trade message or import a trade JSON file from another collector. The tracker highlights cards they have that you need and cards you can offer them.
-5. Use **Backup** to download a copy of your collection. Use **Restore** to recover a collection from a supported backup file.
+5. Use **Backup** to save a copy of your collection before clearing site data or switching browsers or devices.
 
 Trade comparisons are informational; there is no marketplace, payment processing, messaging service or automatic exchange of cards.
 
 ## Storage, privacy and recovery
 
-Collection quantities, the optional nickname and the selected theme are stored in the browser's local storage. There is no account database or automatic cloud synchronisation. Collection information and nicknames are included in shared or downloaded files only through the user's actions; the nickname is also included in copied trade messages when supplied.
+The tracker saves your card quantities, optional nickname and theme in your browser. Collections do not sync automatically between browsers or devices.
 
-- Use Backup regularly, especially before clearing site data, changing devices or changing browsers.
-- Restore replaces collection quantities after confirmation when required. It does not import the other collector's inventory or restore appearance preferences or the locally saved nickname.
-- Collection backups use the version 1 JSON format; trade lists use version 3 JSON. These are separate formats and serve different purposes.
+### Backup and Restore
+
+1. In the browser that holds your collection, select **Backup**. Keep the downloaded JSON file private. It contains your card quantities, the export date and time, and your nickname if you entered one.
+2. To move your collection, transfer the file to the new device and open the tracker in your preferred browser.
+3. Select **Restore** and choose the backup file. If you already have cards in this browser, the tracker asks you to confirm before replacing them.
+
+**Restore replaces all card quantities.** It does not combine collections. If you want to keep the current collection too, back it up first. Your nickname and theme in the destination browser stay unchanged, even if the backup contains a different nickname.
+
+### Sharing with other collectors
+
+Use **Copy message** or **Export trade JSON** in **Compare trades** to share your wanted cards and spares. Both include your nickname if you entered one. Comparing a trade list leaves your collection unchanged.
+
+Collection backups use JSON version 1. Trade exports use JSON version 3 and cannot be used with **Restore**.
+
+### Browser storage and recovery
+
 - Unreadable saved collection data is protected against ordinary edits. The recovery controls allow downloading the original data or explicitly replacing it; the original is preserved locally before a confirmed replacement where storage permits.
 - Collection changes are synchronised between tabs using the same browser storage. Browser locks are used where supported, with stale-write checks as a fallback; concurrent edits without locking support cannot be guaranteed to be race-free.
 
@@ -54,7 +67,13 @@ On 19 December 2026, we verified two additional cards with help from collectors.
 
 | Path | Purpose |
 | --- | --- |
-| `painters-arsenal/index.html` | Self-contained application: HTML, CSS, JavaScript and catalogue data |
+| [painters-arsenal/index.html](painters-arsenal/index.html) | Tracker markup and startup recovery |
+| [painters-arsenal/styles.css](painters-arsenal/styles.css) | Component styles and responsive layouts |
+| [painters-arsenal/design-system/](painters-arsenal/design-system/) | Design tokens, component specifications and visual review pages |
+| [painters-arsenal/js/app.js](painters-arsenal/js/app.js) | Initialises the tracker and connects the JavaScript modules |
+| [painters-arsenal/js/](painters-arsenal/js/) | Catalogue data, collection and trade logic, storage, preferences, rendering, interactions and file handling |
+| [painters-arsenal/docs/javascript-refactor.md](painters-arsenal/docs/javascript-refactor.md) | JavaScript architecture and refactoring history |
+| [painters-arsenal/qa/](painters-arsenal/qa/) | Node.js tests, browser regression checks and baseline comparisons |
 | `painters-arsenal/privacy.html` | Privacy information |
 | `painters-arsenal/analytics.js` | Optional analytics consent controller |
 | `painters-arsenal/fonts/` | Self-hosted variable fonts and original licences |
