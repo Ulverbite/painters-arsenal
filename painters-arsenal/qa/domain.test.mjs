@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cards,records,groups,indexById,resolveLegacyCardId,filterCatalogue} from '../js/catalogue.js?v=1';
+import {cards,records,groups,indexById,resolveLegacyCardId,filterCatalogue} from '../js/catalogue.js?v=2';
 import {MAX,cleanCollectorName,validObject} from '../js/domain-utils.js?v=1';
-import {tradeData,formatTradeMessage,matchTrade,parseTrade,parseTradeInput} from '../js/trade.js?v=1';
+import {tradeData,formatTradeMessage,matchTrade,parseTrade,parseTradeInput} from '../js/trade.js?v=3';
 
 const first=cards[0].id,second=cards[1].id,third=cards[2].id;
 const countFrom=counts=>id=>counts[id]||0;
@@ -101,4 +101,24 @@ test('reciprocal matching distinguishes spare and owned copies, and recomputes o
  assert.deepEqual(match.receive,[{card:records.get(third),amount:'4 available'}]);assert.deepEqual(match.give,[{card:records.get(first),amount:'2 available'}]);
  const next=matchTrade(peer,countFrom({...counts,[first]:1,[third]:1}));
  assert.deepEqual(next,{receive:[],give:[]});assert.deepEqual(counts,{[first]:3,[second]:1});
+});
+
+test('British and American title searches respect artist, ownership and spares',()=>{
+ const count=cardId=>({'Blue Armor':2,'Alien Blue Armour':1,'Colourful Leather':0}[records.get(cardId).name]??0);
+ const names=(query,selected='base',status='all')=>filterCatalogue({query,selected,status,count}).matching.map(c=>c.name);
+ const allArmour=['Alien Blue Armour','Blue Armor','Metal Armour','NMM Golden Armour','Worn Armour','Yellow Armour'];
+ for(const query of ['armor','armour','armou'])assert.deepEqual(names(query),allArmour);
+ for(const query of ['blue armor','Blue Armour','BLUE ARMOR','color','colour','colorful leather','colourful leather','colou']){
+  const expected=query.toLowerCase().startsWith('blue')?allArmour.slice(0,2):query.includes('leather')?['Colourful Leather']:['Colourful Leather','Wooden Shield'];
+  for(const group of groups){
+   for(const status of ['all','owned','missing','duplicate']){
+    const wanted=expected.filter(name=>{
+     const card=cards.find(c=>c.name===name);
+     const n=count(card.id);
+     return group.slots.flat().includes(card.id)&&({all:true,owned:n>0,missing:n===0,duplicate:n>1})[status];
+    });
+    assert.deepEqual(names(query,group.id,status),wanted,[query,group.id,status].join(' / '));
+   }
+  }
+ }
 });

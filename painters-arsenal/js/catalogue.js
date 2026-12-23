@@ -106,9 +106,18 @@ const tradeLabel=card=>card.name+(card.artist?' by '+card.artist:' (artist not l
 // Legacy exported collection IDs resolve to the original stable catalogue IDs.
 function resolveLegacyCardId(oldId){return oldId==='quick-purple-skin--unverified'?'purple-skin--angel-giraldez':oldId==='quick-pale-skin--unverified'?'pale-skin--angel-giraldez':oldId;}
 function statusMatch(id,status,count){const n=count(id);return status==='all'||(status==='owned'&&n>0)||(status==='missing'&&n===0)||(status==='duplicate'&&n>1);}
+// Search aliases only. Keep the original text for partial queries and artist names.
+function searchSpelling(text){return text.replace(/armou(?:r|$)/g,'armor').replace(/colou(?:r|$)/g,'color');}
 function filterCatalogue({query,selected,status,count}){
+ const term=query.trim().toLowerCase(),alias=searchSpelling(term);
+ function matches(card){
+  return [card.name,card.artist].some(value=>{
+   const text=(value||'').toLowerCase();
+   return text.includes(term)||searchSpelling(text).includes(alias);
+  });
+ }
  const g=groups.find(x=>x.id===selected)||baseGroup;
- const ids=g.slots.flat(),matching=ids.map(id=>records.get(id)).filter(c=>(!query||[c.name,c.artist].some(v=>v.toLowerCase().includes(query)))&&statusMatch(c.id,status,count)).sort(compareCards);
- return {matching,filtered:!!query||status!=='all'||g.id!=='base'};
+ const ids=g.slots.flat(),matching=ids.map(id=>records.get(id)).filter(c=>matches(c)&&statusMatch(c.id,status,count)).sort(compareCards);
+ return {matching,filtered:!!term||status!=='all'||g.id!=='base'};
 }
 export {cards,records,groups,baseGroup,compareCards,indexById,label,tradeLabel,resolveLegacyCardId,filterCatalogue};

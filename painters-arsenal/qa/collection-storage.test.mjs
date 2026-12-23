@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {cards} from '../js/catalogue.js?v=1';
+import {cards} from '../js/catalogue.js?v=2';
 import {MAX} from '../js/domain-utils.js?v=1';
-import {createCollection,parseBackup} from '../js/collection.js?v=1';
-import {STORAGE,createCollectionStorage} from '../js/storage.js?v=1';
+import {createCollection,parseBackup} from '../js/collection.js?v=2';
+import {STORAGE,createCollectionStorage} from '../js/storage.js?v=2';
 
 const first=cards[0].id,second=cards[1].id;
 const backup=counts=>({type:'painters-arsenal-collection',version:1,counts});
