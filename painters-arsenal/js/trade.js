@@ -1,4 +1,4 @@
-import {cards,records,tradeLabel} from './catalogue.js?v=1';
+import {cards,records,tradeLabel} from './catalogue.js?v=2';
 import {MAX,validObject,cleanCollectorName} from './domain-utils.js?v=1';
 
 const spare=(count,id)=>Math.max(0,count(id)-1);

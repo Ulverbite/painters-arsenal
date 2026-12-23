@@ -1,4 +1,4 @@
-import {cards,records,resolveLegacyCardId} from './catalogue.js?v=1';
+import {cards,records,resolveLegacyCardId} from './catalogue.js?v=2';
 import {MAX,validObject} from './domain-utils.js?v=1';
 
 // Backup v1 validation stays independent of browser storage and DOM.
