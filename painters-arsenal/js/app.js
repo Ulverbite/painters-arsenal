@@ -1,11 +1,11 @@
 import {createCollection} from './collection.js?v=2';
 import {createCollectionStorage} from './storage.js?v=2';
-import {createRenderer} from './render.js?v=3';
+import {createRenderer} from './render.js?v=4';
 import {createFeedback} from './feedback.js?v=1';
 import {createPreferences} from './preferences.js?v=1';
 import {createBrowserIO} from './browser-io.js?v=1';
 import {createInteractions} from './interactions.js?v=3';
-import {initAnalytics} from '../analytics.js?v=3';
+import {initAnalytics} from '../analytics.js?v=4';
 
 // Compose services and browser adapters. No collection or rendering logic lives here.
 const collection=createCollection();
@@ -39,3 +39,11 @@ renderer.render();
 // Reveal the actual collection only after the first successful render.
 document.dispatchEvent(new Event('painters-arsenal:ready'));
 initAnalytics(()=>!storage.unsaved&&!peer&&!document.getElementById('other-trade-input')?.value?.trim());
+
+// Reverse tabbing can leave focus behind the sticky header, especially when it wraps.
+const header=document.querySelector('.app-header');
+document.addEventListener('focusin',({target})=>{
+ if(header.contains(target)||!target.matches(':focus-visible'))return;
+ const offset=target.getBoundingClientRect().top-header.getBoundingClientRect().bottom-8;
+ if(offset<0)window.scrollBy(0,offset);
+});

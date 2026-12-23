@@ -691,7 +691,7 @@ html[data-startup] .feedback-stack{display:none!important}
   gap:var(--feedback-gap);
   pointer-events:none;
 }
-.feedback-stack > .toast,.feedback-stack > .analytics-panel {
+.feedback-stack > .toast {
   width:100%;
   min-width:0;
   min-height:0;
@@ -972,7 +972,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 
 /* Optional analytics: non-modal panel with equally prominent choices. */
-.analytics-panel{padding:var(--space-16);background:var(--bg-surface);border:1px solid var(--ctrl-border);color:var(--ink-primary);overflow-wrap:anywhere}
+.analytics-panel{width:min(100%,390px);margin:0 auto var(--space-24);padding:var(--space-16);background:var(--bg-surface);border:1px solid var(--ctrl-border);color:var(--ink-primary);overflow-wrap:anywhere}
 .analytics-panel h2{font:var(--type-weight-semibold) var(--type-heading-2-size)/1.35 var(--font-display);letter-spacing:-.015em;margin:0 0 var(--space-12)}
 .analytics-panel p{font-size:var(--type-paragraph-3-size);line-height:1.5;color:var(--ink-secondary);margin:0 0 var(--space-12)}
 .analytics-panel .link-inline{color:var(--ink-primary)}

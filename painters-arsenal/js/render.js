@@ -28,16 +28,7 @@ function createRenderer({document,collection,getPeer,getCollectorName}){
   const rect=target.getBoundingClientRect();
   const top=document.querySelector('.app-header').getBoundingClientRect().bottom;
   const bottom=document.documentElement.clientHeight;
-  const panel=$('analytics-panel');
-  const overlay=!panel.hidden&&panel.getBoundingClientRect();
-  if(overlay&&rect.left<overlay.right&&rect.right>overlay.left){
-   const covered=rect.top<overlay.bottom&&rect.bottom>overlay.top;
-   if(covered||rect.top<top||rect.bottom>bottom){
-    // Leave room for the focus outline while moving only as far as necessary.
-    const delta=rect.top<top?rect.top-top-8:rect.bottom-overlay.top+8;
-    document.defaultView.scrollBy(0,delta);
-   }
-  }else if(rect.top<top||rect.bottom>bottom){
+  if(rect.top<top||rect.bottom>bottom){
    target.scrollIntoView({block:'center'});
   }
  }
