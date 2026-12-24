@@ -15,10 +15,14 @@ function createInteractions({document,window,collection,storage,renderer,feedbac
   $('sets').addEventListener('change',e=>{const b=e.target;if(b.dataset.action==='check')editCount(b.dataset.card,'check',b.checked);});
   $('search').addEventListener('input',renderCatalogue);$('set-filter').addEventListener('change',renderCatalogue);$('status-filter').addEventListener('change',renderCatalogue);
   for(const b of document.querySelectorAll('[data-tab]')){b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});}
-  $('backup').onclick=()=>{refreshStored();render();if(storage.issue==='unreadable'&&!storage.unsaved){notify('Use Download original data in the recovery notice to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection',preferences.collectorName);};
+  $('backup').onclick=()=>{refreshStored();render();if(storage.issue==='unreadable'&&!storage.unsaved){notify('Use Download original data in the recovery notice to save the unreadable collection, or Restore a valid backup.',true);return;}exportFile(snapshot(),'collection',preferences.refreshCollectorName());};
   $('download-recovery').onclick=()=>{if(storage.recoveryRaw!==null)downloadText(storage.recoveryRaw,'painters-arsenal-recovery-'+Date.now()+'.json');};
   $('reset-recovery').onclick=()=>restoreCollection(Object.create(null),true);$('restore').onclick=()=>$('backup-file').click();$('backup-file').onchange=()=>readFile($('backup-file'),data=>restoreCollection(parseBackup(data)),'Restore failed: ');
-  $('export-trade').onclick=()=>exportFile(tradeData(count),'trade',preferences.collectorName);function copyTradeMessage(){return io.copyField($('share-text'),()=>switchTab('compare'));}
+  $('export-trade').onclick=()=>exportFile(tradeData(count),'trade',preferences.refreshCollectorName());
+  function copyTradeMessage(){
+   preferences.refreshCollectorName();
+   return io.copyField($('share-text'),()=>switchTab('compare'));
+  }
   $('copy-share').onclick=copyTradeMessage;
   $('import-trade').onclick=()=>$('trade-file').click();$('trade-file').onchange=()=>readFile($('trade-file'),data=>{setPeer(parseTrade(data));$('other-trade-input').value=JSON.stringify(data,null,2);renderCompare();notify('Trade list imported. Your collection is unchanged.');});$('clear-trade').onclick=()=>{setPeer(null);$('other-trade-input').value='';renderCompare();$('other-trade-input').focus();notify('Comparison cleared.');};
   for(const chip of document.querySelectorAll('.chip[data-status]')){chip.setAttribute('aria-pressed',String(chip.dataset.status==='all'));chip.addEventListener('click',()=>{$('status-filter').value=chip.dataset.status;for(const c of document.querySelectorAll('.chip[data-status]')){const active=c===chip;c.classList.toggle('is-active',active);c.setAttribute('aria-pressed',String(active));}renderCatalogue();});}

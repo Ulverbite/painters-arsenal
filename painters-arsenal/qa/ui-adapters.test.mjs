@@ -101,3 +101,30 @@ test('Scrollable notice is focusable and storage recovery state renders',()=>{
  assert.equal(f.e('save-state').textContent,'Not saved');assert.equal(f.e('storage-warning').hidden,false);assert.equal(f.e('storage-recovery').hidden,true);
  feedback.renderStorageStatus({message:'Recovery',warningVisible:false,recoveryVisible:true});assert.equal(f.e('storage-warning').textContent,'');assert.equal(f.e('storage-recovery').hidden,false);
 });
+
+test('Nickname refresh uses current storage, including removal and clear, without writing back',()=>{
+ const f=fixture(),events=new Map(),saved=new Map([[N,'One']]);
+ const p=createPreferences({...f,getStorage:()=>({getItem:k=>saved.get(k)}),onCollectorChange:()=>{}});
+ p.bindCollector({addEventListener:(key,handler)=>events.set(key,handler)});
+ saved.set(N,'Two');
+ events.get('storage')({key:N,newValue:'Outdated'});
+ assert.equal(f.e('collector-name').value,'Two');
+ saved.delete(N);events.get('storage')({key:null});
+ assert.equal(p.collectorName,'');
+ for(const event of ['focus','pageshow']){
+  saved.set(N,event);events.get(event)();assert.equal(p.collectorName,event);
+ }
+ saved.clear();assert.equal(p.refreshCollectorName(),'');
+ assert.equal(f.e('collector-name').value,'');
+});
+
+test('Failed reads omit cached nicknames and failed removal cannot restore the old name on export',()=>{
+ const f=fixture();let blocked=false;
+ const p=createPreferences({...f,getStorage:()=>({getItem(){if(blocked)throw Error();return 'Old';},removeItem(){throw Error();}}),onCollectorChange:()=>{}});
+ p.bindCollector();blocked=true;assert.equal(p.refreshCollectorName(),'');
+ blocked=false;assert.equal(p.refreshCollectorName(),'Old');
+ f.e('collector-name').value='';f.e('collector-name').fire('input');
+ assert.match(f.notices.at(-1)[0],/only to this tab/);
+ assert.equal(f.notices.at(-1)[1],true);
+ assert.equal(p.refreshCollectorName(),'');
+});

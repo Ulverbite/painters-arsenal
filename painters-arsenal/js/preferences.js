@@ -7,20 +7,46 @@ const THEME_STORAGE='painters-arsenal.theme.v1';
 function createPreferences({document,getStorage,notify,onCollectorChange}){
  const $=id=>document.getElementById(id);
  let collectorName='';
- function loadCollectorName(){
-  try{collectorName=cleanCollectorName(getStorage().getItem(COLLECTOR_STORAGE));}catch(e){}
-  $('collector-name').value=collectorName;
+ // A failed local write must not bring back the previously saved name on export.
+ let memoryOnly=false;
+ function readCollectorName(){
+  // If a saved name cannot be verified, omit it from shared data.
+  try{return cleanCollectorName(getStorage().getItem(COLLECTOR_STORAGE));}catch(e){return '';}
+ }
+ function refreshCollectorName(){
+  if(memoryOnly)return collectorName;
+  const latest=readCollectorName();
+  if(latest!==collectorName){
+   collectorName=latest;
+   $('collector-name').value=latest;
+   onCollectorChange();
+  }
+  return collectorName;
  }
  function saveCollectorName(){
   collectorName=cleanCollectorName($('collector-name').value);
   try{
    if(collectorName)getStorage().setItem(COLLECTOR_STORAGE,collectorName);
    else getStorage().removeItem(COLLECTOR_STORAGE);
-  }catch(e){}
+   if(memoryOnly)notify('Nickname preference saved.');
+   memoryOnly=false;
+  }catch(e){
+   if(!memoryOnly)notify('Nickname change applies only to this tab. The previous name may still appear in other tabs or after reload.',true);
+   memoryOnly=true;
+  }
   onCollectorChange();
  }
- function bindCollector(){
-  loadCollectorName();
+ function bindCollector(window){
+  collectorName=readCollectorName();
+  $('collector-name').value=collectorName;
+  window?.addEventListener('storage',event=>{
+   if(event.key!==COLLECTOR_STORAGE&&event.key!==null)return;
+   // Re-read storage instead of applying a potentially delayed event value.
+   memoryOnly=false;
+   refreshCollectorName();
+  });
+  window?.addEventListener('pageshow',refreshCollectorName);
+  window?.addEventListener('focus',refreshCollectorName);
   $('collector-name').addEventListener('input',saveCollectorName);
   $('collector-name').addEventListener('blur',()=>{$('collector-name').value=collectorName;});
  }
@@ -40,6 +66,6 @@ function createPreferences({document,getStorage,notify,onCollectorChange}){
   });
   syncThemeButton();
  }
- return Object.freeze({bindCollector,bindTheme,get collectorName(){return collectorName;}});
+ return Object.freeze({bindCollector,bindTheme,refreshCollectorName,get collectorName(){return collectorName;}});
 }
 export {createPreferences,COLLECTOR_STORAGE,THEME_STORAGE};
