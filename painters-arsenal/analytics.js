@@ -7,8 +7,22 @@ export function initAnalytics(canReload){
  let beacon=null,blocked=false,choice=null,opener=null;
  function read(){try{const v=localStorage.getItem(KEY);return v==='allow'||v==='decline'?v:null;}catch(e){return null;}}
  function write(v){try{localStorage.setItem(KEY,v);return read()===v;}catch(e){return false;}}
- function show(message='',focus=false){status.textContent=message;status.hidden=!message;panel.hidden=false;settings.setAttribute('aria-expanded','true');if(focus)title.focus({preventScroll:true});}
- function close(){panel.hidden=true;settings.setAttribute('aria-expanded','false');if(opener&&opener.isConnected)opener.focus({preventScroll:true});opener=null;}
+ function focusPanel(){
+  title.focus({preventScroll:true});
+  window.scrollTo({top:0});
+ }
+ function show(message='',focus=false){status.textContent=message;status.hidden=!message;panel.hidden=false;settings.setAttribute('aria-expanded','true');if(focus)focusPanel();}
+ function close(){
+  // Cross-tab changes must leave focus alone when the user is working elsewhere.
+  const restore=panel.contains(document.activeElement);
+  panel.hidden=true;
+  settings.setAttribute('aria-expanded','false');
+  if(restore){
+   const target=opener?.isConnected?opener:document.querySelector('[role="tab"][aria-selected="true"]');
+   target?.focus();
+  }
+  opener=null;
+ }
  function start(){
   if(beacon||blocked||choice!=='allow'||read()!=='allow')return;
   beacon=document.createElement('script');beacon.type='module';beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
@@ -65,9 +79,9 @@ export function initAnalytics(canReload){
  if(location.hash==='#privacy-settings'){
   opener=settings;show(preference(),true);
   // Native fragment navigation can focus the footer anchor after initial script execution.
-  // Restore the intended panel heading only if the browser identified the opener.
+  // Restore the heading after fragment scrolling unless focus has moved elsewhere.
   window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
-    if(!panel.hidden&&document.activeElement===settings)title.focus({preventScroll:true});
+    if(!panel.hidden&&[settings,title].includes(document.activeElement))focusPanel();
   }),{once:true});
  }
 }

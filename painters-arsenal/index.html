@@ -37,7 +37,7 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="./design-system/tokens.css?v=12" />
-  <link rel="stylesheet" href="./styles.css?v=19" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
   <script>
 (function(){
  const root=document.documentElement;
@@ -110,6 +110,16 @@
   </header>
 
   <main class="app-main">
+  <aside id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title" tabindex="-1">Optional usage analytics</h2>
+  <p>Allow Cloudflare Web Analytics to measure visits and page performance without analytics cookies. It receives page, referrer, browser and device information. Your collection and nickname are not included.</p>
+  <p>Both choices give you full access. Change your choice anytime in Privacy settings. <a class="link-inline" href="./privacy.html">Privacy notice</a>.</p>
+  <p id="analytics-status" class="analytics-status" role="status" hidden></p>
+  <div class="analytics-actions">
+    <button class="btn btn-secondary btn-lg" id="analytics-decline" type="button">Decline</button>
+    <button class="btn btn-secondary btn-lg" id="analytics-allow" type="button">Allow analytics</button>
+  </div>
+</aside>
     <section class="surface-panel startup-panel" id="startup-panel" aria-labelledby="startup-title">
       <div role="status" aria-live="polite">
         <h2 class="type-heading-2" id="startup-title">Loading your collection…</h2>
@@ -315,16 +325,6 @@
 
   <div class="feedback-stack">
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
-  <aside id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
-  <h2 id="analytics-title" tabindex="-1">Optional usage analytics</h2>
-  <p>Allow Cloudflare Web Analytics to measure visits and page performance without analytics cookies. It receives page, referrer, browser and device information. Your collection and nickname are not included.</p>
-  <p>Both choices give you full access. Change your choice anytime in Privacy settings. <a class="link-inline" href="./privacy.html">Privacy notice</a>.</p>
-  <p id="analytics-status" class="analytics-status" role="status" hidden></p>
-  <div class="analytics-actions">
-    <button class="btn btn-secondary btn-lg" id="analytics-decline" type="button">Decline</button>
-    <button class="btn btn-secondary btn-lg" id="analytics-allow" type="button">Allow analytics</button>
-  </div>
-</aside>
   </div>
 <script>
 /* Inline and independent of the module graph: never expose default zero stats
@@ -368,6 +368,6 @@
  timer=setTimeout(()=>fail('timeout'),12000);
 })();
 </script>
-<script id="app-module" type="module" src="./js/app.js?v=7"></script>
+<script id="app-module" type="module" src="./js/app.js?v=8"></script>
 </body>
 </html>
