@@ -40,10 +40,27 @@ renderer.render();
 document.dispatchEvent(new Event('painters-arsenal:ready'));
 initAnalytics(()=>!storage.unsaved&&!peer&&!document.getElementById('other-trade-input')?.value?.trim());
 
-// Reverse tabbing can leave focus behind the sticky header, especially when it wraps.
+// Leave room for the focus ring between the sticky header and any visible notice.
 const header=document.querySelector('.app-header');
-document.addEventListener('focusin',({target})=>{
- if(header.contains(target)||!target.matches(':focus-visible'))return;
- const offset=target.getBoundingClientRect().top-header.getBoundingClientRect().bottom-8;
- if(offset<0)window.scrollBy(0,offset);
-});
+const notice=document.getElementById('notice');
+function revealFocus(){
+ const target=document.activeElement;
+ if(!target||!target.matches(':focus-visible')||target===document.body||header.contains(target)||notice.contains(target))return;
+ const rect=target.getBoundingClientRect();
+ const top=header.getBoundingClientRect().bottom+8;
+ let bottom=document.documentElement.clientHeight-8;
+ if(!notice.hidden){
+  const box=notice.getBoundingClientRect();
+  if(rect.left<box.right&&rect.right>box.left)bottom=box.top-8;
+ }
+ // Align the start of controls taller than the available space.
+ if(rect.top<top||rect.height>bottom-top)window.scrollBy(0,rect.top-top);
+ else if(rect.bottom>bottom)window.scrollBy(0,rect.bottom-bottom);
+}
+document.addEventListener('focusin',revealFocus);
+if(typeof ResizeObserver==='function'){
+ const observer=new ResizeObserver(()=>{
+  if(!notice.hidden)revealFocus();
+ });
+ observer.observe(notice);
+}

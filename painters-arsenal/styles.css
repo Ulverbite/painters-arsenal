@@ -679,10 +679,12 @@ html[data-startup] .feedback-stack{display:none!important}
   --feedback-bottom: max(var(--feedback-inset),env(safe-area-inset-bottom,0px));
   --feedback-left: max(var(--feedback-inset),env(safe-area-inset-left,0px));
   --feedback-right: max(var(--feedback-inset),env(safe-area-inset-right,0px));
-  position:fixed;
+  /* Reserve the notice's real height at the end so footer controls can scroll clear. */
+  position:sticky;
   z-index:60;
-  right:var(--feedback-right);
-  bottom:var(--feedback-bottom);
+  align-self:flex-end;
+  margin-right:var(--feedback-right);
+  bottom:0;
   width:min(390px,calc(100% - var(--feedback-left) - var(--feedback-right)));
   max-height:calc(100vh - var(--feedback-top) - var(--feedback-bottom));
   max-height:calc(100dvh - var(--feedback-top) - var(--feedback-bottom));
@@ -706,11 +708,11 @@ html[data-startup] .feedback-stack{display:none!important}
   font:var(--type-weight-medium) var(--type-paragraph-3-size)/1.5 var(--font-sans);
   overflow-wrap:anywhere;
 }
-.feedback-stack > .toast {max-height:40vh;max-height:40dvh}
+.feedback-stack > .toast {margin-bottom:var(--feedback-bottom);max-height:40vh;max-height:40dvh}
 .toast.error {background:var(--toast-error);color:var(--toast-error-ink)}
 .toast:focus-visible {outline:2px solid var(--focus-ring);outline-offset:3px}
 @media(max-width:540px){
-  .feedback-stack{left:var(--feedback-left);width:auto}
+  .feedback-stack{width:calc(100% - var(--feedback-left) - var(--feedback-right))}
 }
 
 /* Persistent storage feedback appears before the collection overview. */
