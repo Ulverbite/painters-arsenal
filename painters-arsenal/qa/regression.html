@@ -28,7 +28,7 @@ window.qaFixture=function(id,w){
  w.document.execCommand=command=>{if(command==='copy'&&opts.legacyCopy){f.clipboard=w.document.activeElement.value;return true;}return false;};
  w.confirm=message=>{f.prompts.push(message);if(opts.confirmReplace!==undefined){f.data.set(S,opts.confirmReplace);delete opts.confirmReplace;}return opts.confirm!==false;};
  const create=w.URL.createObjectURL.bind(w.URL);w.URL.createObjectURL=blob=>{f.downloads.push(blob);return create(blob);};
- const click=w.HTMLAnchorElement.prototype.click;w.HTMLAnchorElement.prototype.click=function(){if(this.download)return;return click.call(this);};
+ const click=w.HTMLAnchorElement.prototype.click;w.HTMLAnchorElement.prototype.click=function(){if(this.download){f.lastFilename=this.download;return;}return click.call(this);};
  w.addEventListener('error',e=>{if(e.error){f.errors.push(String(e.error));allErrors.push(String(e.error));}});
 }; 
 async function fetchSource(file){if(!sources[file]){const r=await fetch(base+file);if(!r.ok)throw Error('Source fetch '+r.status);sources[file]=await r.text();}return sources[file];}
@@ -180,6 +180,7 @@ async function adapterRegression(){
  opts.failTheme=true;click(app,'#theme-toggle');check(d(app).documentElement.dataset.theme==='light'&&fixture.data.get(T)==='dark'&&text(app,'#notice').includes('could not be saved'),'Theme failure runtime/persisted');
  opts.failTheme=false;click(app,'#theme-toggle');click(app,'#theme-toggle');check(fixture.data.get(T)==='light','Theme save retry');
  opts.failNickname=true;input(app,'#collector-name','  QA   new  ');$(app,'#collector-name').dispatchEvent(new (w(app).Event)('blur'));
+ check(text(app,'#notice').includes('only to this tab'),'Warn when nickname is temporary');
  check($(app,'#collector-name').value==='QA new'&&field.value.includes('(QA new)')&&fixture.data.get(N)==='QA original','Nickname in memory upon write failure');
  opts.failNickname=false;input(app,'#collector-name','QA saved');await load(app);check($(app,'#collector-name').value==='QA saved'&&d(app).documentElement.dataset.theme==='light','Preferences persisted on retry');
  pass('Preference storage failures preserve active theme/nickname; successful retry persists through reload');
@@ -441,6 +442,33 @@ async function checkErrorFocus(){
  }
  pass('Persistent error keeps consent, trade and footer controls visible in both focus directions');
 }
+async function nicknamePrivacy(){
+ fresh({[C]:'decline',[N]:'OldNick'});peer.hidden=false;
+ await load(app);await load(peer);
+ click(app,'#tab-compare');click(peer,'#tab-compare');
+ input(peer,'#collector-name','NewNick');
+ check($(app,'#collector-name').value==='NewNick'&&$(app,'#share-text').value.includes('(NewNick)'),'Nickname rename across tabs');
+ input(peer,'#collector-name','');
+ check(!$(app,'#collector-name').value&&!$(app,'#share-text').value.includes('NewNick'),'Nickname removal across tabs');
+ for(const selector of ['#backup','#export-trade','#copy-share','#btn-copy-quick-trade']){
+  click(app,selector==='#btn-copy-quick-trade'?'#tab-share':'#tab-compare');
+  input(peer,'#collector-name','PrivateNick');
+  check($(app,'#share-text').value.includes('PrivateNick'),'Seed stale preview');
+  fixture.data.delete(N); // Simulate an action before the storage event is delivered.
+  fixture.clipboard=undefined;fixture.lastFilename='';
+  click(app,selector);
+  if(selector==='#backup'||selector==='#export-trade'){
+   const data=JSON.parse(await fixture.downloads.at(-1).text());
+   check(!('collectorName' in data)&&fixture.lastFilename&&!fixture.lastFilename.includes('privatenick'),'Stale export '+selector);
+  }else{
+   await until(()=>fixture.clipboard!==undefined,'Nickname clipboard');
+   check(fixture.clipboard.length>0&&!fixture.clipboard.includes('PrivateNick'),'Stale clipboard '+selector);
+  }
+  check(!$(app,'#collector-name').value&&!$(app,'#share-text').value.includes('PrivateNick'),'Stale preview '+selector);
+ }
+ peer.hidden=true;
+ pass('Cross-tab nickname rename and removal, including delayed storage events for both exports and copy actions');
+}
 async function run(){
  if(busy)return;busy=true;for(const b of document.querySelectorAll('.qa-controls button'))b.disabled=true;results=[];allErrors=[];output.textContent='';status.textContent='Running…';
  try{
@@ -463,6 +491,7 @@ async function run(){
  fresh({[C]:'decline'});size(app,1280,850);await load(app);fixture.options.app.failRead=true;click(app,'#backup');check(visible(app,'#storage-warning')&&text(app,'#storage-warning')==='Not saved — use Backup','Read failure warning');fixture.options.app.failRead=false;fixture.options.app.failCollection=true;click(app,'#sets button[data-action="plus"]');await until(()=>stat(app,'owned')==='1','Unsaved in memory');check(visible(app,'#storage-warning')&&!fixture.data.has(S),'Write failure');peer.hidden=false;await load(peer);d(peer).querySelectorAll('#sets button[data-action="plus"]')[1].click();await until(()=>text(app,'#storage-warning').includes('another tab'),'Cross-window conflict');check(stat(app,'owned')==='1','Unsaved edits lost');click(app,'#sets button[data-action="plus"]');await until(()=>text(app,'#notice').includes('changed elsewhere'),'Conflict blocks edit');pass('Injected read/write failure, unsaved warning and simulated cross-window storage event conflict, edits preserved');peer.hidden=true;
  fresh();await load(app);fixture.options.app.failConsent=true;click(app,'#analytics-allow');check(text(app,'#analytics-status').includes('could not be saved')&&!$(app,'script[src*="cloudflareinsights"]'),'Failed Allow leaked');fixture.options.app.failConsent=false;click(app,'#analytics-allow');check(fixture.data.get(C)==='allow'&&!!$(app,'script[src*="cloudflareinsights"]'),'Allow insertion (CSP blocked)');click(app,'#tab-compare');input(app,'#other-trade-input','QA unsaved trade message');click(app,'#privacy-settings');click(app,'#analytics-decline');check(text(app,'#analytics-status').includes('Analytics is off')&&$(app,'#other-trade-input').value==='QA unsaved trade message'&&fixture.data.get(C)==='decline'&&!$(app,'script[src*="cloudflareinsights"]'),'Withdrawal with unsaved trade');check(d(app).querySelectorAll('meta[http-equiv="Content-Security-Policy"]').length===2,'Withdrawal CSP not inserted');await load(app);check(!visible(app,'#analytics-panel')&&!$(app,'script[src*="cloudflareinsights"]'),'Decline after reload');pass('Injected consent write failure, Allow insertion (network blocked by CSP), withdrawal without losing unsaved trade, reload preference');
  fresh();peer.hidden=false;await load(app);await load(peer);click(app,'#analytics-decline');check(!visible(peer,'#analytics-panel'),'Decline sync');click(app,'#privacy-settings');click(app,'#analytics-allow');check(!!$(peer,'script[src*="cloudflareinsights"]'),'Allow sync');pass('Simulated cross-window consent storage events: Decline and Allow sync; network blocked');peer.hidden=true;
+ await nicknamePrivacy();
  // Verify the explicit module-to-consent reload safety boundary for each guarded state.
  fresh({[C]:'allow'});await load(app);fixture.options.app.failCollection=true;click(app,'#sets button[data-action="plus"]');await until(()=>stat(app,'owned')==='1','unsaved edit before withdrawal');check(!fixture.data.has(S)&&visible(app,'#storage-warning'),'unsaved collection fixture');click(app,'#privacy-settings');click(app,'#analytics-decline');check(text(app,'#analytics-status').includes('Analytics is off')&&stat(app,'owned')==='1'&&!fixture.data.has(S)&&fixture.data.get(C)==='decline','Withdrawal must retain unsaved in-memory edits');
  fresh({[C]:'allow'});await load(app);click(app,'#tab-compare');input(app,'#other-trade-input',JSON.stringify({type:'painters-arsenal-trade',version:3,wanted:[],duplicates:{[ids[0]]:2},collectorName:'QA peer'}));click(app,'#btn-run-compare');check(text(app,'#peer-name')==='QA peer','loaded peer fixture');$(app,'#other-trade-input').value='';click(app,'#privacy-settings');click(app,'#analytics-decline');check(text(app,'#analytics-status').includes('Analytics is off')&&text(app,'#peer-name')==='QA peer'&&fixture.data.get(C)==='decline','Withdrawal must retain loaded comparison even without text');
