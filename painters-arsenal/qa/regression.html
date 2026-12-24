@@ -366,6 +366,9 @@ async function renderEquivalence(ids){
     const normalized=view==='compare'?[...d(app).querySelectorAll('.match-label .stat-value')]:[];
     for(const el of normalized)el.className='count-badge';
     const a=snapshot(app),b=snapshot(peer);
+    // COPY-01 corrected this singular label. Only adapt the pinned fixture wording.
+    const info=selectors.indexOf("#trade-info");
+    b.dom[info]=b.dom[info].replace(" · 1 duplicate titles · "," · 1 duplicate title · ");
     for(const el of normalized)el.className='stat-value';
     for(const k of Object.keys(a)){if(JSON.stringify(a[k])!==JSON.stringify(b[k])){const detail=k==='boxes'?JSON.stringify({candidateSize:[w(app).innerWidth,w(app).innerHeight],baselineSize:[w(peer).innerWidth,w(peer).innerHeight],candidateCount:a.boxes.length,baselineCount:b.boxes.length,first:a.boxes.map((x,i)=>({i,a:x,b:b.boxes[i]})).filter(x=>JSON.stringify(x.a)!==JSON.stringify(x.b)).slice(0,2)}):'';throw Error('Phase 3 render mismatch: '+theme+' '+width+' '+view+' '+k+' '+detail);}}
     n++;
@@ -373,7 +376,7 @@ async function renderEquivalence(ids){
   }
   peer.hidden=true;
  }
- pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: exact dynamic DOM, trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional checkbox surface/radius/shadow excluded and Compare count typography normalized to historical badges; intentional Compare row positions/panel heights and downstream offsets normalized; verified separately)');
+ pass(n+' pinned Phase 3 vs Phase 4 visual comparisons: dynamic DOM (historical singular duplicate label corrected), trade text, responsive labels, visible component geometry (0.5 CSS px) and computed styles (intentional checkbox surface/radius/shadow excluded and Compare count typography normalized to historical badges; intentional Compare row positions/panel heights and downstream offsets normalized; verified separately)');
 }
 
 
