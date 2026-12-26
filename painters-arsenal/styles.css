@@ -643,7 +643,29 @@ html[data-startup] .feedback-stack{display:none!important}
   flex-wrap: wrap;
 }
 
-.match-grid{grid-column:1/-1}
+.match-grid{grid-column:1/-1;position:relative}
+.trade-connector{
+  display:none;
+  position:absolute;
+  grid-area:1 / 1 / 2 / 2;
+  top:50%;
+  left:calc(100% + var(--panel-gap) / 2);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  background:var(--action-bg);
+  color:var(--action-ink);
+  border-radius:var(--radius-circle);
+}
+.match-grid:has(#receive-list .match-chip):has(#give-list .match-chip) .trade-connector{
+  display:block;
+}
+@media(max-width:820px){
+  .trade-connector{
+    top:calc(100% + var(--panel-gap) / 2);
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-90deg);
+  }
+}
 .match-label{
   font:var(--type-weight-semibold) var(--type-heading-3-size)/1.35 var(--font-display);
   letter-spacing:-.015em;
