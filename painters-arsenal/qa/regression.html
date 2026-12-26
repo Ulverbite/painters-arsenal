@@ -73,7 +73,18 @@ async function coreRegression(){
  const key=(s,key)=>{let e=$(app,s);e.focus();e.dispatchEvent(new (w(app).KeyboardEvent)('keydown',{key,bubbles:true,cancelable:true}));};
  const upload=(s,value)=>{const win=w(app),dt=new win.DataTransfer();dt.items.add(new win.File([typeof value==='string'?value:JSON.stringify(value)],'qa.json',{type:'application/json'}));const e=$(app,s);e.files=dt.files;e.dispatchEvent(new win.Event('change',{bubbles:true}));};
  const loaded=()=>text(app,'#trade-info').startsWith('Trade list loaded');
- const matches=(receive,give)=>check(text(app,'#match-they-count')===String(receive)&&text(app,'#match-i-count')===String(give),'Trade matches: expected '+receive+'/'+give);
+ const matches=(receive,give)=>{
+  check(text(app,'#match-they-count')===String(receive)&&text(app,'#match-i-count')===String(give),'Trade matches: expected '+receive+'/'+give);
+  const icon=$(app,'.trade-connector');
+  check(visible(app,'.trade-connector')===(receive>0&&give>0),'Connector only for two-way matches');
+  if(receive&&give){
+   const [first,second]=Array.from(d(app).querySelectorAll('.match-card'),e=>e.getBoundingClientRect());
+   const box=icon.getBoundingClientRect(),stacked=w(app).matchMedia('(max-width:820px)').matches;
+   const x=(first.left+(stacked?first.right:second.right))/2;
+   const y=stacked?(first.bottom+second.top)/2:(first.top+first.bottom)/2;
+   check(box.width===36&&box.height===36&&Math.abs(box.left+18-x)<1&&Math.abs(box.top+18-y)<1,'Trade connector size and position');
+  }
+ };
  const stable=expected=>check(JSON.stringify(counts())===JSON.stringify(expected),'Unexpected collection mutation');
  const error=()=>visible(app,'#notice')&&$(app,'#notice').classList.contains('error');
  fresh({[C]:'decline'});size(app,1280,850);await load(app);let ids=listIds(),a=ids[0],b=ids[1],c=ids[2],name=id=>rows().find(e=>e.querySelector('[data-action="check"]').dataset.card===id)?.querySelector('.recipe-title').textContent;
