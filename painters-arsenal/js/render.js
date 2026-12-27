@@ -1,6 +1,6 @@
-import {cards,records,groups,indexById,label,filterCatalogue} from './catalogue.js?v=2';
+import {cards,records,groups,indexById,label,filterCatalogue} from './catalogue.js?v=3';
 import {MAX} from './domain-utils.js?v=1';
-import {tradeData,formatTradeMessage,matchTrade} from './trade.js?v=3';
+import {tradeData,formatTradeMessage,matchTrade} from './trade.js?v=4';
 
 // Presentation only: reads the collection and current comparison, never persists them.
 function createRenderer({document,collection,getPeer,getCollectorName}){
