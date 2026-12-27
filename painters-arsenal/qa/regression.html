@@ -378,6 +378,10 @@ async function renderEquivalence(ids){
     const normalized=view==='compare'?[...d(app).querySelectorAll('.match-label .stat-value')]:[];
     for(const el of normalized)el.className='count-badge';
     const a=snapshot(app),b=snapshot(peer);
+    // Only the historical fixture uses the former five printed-title spellings.
+    const printedTitles=value=>value.replace(/\b(Alien Blue|Metal|NMM Golden|Worn|Yellow) Armour\b/g,'$1 Armor');
+    b.dom=b.dom.map(printedTitles);
+    b.message=printedTitles(b.message);
     // COPY-01 corrected this singular label. Only adapt the pinned fixture wording.
     const info=selectors.indexOf("#trade-info");
     b.dom[info]=b.dom[info].replace(" · 1 duplicate titles · "," · 1 duplicate title · ");
