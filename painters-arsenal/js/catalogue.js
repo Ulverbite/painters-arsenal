@@ -1,5 +1,5 @@
-// Titles are deliberately preserved verbatim from the collector's notes.
-const BASE = `Alien Blue Armour
+// Titles follow the physical cards.
+const BASE = `Alien Blue Armor
 Asphalt
 Basic Eyes
 Basic Fire
@@ -22,14 +22,14 @@ Green Cloth
 Green Lenses
 Makeup Eyes
 Manga Face
-Metal Armour
+Metal Armor
 Metal Blade
 Monster Eyes
 Mossy Stone
 NMM Blade
 NMM Bronze
 NMM Gold
-NMM Golden Armour
+NMM Golden Armor
 NMM Sword
 Orc Skin
 Purple Cloak
@@ -54,9 +54,9 @@ White Cloth
 White Wolf Hair
 Wood
 Wooden Shield
-Worn Armour
+Worn Armor
 Worn Leather
-Yellow Armour
+Yellow Armor
 Yellow Cloth
 Yellow Skin`.split('\n');
 // Artist-to-title factual index from the official page (2026-12-13) and collector-confirmed physical cards (2026-12-19).
@@ -66,15 +66,15 @@ const ARTISTS = [
  ['Redgrassgames','Dirty Cloak|Mossy Stone|Quick Pale Gold'],
  ['Wavecolors.tabletopart','Wooden Shield'],
  ['CHK Minis','Yellow Cloth|Basic Fire'],
- ['Don Suratos','Watery Eyes|Worn Armour|Colourful Leather'],
+ ['Don Suratos','Watery Eyes|Worn Armor|Colourful Leather'],
  ['Droidena','Water Base'],
- ['Durgin Paint Forge','Metal Armour|Purple Skin|Textured Cloth|Yellow Skin'],
- ['Elminiaturista','Yellow Armour|NMM Blade'],
+ ['Durgin Paint Forge','Metal Armor|Purple Skin|Textured Cloth|Yellow Skin'],
+ ['Elminiaturista','Yellow Armor|NMM Blade'],
  ['Hendarion','Camouflage|Purple Cloak|Makeup Eyes|NMM Sword'],
- ['javilozano_miniatures','Alien Blue Armour'],
+ ['javilozano_miniatures','Alien Blue Armor'],
  ['Mejers.nerdcave','Blue Jeans|Tan Leather|Fireball'],
  ['Mamikonpaints','Red Cloak|TMM Silver'],
- ['Flameonminiatures','NMM Golden Armour'],
+ ['Flameonminiatures','NMM Golden Armor'],
  ['Lillegend_studio','NMM Gold|Quick Zombie Skin|Blue Armor'],
  ['The Painting Coach','Red Fabric|TMM Gold'],
  ['Matt.Paint13','Red Spandex|Blue Spandex'],
@@ -86,10 +86,18 @@ const ARTISTS = [
  ['Trained to Paint','Asphalt|White Wolf Hair|Basic Fur']
 ];
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// Published IDs are permanent keys in browser storage, backups and trade JSON.
+const legacySlugs=new Map([
+ ['Alien Blue Armor','alien-blue-armour'],
+ ['Metal Armor','metal-armour'],
+ ['NMM Golden Armor','nmm-golden-armour'],
+ ['Worn Armor','worn-armour'],
+ ['Yellow Armor','yellow-armour']
+]);
 const records=new Map(), byTitle=new Map();
 const artistGroups=ARTISTS.map(([artist,titles])=>({id:'artist-'+slug(artist),name:artist,slots:titles.split('|').map(name=>{
  // Keep the previous stable ID for the corrected Angel Giraldez card.
- const id=(artist==='Angel Giraldez'&&name==='Quick Purple Skin')?'purple-skin--angel-giraldez':(artist==='Angel Giraldez'&&name==='Quick Pale Skin')?'pale-skin--angel-giraldez':slug(name)+'--'+slug(artist), card={id,name,artist,verified:true};
+ const id=(artist==='Angel Giraldez'&&name==='Quick Purple Skin')?'purple-skin--angel-giraldez':(artist==='Angel Giraldez'&&name==='Quick Pale Skin')?'pale-skin--angel-giraldez':(legacySlugs.get(name)||slug(name))+'--'+slug(artist), card={id,name,artist,verified:true};
  records.set(id,card); if(!byTitle.has(name))byTitle.set(name,[]); byTitle.get(name).push(id); return [id];
 })}));
 const baseGroup={id:'base',name:'Base set',slots:BASE.map(name=>{

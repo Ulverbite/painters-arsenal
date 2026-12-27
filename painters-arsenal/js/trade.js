@@ -1,4 +1,4 @@
-import {cards,records,tradeLabel} from './catalogue.js?v=2';
+import {cards,records,tradeLabel} from './catalogue.js?v=3';
 import {MAX,validObject,cleanCollectorName} from './domain-utils.js?v=1';
 
 const spare=(count,id)=>Math.max(0,count(id)-1);
@@ -16,7 +16,8 @@ function matchTrade(peer,count){
 }
 function parseTrade(data){if(!validObject(data)||data.type!=='painters-arsenal-trade'||data.version!==3||!Array.isArray(data.wanted)||!validObject(data.duplicates))throw Error('Not a supported trade list (version 3). Ask the collector to export a new trade list using the updated app.');const wanted=new Set(),duplicates=new Map();for(const id of data.wanted){if(typeof id!=='string'||!records.has(id)||wanted.has(id))throw Error('Unknown or repeated wanted card ID.');wanted.add(id);}for(const [id,n] of Object.entries(data.duplicates)){if(!records.has(id)||wanted.has(id)||!Number.isSafeInteger(n)||n<1||n>=MAX)throw Error('Invalid duplicate entry: '+id);duplicates.set(id,n);}return {wanted,duplicates,...readExportMetadata(data)};}
 function parseTradeMessage(input){
- const normalize=value=>value.normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
+ // Accept earlier copied lists with British spelling as well as printed titles.
+ const normalize=value=>value.replace(/\bArmour\b/gi,'Armor').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
  const lines=input.replace(/^\uFEFF/,'').split(/\r\n?|\n/).map(line=>{
   let t=line.trim().replace(/^(?:>\s*)+/,'').replace(/\\([\\_*~`|>])/g,'$1').trim();
   if(t.startsWith('**')&&t.endsWith('**'))t=t.slice(2,-2).trim();

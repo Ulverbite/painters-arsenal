@@ -1,6 +1,6 @@
-import {tradeData,parseTrade,parseTradeInput} from './trade.js?v=3';
-import {parseBackup} from './collection.js?v=2';
-import {STORAGE} from './storage.js?v=2';
+import {tradeData,parseTrade,parseTradeInput} from './trade.js?v=4';
+import {parseBackup} from './collection.js?v=3';
+import {STORAGE} from './storage.js?v=3';
 
 function createInteractions({document,window,collection,storage,renderer,feedback,io,preferences,getPeer,setPeer}){
  const $=id=>document.getElementById(id);

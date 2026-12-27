@@ -1,16 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cards,records,groups,indexById,resolveLegacyCardId,filterCatalogue} from '../js/catalogue.js?v=2';
+import {cards,records,groups,indexById,resolveLegacyCardId,filterCatalogue} from '../js/catalogue.js?v=3';
 import {MAX,cleanCollectorName,validObject} from '../js/domain-utils.js?v=1';
-import {tradeData,formatTradeMessage,matchTrade,parseTrade,parseTradeInput} from '../js/trade.js?v=3';
+import {tradeData,formatTradeMessage,matchTrade,parseTrade,parseTradeInput} from '../js/trade.js?v=4';
 
 const first=cards[0].id,second=cards[1].id,third=cards[2].id;
 const countFrom=counts=>id=>counts[id]||0;
 const trade=(wanted=[],duplicates={})=>({type:'painters-arsenal-trade',version:3,wanted,duplicates});
 const normalize=parsed=>({wanted:[...parsed.wanted],duplicates:[...parsed.duplicates],collectorName:parsed.collectorName,exportedAt:parsed.exportedAt});
 test('catalogue data, order, group slots and index mapping match the approved v1.0.0 fingerprint',()=>{
- const sha=createHash('sha256').update(JSON.stringify({cards,groups,index:[...indexById]})).digest('hex');
+ // Map the five corrected titles back for comparison with the frozen v1.0.0 data.
+ const original=cards.map(c=>c.id.includes('-armour--')?{...c,name:c.name.replace(/Armor$/,'Armour')}:c);
+ const sha=createHash('sha256').update(JSON.stringify({cards:original,groups,index:[...indexById]})).digest('hex');
  assert.equal(sha,'76510bbf939090e69bcb1c3907193359596b1364c5903a7546a0f0708fa55e20');
  assert.equal(cards.length,60);assert.equal(records.size,60);assert.equal(groups.length,24);
  assert.equal(new Set(cards.map(c=>c.id)).size,60);
@@ -104,9 +106,9 @@ test('reciprocal matching distinguishes spare and owned copies, and recomputes o
 });
 
 test('British and American title searches respect artist, ownership and spares',()=>{
- const count=cardId=>({'Blue Armor':2,'Alien Blue Armour':1,'Colourful Leather':0}[records.get(cardId).name]??0);
+ const count=cardId=>({'Blue Armor':2,'Alien Blue Armor':1,'Colourful Leather':0}[records.get(cardId).name]??0);
  const names=(query,selected='base',status='all')=>filterCatalogue({query,selected,status,count}).matching.map(c=>c.name);
- const allArmour=['Alien Blue Armour','Blue Armor','Metal Armour','NMM Golden Armour','Worn Armour','Yellow Armour'];
+ const allArmour=['Alien Blue Armor','Blue Armor','Metal Armor','NMM Golden Armor','Worn Armor','Yellow Armor'];
  for(const query of ['armor','armour','armou'])assert.deepEqual(names(query),allArmour);
  for(const query of ['blue armor','Blue Armour','BLUE ARMOR','color','colour','colorful leather','colourful leather','colou']){
   const expected=query.toLowerCase().startsWith('blue')?allArmour.slice(0,2):query.includes('leather')?['Colourful Leather']:['Colourful Leather','Wooden Shield'];
@@ -120,5 +122,19 @@ test('British and American title searches respect artist, ownership and spares',
     assert.deepEqual(names(query,group.id,status),wanted,[query,group.id,status].join(' / '));
    }
   }
+ }
+});
+
+test('printed Armor titles preserve IDs and accept old copied trade lists',()=>{
+ const ids=cards.filter(c=>c.id.includes('-armour--')).map(c=>c.id);
+ assert.equal(ids.length,5);
+ for(const id of ids){
+  const payload=tradeData(countFrom({[id]:2}));
+  const message=formatTradeMessage(payload,'Alex');
+  assert.match(message,/Armor by /);
+  assert.doesNotMatch(message,/Armour/);
+  const old=message.replace(/Armor by /g,'Armour by ').replace('Blue Armour by Lillegend','Blue Armor by Lillegend');
+  assert.deepEqual(normalize(parseTradeInput(old)),normalize(parseTradeInput(message)));
+  assert.equal(parseTradeInput(old).duplicates.get(id),1);
  }
 });
