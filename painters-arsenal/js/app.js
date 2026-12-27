@@ -1,10 +1,10 @@
-import {createCollection} from './collection.js?v=2';
-import {createCollectionStorage} from './storage.js?v=2';
-import {createRenderer} from './render.js?v=4';
+import {createCollection} from './collection.js?v=3';
+import {createCollectionStorage} from './storage.js?v=3';
+import {createRenderer} from './render.js?v=5';
 import {createFeedback} from './feedback.js?v=1';
 import {createPreferences} from './preferences.js?v=2';
 import {createBrowserIO} from './browser-io.js?v=1';
-import {createInteractions} from './interactions.js?v=4';
+import {createInteractions} from './interactions.js?v=5';
 import {initAnalytics} from '../analytics.js?v=4';
 
 // Compose services and browser adapters. No collection or rendering logic lives here.
