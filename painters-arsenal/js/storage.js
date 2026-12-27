@@ -1,5 +1,5 @@
-import {records} from './catalogue.js?v=2';
-import {parseBackup} from './collection.js?v=2';
+import {records} from './catalogue.js?v=3';
+import {parseBackup} from './collection.js?v=3';
 
 const STORAGE='painters-arsenal.collection.v1';
 
